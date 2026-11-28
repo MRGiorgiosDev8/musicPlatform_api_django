@@ -117,6 +117,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = document.getElementById('playlists-root');
   if (!root) return;
   const trackList = root.querySelector('.track-list');
+  const filterCard = document.getElementById('playlist-filter-panel');
+  const filterAside = filterCard?.closest<HTMLElement>('aside') || null;
+  const mobileFilterTrigger = document.querySelector<HTMLElement>('.playlist-mobile-filter-wrap');
+  const mobileFilterOffcanvas = document.getElementById('playlistFilterOffcanvas');
   const sortControls = Array.from(
     document.querySelectorAll<HTMLSelectElement>('[data-playlist-sort]')
   );
@@ -209,15 +213,22 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => toastEl.remove(), 2500);
   };
 
+  const syncFilterVisibility = (hasTracks: boolean) => {
+    [filterAside, filterCard, mobileFilterTrigger, mobileFilterOffcanvas].forEach((element) => {
+      element?.toggleAttribute('hidden', !hasTracks);
+    });
+  };
+
   const showEmptyStateIfNeeded = () => {
+    syncFilterVisibility(false);
     if (trackList && trackList.querySelector('.track-item-playlist')) return;
-    if (root.querySelector('.alert.alert-danger.mb-0.opacity-75')) return;
+    if (root.querySelector('.playlist-empty-alert')) return;
     if (loadMoreContainer) {
       loadMoreContainer.remove();
       loadMoreContainer = null;
     }
     const alert = document.createElement('div');
-    alert.className = 'alert alert-danger mb-0 opacity-75';
+    alert.className = 'alert alert-danger playlist-empty-alert mb-0 opacity-75';
     alert.textContent = 'У вас пока нет избранных треков.';
     root.appendChild(alert);
   };
@@ -226,6 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
     trackList ? Array.from(trackList.querySelectorAll<HTMLElement>('.track-item-playlist')) : [];
 
   const trackRecords = buildTrackRecords(getTrackItems());
+  syncFilterVisibility(trackRecords.length > 0);
 
   const buildArtistFilterOptions = () => {
     if (!artistControls.length) return;

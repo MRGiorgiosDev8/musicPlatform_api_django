@@ -4,6 +4,13 @@
     gap: 1.3rem;
 }
 
+.playlist-empty-alert {
+    align-self: center;
+    width: fit-content;
+    max-width: 100%;
+    text-align: center;
+}
+
 .playlist-layout {
     margin-bottom: 1.2rem;
 }

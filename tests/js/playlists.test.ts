@@ -226,6 +226,29 @@ describe('playlists — DOM-поведение (оба режима загруз
     if (loadMore) expect(loadMore.style.display).toBe('none');
   });
 
+  it('TS-режим: скрывает фильтр и оставляет alert-danger без треков', () => {
+    (window as any).Utils = createUtilsMock();
+    document.body.innerHTML = `
+      <aside><section id="playlist-filter-panel"></section></aside>
+      <div class="playlist-mobile-filter-wrap"></div>
+      <div id="playlistFilterOffcanvas"></div>
+    `;
+    document.body.appendChild(buildPlaylistMarkup([]));
+
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+
+    expect(document.getElementById('playlist-filter-panel')?.hasAttribute('hidden')).toBe(true);
+    expect(document.querySelector('aside')?.hasAttribute('hidden')).toBe(true);
+    expect(document.querySelector('.playlist-mobile-filter-wrap')?.hasAttribute('hidden')).toBe(
+      true
+    );
+    expect(document.getElementById('playlistFilterOffcanvas')?.hasAttribute('hidden')).toBe(true);
+    const alerts = document.querySelectorAll('#playlists-root .alert');
+    expect(alerts).toHaveLength(1);
+    expect(alerts[0].classList.contains('alert-danger')).toBe(true);
+    expect(alerts[0].textContent).toBe('У вас пока нет избранных треков.');
+  });
+
   it('TS-режим: load-more показывает остальные треки', async () => {
     (window as any).Utils = createUtilsMock();
     const items = Array.from({ length: 7 }, (_, idx) =>
