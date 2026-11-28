@@ -11,7 +11,8 @@ src="https://img.shields.io/github/actions/workflow/status/MRGiorgiosDev8/musicP
 alt="Tests" /> <img
 src="https://img.shields.io/github/actions/workflow/status/MRGiorgiosDev8/musicPlatform_api_django/main.yml?label=deploy&amp;logo=github&amp;color=%23e0115f"
 alt="Deploy" /></p>
-<h1 id="musical_note-rubysoundfm">RubySound.fm</h1>
+<h1 id="musical_note-rubysoundfm" class="docs_h1">RubySound.fm</h1>
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%; margin-top: -0.8rem;">
 <p><strong>RubySound.fm</strong> — полнофункциональный музыкальный
 агрегатор с асинхронной архитектурой на Django + DRF, объединяющий
 данные из Last.fm, TheAudioDB,Deezer и iTunes.</p>
@@ -86,13 +87,12 @@ Vite в production JS-бандлы; Django и Vite watch-сборка запус
 <li>🔄 <strong>CI/CD</strong>: Автоматизированное тестирование и деплой
 через GitHub Actions, контейнеризация проекта с Docker</li>
 </ul>
-<hr />
 <ul>
 <li><strong>Live Demo:</strong> 🌍 <a
 href="https://georgios8-rubysoundfm.onrender.com">georgios8-rubysoundfm.onrender.com</a>
 (требуется VPN, так как Render заблокирован в РФ)</li>
 </ul>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h2 id="snake-стек-">🐍 Стек <a id="stack"></a></h2>
 <ul>
 <li><strong>Python 3.12</strong></li>
@@ -119,9 +119,9 @@ production-сборка, watch-режим и обработка vendor-зави�
 <li><strong>Uvicorn(ASGI)</strong></li>
 <li><strong>httpx (async)</strong></li>
 <li><strong>WhiteNoise</strong></li>
-<li><strong>Swagger UI (Автодокументация API)</strong></li>
+<li> <strong>Swagger UI (Автодокументация API)</strong></li>
 </ul>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h3 id="gear-backend-">⚙️ Backend <a id="backend"></a></h3>
 <p>Backend построен на <strong>Django 5</strong> и работает через
 <strong>ASGI</strong>. Он отвечает за API, серверный рендеринг страниц,
@@ -162,10 +162,10 @@ Redis и внешних зависимостей.</li>
 документация API.</li>
 </ul>
 <h4 id="тестирование-backend">Тестирование Backend</h4>
-<p>Backend-тесты находятся в <code>tests/</code> и запускаются через
+<p> Backend-тесты находятся в <code>tests/</code> и запускаются через
 <strong>pytest</strong>, включая проверки API, моделей, безопасности,
 внешних интеграций и WebSocket-соединений:</p>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h3 id="art-фронтенд-">🎨 Fronted <a id="frontend"></a></h3>
 <p>Frontend написан на TypeScript и собирается Vite в обычные JS-бандлы.
 Django не исполняет TypeScript напрямую: в шаблонах подключаются уже
@@ -213,7 +213,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run lint:js         <span class="co"># ESLint для JS и TypeScript</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run format          <span class="co"># Prettier</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> vitest run          <span class="co"># Vitest</span></span></code></pre></div>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h3 id="closed_lock_with_key-аутентификация-и-безопасность-">🔐
 Аутентификация и безопасность <a id="security"></a></h3>
 <ul>
@@ -241,7 +241,7 @@ origins и secure CSRF cookie.</li>
 возвращает клиенту нормализованный формат ошибок и не раскрывает детали
 необработанных исключений.</li>
 </ul>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h3 id="whale-docker-">🐳 Docker <a id="docker"></a></h3>
 <ul>
 <li><strong>Контейнеризация проекта</strong> для удобной локальной
@@ -267,7 +267,7 @@ Compose-окружения; production-деплой на Render не подни�
 Prometheus/Grafana автоматически</li>
 </ul></li>
 </ul>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h3 id="floppy_disk-backup-и-restore-">💾 Backup и Restore
 <a id="backup-restore"></a></h3>
 <p>Для локальной PostgreSQL-базы добавлена простая стратегия резервного
@@ -315,7 +315,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="
 <li>Кнопка <code>Очистить старые</code> удаляет все архивы сверх лимита
 <code>BACKUP_KEEP_COUNT</code>.</li>
 </ol>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h3 id="chart_with_upwards_trend-load-testing-k6-">📈 Load Testing (k6)
 <a id="load-testing"></a></h3>
 <p>Для локального нагрузочного тестирования добавлен
@@ -427,7 +427,7 @@ JWT-авторизации успешно выдержала нагрузочн�
 тяжелых внешних интеграций (Last.fm, iTunes,Deezer) внутри
 <strong>Redis</strong>.</li>
 </ul>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h2 id="test_tube-тестирование-">🧪 Тестирование
 <a id="testing"></a></h2>
 <p>Проект использует два уровня тестирования:</p>
@@ -499,7 +499,7 @@ WebSocket-сценарии.</li>
 <p>При локальном запуске убедитесь, что Postgres и Redis запущены через
 <code>brew services</code>.</p>
 </blockquote>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h2 id="rocket-деплой-и-cicd-">🚀 Деплой и CI/CD
 <a id="deploy"></a></h2>
 <p>Проект использует современный стек для автоматизации разработки и
@@ -528,7 +528,7 @@ Render с эфемерной файловой системой (Ephemeral File S
 поэтому пользовательские медиа-файлы (например, аватарки) не сохраняются
 на диске сервера.</p>
 </blockquote>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h3 id="автоматизация-cicd"><strong>Автоматизация (CI/CD)</strong></h3>
 <p>Процесс обновления проекта полностью автономен:</p>
 <ol type="1">
@@ -550,7 +550,7 @@ Docker Hub.</li>
 (<code>npm run lint:js</code>). TypeScript-типы дополнительно
 проверяются командой <code>npm run typecheck</code>.</li>
 </ol>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h3 id="open_book-api-documentationswagger-ui-">📖 API
 Documentation(Swagger UI) <a id="api-docs"></a></h3>
 <p>Проект предоставляет интерактивную документацию в формате
@@ -575,7 +575,7 @@ Swagger:</h3>
 <li>Вставьте токен в поле <strong>Value</strong> для
 <code>jwtAuth</code> и нажмите <strong>Authorize</strong>.</li>
 </ol>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h3 id="zap-быстрый-запуск-">⚡ Быстрый запуск
 <a id="quick-start"></a></h3>
 <blockquote>
@@ -609,7 +609,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="
 <li>Остальной запуск про локальный dev — для тех, кто хочет разбираться
 глубже.</li>
 </ul>
-<hr />
+<hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
 <h2 id="rocket-запуск-проекта-">🚀 Запуск проекта <a id="run"></a></h2>
 <h3 id="small_blue_diamond-1-клонирование-репозитория">🔹 1.
 Клонирование репозитория</h3>
@@ -648,7 +648,6 @@ href="https://www.last.fm/api/account/create">Last.fm API</a> и получит�
 <li>Вставьте полученный ключ в переменную <code>LASTFM_KEY</code> в
 файле <code>.env</code>.</li>
 </ul>
-<hr />
 <h3 id="-предварительные-требования">🛠 Предварительные требования</h3>
 <p>Для корректной работы проекта в локальной среде (при запуске без
 Docker) должны быть установлены и запущены следующие сервисы:</p>
@@ -688,7 +687,6 @@ style="text-align: left;"><code>sudo systemctl start redis-server postgresql pro
 </tr>
 </tbody>
 </table>
-<hr />
 <ol type="1">
 <li><strong>Создание виртуального окружения:</strong></li>
 </ol>
@@ -722,7 +720,6 @@ httpx.AsyncClient, asyncio.gather). Поэтому <strong>не
 рекомендуется</strong> использовать
 <code>python manage.py runserver</code>, так как он работает в
 синхронном режиме и значительно снижает производительность.</p>
-<hr />
 <h3 id="small_blue_diamond-сборка-и-запуск-через-docker">🔹 Сборка и
 запуск через Docker</h3>
 <p><strong>Сборка и запуск контейнеров:</strong></p>
@@ -736,7 +733,6 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href=
 <div class="sourceCode" id="cb21"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Создание администратора</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose exec web python manage.py createsuperuser</span></code></pre></div>
-<hr />
 <h4 id="globe_with_meridians-доступные-сервисы-после-запуска">🌐
 Доступные сервисы после запуска</h4>
 <table>
@@ -770,13 +766,11 @@ href="http://localhost:9090">http://localhost:9090</a></td>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4 id="link-публичный-доступ-к-проекту-через-туннель">🔗 Публичный
 доступ к проекту через туннель</h4>
 <p>При необходимости могу показать работающее приложение в сети,
 используя SSH-туннель. Запустив его, скину публичный URL, по которому
 можно открыть проект.</p>
-<hr />
 <blockquote>
 <p><strong>Примечание:</strong> Для лучшей работы приложения
 рекомендуется использовать VPN, так как некоторые музыкальные данные

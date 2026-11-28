@@ -13,7 +13,6 @@
     top: 92px;
     padding: 0.95rem 0.9rem;
     border-radius: 14px;
-    background: var(--color-card-bg-light);
     box-shadow: var(--shadow-card);
     border: var(--border-light-white);
 }
