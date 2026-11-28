@@ -3,7 +3,7 @@
     padding-top: 0.1vh;
     padding-bottom: 0.3vh;
     border-radius: var(--border-radius-navbar);
-    border: 7px solid rgb(229, 229, 229);
+    border: 5px solid rgb(229, 229, 229);
     box-shadow: 0px 0px 7px rgb(104, 104, 104);
 }
 
@@ -44,7 +44,7 @@ main {
 .footer-nav {
     background-color: var(--color-bg);
     border-radius: var(--border-radius-footer);
-    border: 7px solid rgb(229, 229, 229);
+    border: 5px solid rgb(229, 229, 229);
     box-shadow: 0px 0px 7px rgb(104, 104, 104);
 }
 
@@ -57,13 +57,9 @@ main {
 }
 
 .info-project {
-    background-color: var(--color-card-bg-light);
     border-radius: var(--border-radius-card);
     box-shadow: var(--shadow-card);
-    border-left: var(--border-accent);
-    border-right: var(--border-accent);
-    border-top: var(--border-light-white);
-    border-bottom: var(--border-light-white);
+    border: var(--border-light-white);
     padding-top: 7px;
     overflow: hidden;
 }

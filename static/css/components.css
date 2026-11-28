@@ -54,7 +54,7 @@
 .card-year,
 .dashboard-card,
 #artistBioModal .modal-content {
-    background-color: var(--color-card-bg-light);
+    background: transparent;
     border-radius: var(--border-radius-card);
     box-shadow: var(--shadow-card);
     border: var(--border-light-white);
@@ -215,7 +215,6 @@
 
 .popular-h2 {
     border-radius: var(--border-radius-card);
-    background-color: var(--color-card-bg-light);
     box-shadow: var(--shadow-card);
     border: var(--border-light-white);
 }
@@ -420,11 +419,11 @@
 .genre-btn:focus,
 .genre-btn:active,
 .genre-btn:focus-visible {
-    background-color: var(--color-card-bg-light) !important;
+    background-color: transparent !important;
     color: var(--color-text-dark) !important;
-    border-color: rgba(181, 181, 181, 0.901) !important;
+    border: none !important;
     outline: none !important;
-    box-shadow: none !important;
+    box-shadow: var(--shadow-card) !important;
 }
 
 .genre-btn.active {
@@ -472,8 +471,7 @@
     gap: 0.35rem;
     font-family: var(--font-main);
     padding: 0.45rem 0.8rem;
-    border-radius: 999px;
-    background: var(--color-card-bg-light);
+    border-radius: 17px;
     box-shadow: var(--shadow-card);
     border: var(--border-light-white);
     position: relative;
