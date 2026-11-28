@@ -217,6 +217,7 @@
     border-radius: var(--border-radius-card);
     box-shadow: var(--shadow-card);
     border: var(--border-light-white);
+    background: var(--color-card-bg-light);
 }
 
 .about-h2 {
