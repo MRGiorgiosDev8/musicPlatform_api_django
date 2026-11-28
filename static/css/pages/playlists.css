@@ -28,7 +28,6 @@
     top: 92px;
     padding: 0.95rem 0.9rem;
     border-radius: 14px;
-    background: var(--color-card-bg-light);
     box-shadow: var(--shadow-card);
     border: var(--border-light-white);
 }
@@ -342,7 +341,6 @@
     width: 100%;
     padding: 0.7rem 0.8rem;
     border-radius: 12px;
-    background: var(--color-card-bg-light);
     box-shadow: var(--shadow-card);
     overflow: hidden;
     border: var(--border-light-white);
