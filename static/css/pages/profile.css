@@ -1351,8 +1351,27 @@ body.public-comment-modal-open {
 
     .account-profile-page .profile-desktop-heading {
         margin: 0 0 1.75rem;
+        min-height: 170px;
         padding: 0 0.35rem 1.5rem;
         border-bottom: 1px solid rgba(31, 31, 31, 0.12);
+    }
+
+    .account-profile-page .profile-default-icon {
+        position: absolute;
+        bottom: 0.75rem;
+        width: clamp(88px, 9vw, 132px);
+        height: clamp(88px, 9vw, 132px);
+        object-fit: contain;
+        pointer-events: none;
+        opacity: 0.95;
+    }
+
+    .account-profile-page .profile-default-icon-left {
+        left: 8%;
+    }
+
+    .account-profile-page .profile-default-icon-right {
+        right: 8%;
     }
 
     .account-profile-page .profile-desktop-kicker {

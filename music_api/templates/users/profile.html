@@ -16,12 +16,16 @@
             <li class="breadcrumb-item active" aria-current="page">Профиль</li>
         </ol>
     </nav>
-    <div class="profile-desktop-heading d-none d-lg-flex align-items-end justify-content-around gap-4">
+    <div class="profile-desktop-heading position-relative d-none d-lg-flex align-items-end justify-content-around gap-4">
+        <img src="{% static 'images/default.svg' %}" alt="" class="profile-default-icon profile-default-icon-left"
+            aria-hidden="true">
         <div>
             <span class="profile-desktop-kicker text-center">Личный кабинет</span>
             <h1 class="profile-desktop-title text-center">{{ user.username }}</h1>
             <p class="profile-desktop-subtitle mb-0">Настройте информацию о себе и параметры аккаунта.</p>
         </div>
+        <img src="{% static 'images/default.svg' %}" alt="" class="profile-default-icon profile-default-icon-right"
+            aria-hidden="true">
     </div>
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
