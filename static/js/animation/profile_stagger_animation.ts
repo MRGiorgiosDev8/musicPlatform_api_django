@@ -40,21 +40,38 @@ document.addEventListener('DOMContentLoaded', () => {
       const timeline = gsap.timeline({ defaults: { ease: 'back.out(1.4)' } });
 
       splitTexts.forEach((splitText, index) => {
-        if (index === 1) {
-          timeline.addLabel('titleStart');
-        }
-
         timeline.from(
             splitText.chars,
-            {
-              rotationY: -90,
-              opacity: 0,
-              duration: 0.18,
-              stagger: 0.03,
-              ease: 'back.out(1.4)',
-              transformOrigin: '50% 50% -20px',
-            },
-            index === 0 ? 0 : '+=0.01'
+            index === 0
+              ? {
+                x: () => gsap.utils.random(-200, 200),
+                y: () => gsap.utils.random(-200, 200),
+                opacity: 0,
+                rotation: () => gsap.utils.random(-90, 90),
+                stagger: 0.01,
+                duration: 1,
+                ease: 'power3.out',
+              }
+              : index === 1
+                ? {
+                  x: () => gsap.utils.random(-200, 200),
+                  y: () => gsap.utils.random(-200, 200),
+                  rotation: () => gsap.utils.random(-90, 90),
+                  scale: 0,
+                  opacity: 0,
+                  stagger: 0.01,
+                  duration: 0.8,
+                  ease: 'power3.out',
+                }
+                : {
+                  rotationY: -90,
+                  opacity: 0,
+                  duration: 0.18,
+                  stagger: 0.02,
+                  ease: 'back.out(1.4)',
+                  transformOrigin: '50% 50% -20px',
+                },
+            0
         );
       });
 
@@ -63,11 +80,11 @@ document.addEventListener('DOMContentLoaded', () => {
           {
             scale: 0,
             opacity: 0,
-            duration: 0.25,
-            ease: 'power2.out',
+            duration: 1,
+            ease: 'back.out(1.7)',
             transformOrigin: '50% 50%',
           },
-          'titleStart+=0.05'
+          0
       );
     };
 
