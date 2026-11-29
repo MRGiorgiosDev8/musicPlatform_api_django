@@ -2,15 +2,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const SKIP_PROFILE_ANIMATION_KEY = 'skipProfileAnimationOnce';
   const profileHeading = document.querySelector<HTMLElement>('.profile-desktop-heading');
   const headingTexts = profileHeading
-    ? [
+      ? [
         profileHeading.querySelector<HTMLElement>('.profile-desktop-kicker'),
         profileHeading.querySelector<HTMLElement>('.profile-desktop-title'),
         profileHeading.querySelector<HTMLElement>('.profile-desktop-subtitle'),
       ]
-    : [];
+      : [];
   const headingIcons = profileHeading
-    ? Array.from(profileHeading.querySelectorAll<HTMLElement>('.profile-default-icon'))
-    : [];
+      ? Array.from(profileHeading.querySelectorAll<HTMLElement>('.profile-default-icon'))
+      : [];
 
   const showHeadingWithoutAnimation = (): void => {
     [...headingTexts, ...headingIcons].forEach((element) => {
@@ -40,31 +40,34 @@ document.addEventListener('DOMContentLoaded', () => {
       const timeline = gsap.timeline({ defaults: { ease: 'back.out(1.4)' } });
 
       splitTexts.forEach((splitText, index) => {
+        if (index === 1) {
+          timeline.addLabel('titleStart');
+        }
+
         timeline.from(
-          splitText.chars,
-          {
-            rotationY: -90,
-            opacity: 0,
-            duration: 0.6,
-            stagger: 0.05,
-            ease: 'back.out(1.4)',
-            transformOrigin: '50% 50% -20px',
-          },
-          index === 0 ? 0.12 : '+=0.05'
+            splitText.chars,
+            {
+              rotationY: -90,
+              opacity: 0,
+              duration: 0.18,
+              stagger: 0.03,
+              ease: 'back.out(1.4)',
+              transformOrigin: '50% 50% -20px',
+            },
+            index === 0 ? 0 : '+=0.01'
         );
       });
 
       timeline.from(
-        headingIcons,
-        {
-          scale: 0,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.08,
-          ease: 'power2.out',
-          transformOrigin: '50% 50%',
-        },
-        '+=0.08'
+          headingIcons,
+          {
+            scale: 0,
+            opacity: 0,
+            duration: 0.25,
+            ease: 'power2.out',
+            transformOrigin: '50% 50%',
+          },
+          'titleStart+=0.05'
       );
     };
 
@@ -120,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const infoTwoBlock = document.getElementById('block-info-two');
   const passwordBlock = document.getElementById('block-password');
   const profileWidgets = Array.from(
-    document.querySelectorAll<HTMLElement>('.account-profile-page .profile-widget.pre-animation')
+      document.querySelectorAll<HTMLElement>('.account-profile-page .profile-widget.pre-animation')
   ).filter((widget) => !widget.classList.contains('profile-avatar-card'));
 
   const showWidgetsWithoutAnimation = (): void => {
@@ -158,27 +161,27 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const widgetObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((first, second) => {
-          const firstIndex = profileWidgets.indexOf(first.target as HTMLElement);
-          const secondIndex = profileWidgets.indexOf(second.target as HTMLElement);
-          return firstIndex - secondIndex;
-        })
-        .forEach((entry) => {
-        const widget = entry.target as HTMLElement;
-        observer.unobserve(widget);
-        widget.classList.remove('pre-animation');
+      (entries, observer) => {
+        entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((first, second) => {
+              const firstIndex = profileWidgets.indexOf(first.target as HTMLElement);
+              const secondIndex = profileWidgets.indexOf(second.target as HTMLElement);
+              return firstIndex - secondIndex;
+            })
+            .forEach((entry) => {
+              const widget = entry.target as HTMLElement;
+              observer.unobserve(widget);
+              widget.classList.remove('pre-animation');
 
-        gsap.fromTo(
-          widget,
-          { y: 34, scale: 0.97, opacity: 0, transformOrigin: 'center center' },
-          { y: 0, scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }
-        );
-        });
-    },
-    { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
+              gsap.fromTo(
+                  widget,
+                  { y: 34, scale: 0.97, opacity: 0, transformOrigin: 'center center' },
+                  { y: 0, scale: 1, opacity: 1, duration: 0.7, ease: 'power3.out' }
+              );
+            });
+      },
+      { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
   );
 
   profileWidgets.forEach((widget) => {
