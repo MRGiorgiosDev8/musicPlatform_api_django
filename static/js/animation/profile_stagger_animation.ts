@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const saveButton = document.querySelector('.btn-ruby-profile');
+  const saveButton = document.querySelector<HTMLButtonElement>('[data-profile-save]');
   const profileForm = saveButton ? saveButton.closest('form') : null;
 
   if (profileForm) {
