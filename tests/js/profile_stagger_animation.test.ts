@@ -5,34 +5,60 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import '../../static/js/animation/profile_stagger_animation.ts';
 
 const MARKUP = `
-  <form>
+  <div class="account-profile-page">
+    <form>
     <button class="btn-ruby-profile" type="submit">Сохранить</button>
-  </form>
-  <input id="avatar" type="file">
-  <div class="profile-avatar-wrap"></div>
+    </form>
+    <input id="avatar" type="file">
+    <div class="profile-avatar-wrap"></div>
 
-  <div id="blcok-avatar"></div>
-  <div id="block-info"></div>
-  <div id="block-info-two"></div>
-  <div id="block-password"></div>
-  <div id="block-like-notifications"></div>
+    <div id="blcok-avatar" class="profile-widget pre-animation profile-avatar-card"></div>
+    <div id="block-info" class="profile-widget pre-animation"></div>
+    <div id="block-info-two" class="profile-widget pre-animation"></div>
+    <div id="block-password" class="profile-widget pre-animation"></div>
+    <div id="block-like-notifications" class="profile-widget pre-animation"></div>
+  </div>
 `;
 
-const BLOCK_IDS = [
-  'blcok-avatar',
-  'block-info',
-  'block-info-two',
-  'block-password',
-  'block-like-notifications',
-];
+const WIDGET_IDS = ['block-info', 'block-info-two', 'block-password', 'block-like-notifications'];
 
 const createGsapMock = () => {
-  const tl = { fromTo: vi.fn(() => tl) };
-  return { timeline: vi.fn(() => tl), tl };
+  return { fromTo: vi.fn() };
 };
+
+class MockIntersectionObserver {
+  static instances: MockIntersectionObserver[] = [];
+  readonly callback: IntersectionObserverCallback;
+  readonly observed: Element[] = [];
+
+  constructor(callback: IntersectionObserverCallback) {
+    this.callback = callback;
+    MockIntersectionObserver.instances.push(this);
+  }
+
+  observe(element: Element): void {
+    this.observed.push(element);
+  }
+
+  unobserve(element: Element): void {
+    const index = this.observed.indexOf(element);
+    if (index !== -1) this.observed.splice(index, 1);
+  }
+
+  disconnect(): void {}
+
+  trigger(entries: Array<{ target: Element; isIntersecting: boolean }>): void {
+    this.callback(
+      entries.map((entry) => entry as IntersectionObserverEntry),
+      this as unknown as IntersectionObserver
+    );
+  }
+}
 
 afterEach(() => {
   (window as any).gsap = undefined;
+  delete (window as any).IntersectionObserver;
+  MockIntersectionObserver.instances = [];
   window.sessionStorage.clear();
   document.body.innerHTML = '';
 });
@@ -42,7 +68,7 @@ describe('profile_stagger_animation — оба режима загрузки', (
     document.body.innerHTML = MARKUP;
     document.dispatchEvent(new Event('DOMContentLoaded'));
 
-    BLOCK_IDS.forEach((id) => {
+    WIDGET_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
         expect(el.style.opacity).toBe('1');
@@ -57,34 +83,56 @@ describe('profile_stagger_animation — оба режима загрузки', (
 
     document.dispatchEvent(new Event('DOMContentLoaded'));
 
-    const blockInfo = document.getElementById('block-info');
-    if (blockInfo) {
-      expect(blockInfo.style.opacity).toBe('1');
-      expect(blockInfo.style.transform).toBe('none');
-    }
+    WIDGET_IDS.forEach((id) => {
+      const widget = document.getElementById(id);
+      if (!widget) return;
+      expect(widget.style.opacity).toBe('1');
+      expect(widget.style.transform).toBe('none');
+    });
     expect(window.sessionStorage.getItem('skipProfileAnimationOnce')).toBeNull();
   });
 
-  it('Vite-режим: с gsap строится timeline и запускаются fromTo', () => {
+  it('Vite-режим: запускает fromTo для блоков при входе в viewport', () => {
     const gsapMock = createGsapMock();
     (window as any).gsap = gsapMock;
+    (window as any).IntersectionObserver = MockIntersectionObserver;
     document.body.innerHTML = MARKUP;
+    WIDGET_IDS.forEach((id) => {
+      const widget = document.getElementById(id);
+      if (widget) {
+        vi.spyOn(widget, 'getBoundingClientRect').mockReturnValue({
+          top: window.innerHeight + 100,
+          bottom: window.innerHeight + 300,
+          left: 0,
+          right: 100,
+          width: 100,
+          height: 200,
+          x: 0,
+          y: window.innerHeight + 100,
+          toJSON: () => ({}),
+        });
+      }
+    });
 
     document.dispatchEvent(new Event('DOMContentLoaded'));
 
-    expect(gsapMock.timeline).toHaveBeenCalledTimes(1);
-    expect(gsapMock.timeline).toHaveBeenCalledWith({
-      defaults: { duration: 0.6, ease: 'power3.out' },
-    });
+    const observer = MockIntersectionObserver.instances[0];
+    expect(observer.observed).toHaveLength(WIDGET_IDS.length);
 
-    const calls = gsapMock.tl.fromTo.mock.calls as any;
-    expect(calls.length).toBe(2);
-    // первая fromTo — выезд avatar-блока слева
-    expect(calls[0][0]).toBe(document.getElementById('blcok-avatar'));
-    expect(calls[0][1]).toEqual({ x: -100, opacity: 0 });
-    // вторая — стаггер информационных блоков (4 элемента)
-    expect(calls[1][0].length).toBe(4);
-    expect(calls[1][1]).toEqual({ scale: 0.8, opacity: 0, transformOrigin: 'center center' });
+    observer.trigger(observer.observed.map((target) => ({ target, isIntersecting: true })));
+
+    expect(gsapMock.fromTo).toHaveBeenCalledTimes(WIDGET_IDS.length);
+    expect(gsapMock.fromTo.mock.calls[0][0]).toBe(document.getElementById('block-info'));
+    expect(gsapMock.fromTo.mock.calls[0][1]).toMatchObject({
+      y: 34,
+      scale: 0.97,
+      opacity: 0,
+    });
+    expect(gsapMock.fromTo.mock.calls[0][2]).toMatchObject({
+      y: 0,
+      scale: 1,
+      opacity: 1,
+    });
   });
 
   it('Vite-режим: выбор изображения создаёт превью-аватар', () => {
