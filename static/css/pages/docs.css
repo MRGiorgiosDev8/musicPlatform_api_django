@@ -635,6 +635,12 @@ pre code {
   padding: 2px 0 8px;
   line-height: 1.75;
   overflow-x: hidden;
+  perspective: 1000px;
+}
+
+.readme-content .readme-parallax-line {
+  display: block;
+  will-change: transform;
 }
 
 .docs-main.text-body {

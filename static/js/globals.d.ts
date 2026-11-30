@@ -28,6 +28,7 @@ interface Window {
   Spinners: any;
   Utils: any;
   ScrollToPlugin: any;
+  ScrollTrigger: any;
   CustomBounce: any;
   CustomEase: any;
   SplitText: any;

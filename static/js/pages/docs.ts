@@ -99,7 +99,63 @@
   syncActiveLink();
   window.addEventListener('scroll', syncActiveLink, { passive: true });
 
-  if (reduceMotion || typeof window.gsap === 'undefined') return;
+  if (
+    reduceMotion ||
+    typeof window.gsap === 'undefined' ||
+    typeof window.ScrollTrigger === 'undefined' ||
+    typeof SplitText === 'undefined'
+  ) {
+    return;
+  }
+
+  // README badges live in the first paragraph and the title must stay still.
+  // Split the remaining text into real rendered lines so they reveal one by one.
+  const textBlocks = Array.from(
+    readme.querySelectorAll<HTMLElement>('p, h2, h3, h4, li, blockquote')
+  ).filter((element) => {
+    if (element.matches('h1')) return false;
+    if (element.parentElement?.closest('p, h2, h3, h4, li, blockquote')) return false;
+    if (
+      element === readme.firstElementChild &&
+      element.matches('p') &&
+      element.querySelector('img')
+    ) {
+      return false;
+    }
+    return Boolean(element.textContent?.trim());
+  });
+
+  textBlocks.forEach((element) => {
+    const split = new SplitText(element, {
+      type: 'lines',
+      linesClass: 'readme-parallax-line',
+    });
+    const lines = split.lines as HTMLElement[];
+
+    window.gsap.fromTo(
+      lines,
+      {
+        y: (index: number) => 12 + (index % 3) * 5,
+        opacity: 0,
+        rotateX: -8,
+        transformOrigin: '50% 100%',
+      },
+      {
+        y: 0,
+        opacity: 1,
+        rotateX: 0,
+        duration: 0.75,
+        stagger: 0.09,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 86%',
+          once: true,
+        },
+      }
+    );
+  });
+
   if (sidebar && window.matchMedia('(min-width: 992px)').matches) {
     window.gsap.fromTo(
       sidebar,

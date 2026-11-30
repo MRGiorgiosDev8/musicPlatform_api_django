@@ -19,6 +19,7 @@ import * as bootstrap from 'bootstrap';
 
 // GSAP + плагины (прежний набор из static/vendor/gsap)
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ScrollToPlugin from 'gsap/ScrollToPlugin';
 import CustomBounce from 'gsap/CustomBounce';
 import CustomEase from 'gsap/CustomEase';
@@ -34,6 +35,7 @@ import WaveSurfer from 'wavesurfer.js';
 import 'emoji-picker-element';
 
 gsap.registerPlugin(
+  ScrollTrigger,
   ScrollToPlugin,
   CustomBounce,
   CustomEase,
@@ -47,6 +49,7 @@ gsap.registerPlugin(
 // классические vendor-скрипты: first-party модули обращаются к этим именам
 // без импортов (см. static/js/globals.d.ts).
 window.gsap = gsap;
+window.ScrollTrigger = ScrollTrigger;
 window.bootstrap = bootstrap;
 window.WaveSurfer = WaveSurfer;
 window.ScrollToPlugin = ScrollToPlugin;
