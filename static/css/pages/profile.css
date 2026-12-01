@@ -58,7 +58,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(248, 249, 250, 0.9);
+    background: var(--color-card-bg-light);
 }
 
 .profile-avatar-shell {
@@ -1440,7 +1440,6 @@ body.public-comment-modal-open {
 
     .account-profile-page .profile-avatar-card {
         padding: 2.25rem 1.75rem;
-        background: var(--color-card-bg-light);
     }
 
     .account-profile-page .profile-avatar-shell {
@@ -1461,7 +1460,6 @@ body.public-comment-modal-open {
 
     .account-profile-page .profile-widget {
         padding: 1.65rem 1.8rem;
-        background: var(--color-card-bg-light);
     }
 
     .account-profile-page .profile-widget > .bi,
@@ -1497,7 +1495,7 @@ body.public-comment-modal-open {
         padding: 0.65rem 0.8rem;
         border: 1px solid rgba(31, 31, 31, 0.14);
         border-radius: 10px;
-        background: rgba(255, 255, 255, 0.26);
+        background: var(--color-card-bg-light);
         color: var(--color-text-dark);
     }
 

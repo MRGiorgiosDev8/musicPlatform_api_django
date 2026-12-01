@@ -135,9 +135,9 @@
     window.gsap.fromTo(
       lines,
       {
-        y: (index: number) => 12 + (index % 3) * 5,
+        y: (index: number) => 4 + (index % 3) * 2,
         opacity: 0,
-        rotateX: -8,
+        rotateX: -3,
         transformOrigin: '50% 100%',
       },
       {
