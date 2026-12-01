@@ -2,6 +2,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const readme = document.querySelector<HTMLElement>('.readme-content');
   if (!readme) return;
+
   const resolveHeading = (hash: string): HTMLElement | null => {
     const anchor = document.querySelector<HTMLElement>(hash);
     if (!anchor) return null;
@@ -125,36 +126,61 @@
     return Boolean(element.textContent?.trim());
   });
 
-  textBlocks.forEach((element) => {
-    const split = new SplitText(element, {
-      type: 'lines',
-      linesClass: 'readme-parallax-line',
-    });
-    const lines = split.lines as HTMLElement[];
+  type ReadmeMatchMediaConditions = {
+    isMobile: boolean;
+    isDesktop: boolean;
+  };
 
-    window.gsap.fromTo(
-      lines,
-      {
-        y: (index: number) => 4 + (index % 3) * 2,
-        opacity: 0,
-        rotateX: -3,
-        transformOrigin: '50% 100%',
-      },
-      {
-        y: 0,
-        opacity: 1,
-        rotateX: 0,
-        duration: 0.75,
-        stagger: 0.09,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: element,
-          start: 'top 86%',
-          once: true,
-        },
-      }
-    );
-  });
+  type ReadmeMatchMediaContext = {
+    conditions: ReadmeMatchMediaConditions;
+  };
+
+  const media = window.gsap.matchMedia();
+
+  media.add(
+    {
+      isMobile: '(max-width: 767.98px)',
+      isDesktop: '(min-width: 768px)',
+    },
+    (context: ReadmeMatchMediaContext) => {
+      const { isMobile } = context.conditions;
+
+      textBlocks.forEach((element) => {
+        const split = new SplitText(element, {
+          type: 'lines',
+          linesClass: 'readme-parallax-line',
+        });
+        const lines = split.lines as HTMLElement[];
+
+        window.gsap.fromTo(
+          lines,
+          isMobile
+            ? {
+                opacity: 0,
+              }
+            : {
+                y: (index: number) => 4 + (index % 3) * 2,
+                opacity: 0,
+                rotateX: -3,
+                transformOrigin: '50% 100%',
+              },
+          {
+            y: 0,
+            opacity: 1,
+            rotateX: 0,
+            duration: 0.75,
+            stagger: 0.09,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: element,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+      });
+    }
+  );
 
   if (sidebar && window.matchMedia('(min-width: 992px)').matches) {
     window.gsap.fromTo(
