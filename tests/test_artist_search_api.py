@@ -15,11 +15,21 @@ async def test_artist_search_requires_query(async_api_client):
 async def test_artist_search_returns_results(async_api_client, monkeypatch):
     async def fake_search(query, limit=20):
         return [
-            {"name": "Lil Yachty", "listeners": "1000", "mbid": "1"},
-            {"name": "Post Malone", "listeners": "2000", "mbid": "2"},
+            {
+                "name": "Lil Yachty",
+                "fans": 1000,
+                "url": "https://www.deezer.com/artist/1",
+                "deezer_id": 1,
+            },
+            {
+                "name": "Post Malone",
+                "fans": 2000,
+                "url": "https://www.deezer.com/artist/2",
+                "deezer_id": 2,
+            },
         ]
 
-    monkeypatch.setattr(artists_async, "_search_lastfm_artists_async", fake_search)
+    monkeypatch.setattr(artists_async, "_search_deezer_artists_async", fake_search)
 
     response = await async_api_client.get("/music_api/search/artists/?q=lil")
 
@@ -27,7 +37,7 @@ async def test_artist_search_returns_results(async_api_client, monkeypatch):
     payload = response.json()
     assert "results" in payload
     assert payload["results"][0]["name"] == "Lil Yachty"
-    assert payload["results"][0]["listeners"] == 1000
+    assert payload["results"][0]["fans"] == 1000
 
 
 async def test_artist_search_uses_cache_on_second_request(
@@ -37,9 +47,16 @@ async def test_artist_search_uses_cache_on_second_request(
 
     async def fake_search(query, limit=20):
         calls["count"] += 1
-        return [{"name": "Kendrick Lamar", "listeners": "123", "mbid": ""}]
+        return [
+            {
+                "name": "Kendrick Lamar",
+                "fans": 123,
+                "url": "https://www.deezer.com/artist/3",
+                "deezer_id": 3,
+            }
+        ]
 
-    monkeypatch.setattr(artists_async, "_search_lastfm_artists_async", fake_search)
+    monkeypatch.setattr(artists_async, "_search_deezer_artists_async", fake_search)
 
     first = await async_api_client.get("/music_api/search/artists/?q=kendrick")
     second = await async_api_client.get("/music_api/search/artists/?q=kendrick")

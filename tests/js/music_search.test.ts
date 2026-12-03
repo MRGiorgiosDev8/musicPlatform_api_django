@@ -15,18 +15,20 @@ describe('music_search P0', () => {
     );
   });
 
-  it('parseListeners parses numbers from formatted strings and nullable values', () => {
-    expect(musicSearch.parseListeners('1,234')).toBe(1234);
-    expect(musicSearch.parseListeners('1 234')).toBe(1234);
-    expect(musicSearch.parseListeners('')).toBe(0);
-    expect(musicSearch.parseListeners(null)).toBe(0);
-    expect(musicSearch.parseListeners(42)).toBe(42);
+  it('parsePopularity parses numbers from formatted strings and nullable values', () => {
+    expect(musicSearch.parsePopularity('1,234')).toBe(1234);
+    expect(musicSearch.parsePopularity('1 234')).toBe(1234);
+    expect(musicSearch.parsePopularity('')).toBe(0);
+    expect(musicSearch.parsePopularity(null)).toBe(0);
+    expect(musicSearch.parsePopularity(42)).toBe(42);
   });
 
-  it('getTrackPopularity falls back from listeners to playcount', () => {
-    expect(musicSearch.getTrackPopularity({ listeners: '9,999', playcount: '1' })).toBe(9999);
-    expect(musicSearch.getTrackPopularity({ listeners: '0', playcount: '2,500' })).toBe(2500);
-    expect(musicSearch.getTrackPopularity({ listeners: null, playcount: null })).toBe(0);
+  it('getTrackPopularity reads popularity (rank Deezer)', () => {
+    expect(musicSearch.getTrackPopularity({ popularity: '9,999' })).toBe(9999);
+    expect(musicSearch.getTrackPopularity({ popularity: '0' })).toBe(0);
+    expect(musicSearch.getTrackPopularity({ popularity: 42 })).toBe(42);
+    expect(musicSearch.getTrackPopularity({ popularity: null })).toBe(0);
+    expect(musicSearch.getTrackPopularity({})).toBe(0);
   });
 
   it('setCachedTrend/getCachedTrend returns cached data within TTL', () => {
@@ -52,29 +54,29 @@ describe('music_search P0', () => {
     expect(musicSearch.getCachedTrend('trend:broken')).toBeNull();
   });
 
-  it('prepareTracks filters by artist and sorts by listeners asc/desc', () => {
+  it('prepareTracks filters by artist and sorts by popularity asc/desc', () => {
     const tracks = [
-      { name: 'Track A', artist: 'Adele', listeners: '1,000' },
-      { name: 'Track B', artist: 'Bowie', listeners: '4,000' },
-      { name: 'Track C', artist: 'Adele', listeners: '2,000' },
-      { name: 'Track D', artist: '', playcount: '300' },
+      { name: 'Track A', artist: 'Adele', popularity: '1,000' },
+      { name: 'Track B', artist: 'Bowie', popularity: '4,000' },
+      { name: 'Track C', artist: 'Adele', popularity: '2,000' },
+      { name: 'Track D', artist: '', popularity: '300' },
     ];
 
     const filteredAdele = musicSearch.prepareTracks(tracks, {
       artistFilter: 'adele',
-      listenersSort: 'default',
+      popularitySort: 'default',
     });
     expect(filteredAdele.map((t: any) => t.name)).toEqual(['Track A', 'Track C']);
 
     const asc = musicSearch.prepareTracks(tracks, {
       artistFilter: 'all',
-      listenersSort: 'asc',
+      popularitySort: 'asc',
     });
     expect(asc.map((t: any) => t.name)).toEqual(['Track D', 'Track A', 'Track C', 'Track B']);
 
     const desc = musicSearch.prepareTracks(tracks, {
       artistFilter: 'all',
-      listenersSort: 'desc',
+      popularitySort: 'desc',
     });
     expect(desc.map((t: any) => t.name)).toEqual(['Track B', 'Track C', 'Track A', 'Track D']);
   });

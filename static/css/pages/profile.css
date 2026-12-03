@@ -1367,11 +1367,11 @@ body.public-comment-modal-open {
     }
 
     .account-profile-page .profile-default-icon-left {
-        left: 8%;
+        left: 21%;
     }
 
     .account-profile-page .profile-default-icon-right {
-        right: 8%;
+        right: 21%;
     }
 
     .account-profile-page .profile-desktop-kicker {
@@ -1433,7 +1433,6 @@ body.public-comment-modal-open {
 
     .account-profile-page .profile-avatar-card,
     .account-profile-page .profile-widget {
-        border: 1px solid rgba(31, 31, 31, 0.1);
         border-radius: 18px;
         box-shadow: 0 10px 28px rgba(23, 23, 23, 0.09);
     }

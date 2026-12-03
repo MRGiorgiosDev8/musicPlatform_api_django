@@ -34,13 +34,13 @@ describe('search_autocomplete', () => {
     expect(normalizeText('  Édith   Piaf ')).toBe('edith piaf');
   });
 
-  it('buildItems prefers startsWith and sorts by listeners', () => {
+  it('buildItems prefers startsWith and sorts by fans', () => {
     const { buildItems } = searchAutocomplete;
     const rows = [
-      { name: 'Lil Yachy', listeners: 5 },
-      { name: 'Lil Yachty', listeners: 5000 },
-      { name: 'Post Malone', listeners: 9000 },
-      { name: 'Lil Wayne', listeners: 8000 },
+      { name: 'Lil Yachy', fans: 5 },
+      { name: 'Lil Yachty', fans: 5000 },
+      { name: 'Post Malone', fans: 9000 },
+      { name: 'Lil Wayne', fans: 8000 },
     ];
     const items = buildItems(rows, 'lil ya');
     expect(items[0].label).toBe('Lil Yachty');
@@ -56,8 +56,8 @@ describe('search_autocomplete', () => {
         ok: true,
         json: async () => ({
           results: [
-            { name: 'Post Malone', listeners: 9000 },
-            { name: 'Lil Yachty', listeners: 8000 },
+            { name: 'Post Malone', fans: 9000 },
+            { name: 'Lil Yachty', fans: 8000 },
           ],
         }),
       });

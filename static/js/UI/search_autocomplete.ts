@@ -2,7 +2,7 @@
  * Автодополнение поиска артистов.
  *
  * Инициализируется немедленно при загрузке (script в конце body): читает DOM
- * (.form-search / #search-query), вешает listeners, рендерит dropdown, ходит за
+ * (.form-search / #search-query), вешает обработчики событий, рендерит dropdown, ходит за
  * подсказками в /music_api/search/artists/. В window ничего не пишет.
  *
  * Чистые хелперы (normalizeText, escapeHtml, buildItems) вынесены на верхний
@@ -14,7 +14,7 @@
 interface ArtistSuggestion {
   name: string;
   norm: string;
-  listeners: number;
+  fans: number;
 }
 
 interface SearchAutocompleteItem {
@@ -26,7 +26,7 @@ interface SearchAutocompleteItem {
 interface SearchRow {
   name?: string;
   artist?: string;
-  listeners?: number | string;
+  fans?: number | string;
 }
 
 const normalizeQuery = (value: string): string => value.trim();
@@ -64,7 +64,7 @@ const buildItems = (rows: SearchRow[], query: string): SearchAutocompleteItem[] 
     artists.push({
       name: artist,
       norm,
-      listeners: Number(row.listeners || 0),
+      fans: Number(row.fans || 0),
     });
   });
 
@@ -81,7 +81,7 @@ const buildItems = (rows: SearchRow[], query: string): SearchAutocompleteItem[] 
       const aStarts = normalizedQuery && a.norm.startsWith(normalizedQuery);
       const bStarts = normalizedQuery && b.norm.startsWith(normalizedQuery);
       if (aStarts !== bStarts) return aStarts ? -1 : 1;
-      if (a.listeners !== b.listeners) return b.listeners - a.listeners;
+      if (a.fans !== b.fans) return b.fans - a.fans;
       return a.name.length - b.name.length;
     })
     .forEach((artist) => {

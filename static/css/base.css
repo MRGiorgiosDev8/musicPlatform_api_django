@@ -357,7 +357,7 @@ body {
 }
 
 :root[data-theme="dark"] .track-artist,
-:root[data-theme="dark"] .track-listeners {
+:root[data-theme="dark"] .track-popularity {
     color: var(--color-text-muted) !important;
 }
 
@@ -378,7 +378,7 @@ body {
 }
 
 :root[data-theme="dark"] #year2025-container .year-track-meta .year-track-artist>span,
-:root[data-theme="dark"] #year2025-container .year-track-meta .year-track-listeners {
+:root[data-theme="dark"] #year2025-container .year-track-meta .year-track-popularity {
     color: var(--color-text-muted) !important;
 }
 

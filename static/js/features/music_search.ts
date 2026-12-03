@@ -12,18 +12,17 @@ interface MusicSearchTrack {
   mbid?: string | null;
   image_url?: string;
   url?: string;
-  listeners?: number | string | null;
-  playcount?: number | string | null;
+  popularity?: number | string | null;
 }
 
 interface MusicSearchState {
   artistFilter?: string;
-  listenersSort?: string;
+  popularitySort?: string;
   groupBy?: string;
 }
 
 interface MusicSearchFilters {
-  listenersSort: string;
+  popularitySort: string;
   groupBy: string;
   artistFilter: string;
 }
@@ -68,16 +67,14 @@ const showPopular = (): void => {
   if (popular) popular.style.display = '';
 };
 
-const parseListeners = (value: unknown): number => {
+const parsePopularity = (value: unknown): number => {
   if (typeof value === 'number') return value;
   const cleaned = String(value ?? '').replace(/[^\d]/g, '');
   return cleaned ? Number(cleaned) : 0;
 };
 
 const getTrackPopularity = (track: MusicSearchTrack | null | undefined): number => {
-  const listeners = parseListeners(track?.listeners);
-  if (listeners > 0) return listeners;
-  return parseListeners(track?.playcount);
+  return parsePopularity(track?.popularity);
 };
 
 const normalizeArtist = (track: { artist?: string } | null | undefined): string => {
@@ -92,19 +89,19 @@ const prepareTracks = (
   const safeTracks = Array.isArray(tracks) ? tracks : [];
   const safeState = state || {};
   const artistFilter = safeState.artistFilter || 'all';
-  const listenersSort = safeState.listenersSort || 'default';
+  const popularitySort = safeState.popularitySort || 'default';
 
   const filtered = safeTracks.filter((track) => {
     if (artistFilter === 'all') return true;
     return normalizeArtist(track).toLowerCase() === artistFilter;
   });
 
-  if (listenersSort === 'default') return filtered;
+  if (popularitySort === 'default') return filtered;
 
   return [...filtered].sort((a, b) => {
-    const aListeners = getTrackPopularity(a);
-    const bListeners = getTrackPopularity(b);
-    return listenersSort === 'asc' ? aListeners - bListeners : bListeners - aListeners;
+    const aPopularity = getTrackPopularity(a);
+    const bPopularity = getTrackPopularity(b);
+    return popularitySort === 'asc' ? aPopularity - bPopularity : bPopularity - aPopularity;
   });
 };
 
@@ -132,8 +129,8 @@ const setupMusicSearch = (): void => {
     searchBreadcrumb.insertAdjacentElement('afterend', searchLoader);
   }
 
-  const listenersSortControls = Array.from(
-    document.querySelectorAll<HTMLSelectElement>('[data-search-listeners-sort]')
+  const popularitySortControls = Array.from(
+    document.querySelectorAll<HTMLSelectElement>('[data-search-popularity-sort]')
   );
   const groupByControls = Array.from(
     document.querySelectorAll<HTMLSelectElement>('[data-search-group-by]')
@@ -192,14 +189,14 @@ const setupMusicSearch = (): void => {
   };
 
   const state: MusicSearchFilters = {
-    listenersSort: 'desc',
+    popularitySort: 'desc',
     groupBy: 'none',
     artistFilter: 'all',
   };
 
   const syncControlValues = (): void => {
-    listenersSortControls.forEach((control) => {
-      control.value = state.listenersSort;
+    popularitySortControls.forEach((control) => {
+      control.value = state.popularitySort;
     });
     groupByControls.forEach((control) => {
       control.value = state.groupBy;
@@ -569,9 +566,10 @@ const setupMusicSearch = (): void => {
     const artistButton = createArtistBioButton(normalizeArtist(track));
     pArtist.append(artistLabel, document.createTextNode(' '), artistButton);
 
-    const pListeners = document.createElement('p');
-    pListeners.className = 'track-listeners mb-0 small text-muted';
-    pListeners.textContent = `Прослушиваний: ${getTrackPopularity(track)}`;
+    const pPopularity = document.createElement('p');
+    pPopularity.className = 'track-popularity mb-0 small text-muted';
+    const popularityValue = Number(getTrackPopularity(track) || 0);
+    pPopularity.textContent = `Popularity: ${popularityValue.toLocaleString('ru-RU')}`;
 
     const hasAudio = Utils.hasAudioPreview(track.url);
     const favoriteControl = await createFavoriteControl(track, hasAudio);
@@ -580,7 +578,7 @@ const setupMusicSearch = (): void => {
     const titleRow = document.createElement('div');
     titleRow.className = 'd-flex align-items-center justify-content-between gap-2';
     titleRow.append(h5, favoriteControl);
-    trackMeta.append(titleRow, pArtist, pListeners);
+    trackMeta.append(titleRow, pArtist, pPopularity);
 
     const trackPlayer = document.createElement('div');
     trackPlayer.className = 'track-player me-sm-2';
@@ -757,9 +755,9 @@ const setupMusicSearch = (): void => {
     }
   });
 
-  listenersSortControls.forEach((control) => {
+  popularitySortControls.forEach((control) => {
     control.addEventListener('change', async () => {
-      state.listenersSort = control.value || 'default';
+      state.popularitySort = control.value || 'default';
       syncControlValues();
       currentPage = 1;
       if (currentQuery) await displayResults();
@@ -789,7 +787,7 @@ const setupMusicSearch = (): void => {
 
   resetFilterButtons.forEach((button) => {
     button.addEventListener('click', async () => {
-      state.listenersSort = 'desc';
+      state.popularitySort = 'desc';
       state.groupBy = 'none';
       state.artistFilter = 'all';
       syncControlValues();
@@ -825,7 +823,7 @@ if (typeof module !== 'undefined' && module.exports) {
     escapeHtml: escapeHtmlText,
     getCachedTrend,
     setCachedTrend,
-    parseListeners,
+    parsePopularity,
     getTrackPopularity,
     normalizeArtist,
     prepareTracks,

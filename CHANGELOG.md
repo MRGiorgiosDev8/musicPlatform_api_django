@@ -1,5 +1,36 @@
 ### История изменений <a id="changelog"></a>
 
+#### 2026-12-04 — «Топ артисты» на Apple Music RSS (US) + канонические имена через iTunes
+
+- **breaking (backend/trending)**: `/music_api/trending/` строится по топу песен Apple Music RSS (storefront `us`) вместо Deezer `/chart/{genre}/artists`.
+  - Ранжирование: треки чарта группируются по `artistId` из фида (без строкового разбора имен); ранг = лучшая позиция трека, при равенстве — больше треков выше.
+  - Каноническое имя артиста — iTunes Lookup по списку artistId (несколько ID в одном запросе); строковый fallback `_main_artist` используется только если lookup не ответил. Имена вида "Tyler, The Creator", "Earth, Wind & Fire", "Simon & Garfunkel" не режутся по `,` и `&`.
+  - fans/фото/deezer_id — Deezer `/search/artist` с точным (регистронезависимым) совпадением имени; релизы — Deezer `/artist/{id}/albums`; фото-фолбэк — TheAudioDB.
+  - Добавлен маппинг тегов жанров UI на ID жанров Apple (`apple_genre_id`); фильтр по полю `genres` трека. Если после фильтра артистов меньше limit — возвращаем сколько есть; пусто — `empty_reason: "no_artists_for_genre"`, без дополнения чужими жанрами.
+  - `meta`: вместо `deezer_genre_id` теперь `source: "apple"` и `apple_genre_id`.
+  - Deezer-обогащение: семафор + пауза между пачками; при `QuotaException` возвращается уже полученное (для остальных fans=0), неполный результат не кэшируется надолго.
+  - Российских артистов отдельно не исключаем — рынок задаёт storefront `us`.
+- **refactor (backend)**: Новый модуль `music_api/views/apple_trending_async.py`; в `deezer_async.py` добавлена `_get_deezer_artist_profiles_batch_async` (существующие функции не менялись).
+- **test**: Добавлены unit-тесты (`_main_artist`, группировка по artistId, iTunes Lookup с несколькими ID, QuotaException), обновлены `test_public_api.py` и `test_trending_theaudiodb_unit.py`.
+- **verify**: `pytest` (114 passed), `black`, `flake8` — успешно.
+
+---
+
+#### 2026-12-03 — Миграция Last.fm → Deezer + замена статистики
+
+- **breaking (backend/data)**: Полностью убрана зависимость от Last.fm (`LASTFM_KEY`, `ws.audioscrobbler.com`). Источники чартов/поиска/статистики переведены на публичный Deezer API (без ключа).
+  - API-поля: у треков вместо `listeners`/`playcount` — `popularity` (= `rank` Deezer); у артистов вместо `listeners`/`playcount` — `fans` (= `nb_fan`); в релизах вместо `playcount` — `fans` альбома. Поле `rank` в ответы не отдаётся.
+  - Для страницы артистов дозапрос `nb_fan` через `/artist/{id}` (в `/chart/{id}/artists` его нет) с кэшем 72ч и ограничением параллельности.
+  - Добавлен маппинг тегов жанров UI на ID жанров Deezer; неизвестные теги — fallback на глобальный чарт; в `meta` ответов добавлен `deezer_genre_id`.
+  - Apple-чарт (RSS) без `rank`: `popularity` считается от позиции, в UI не показывается.
+  - Preview-ссылки Deezer кэшируются не дольше 6 часов, обложки — надолго.
+- **feat (health)**: `/health/ready` — проверка `deezer_api` вместо `lastfm_api`.
+- **cleanup**: Удалены `LASTFM_KEY` из `.env.example`, `deploy.yml`, CI, настроек, документации; обновлены `service-worker.js`, `readme.md`, `docs_content.html`, `home.html`.
+- **test**: Обновлены backend-тесты (`test_public_api`, `test_artist_search_api`, `test_trending_theaudiodb_unit`) и frontend-тесты на новые поля.
+- **verify**: `pytest`, `test:js`, `typecheck`, `lint:js`, `build:frontend` — успешно.
+
+---
+
 #### 2026-11-02 — Фаза 4: vendor из node_modules вместо static/vendor
 
 - **refactor (frontend/vendor)**: Все vendor-ресурсы переведены с `static/vendor/` на импорты из npm в Vite:
@@ -525,12 +556,16 @@
 - Добавил `allowImportingTsExtensions` в `tsconfig.json` для импортов с расширением `.ts` при `noEmit: true`.
 - Удалил устаревшие legacy JS-игноры из `eslint.config.js`.
 
+---
+
 ## Перевод unit-тестов на TypeScript - 2026-11-06
 
 - Переведены unit-тесты фронтенда с JavaScript на TypeScript.
 - Все тесты в `tests/js` теперь написаны на TypeScript; логика тестов, assertions, моки и количество тестов не изменены.
 - Добавлена проверка типов фронтенда (`npm run typecheck`) в CI.
 - Обновлён статус фронтенд-тестирования: 109 passing tests в 35 TypeScript-файлах.
+
+---
 
 ## [2026-11-13] - Pitchfork Editorial Feed и модальное окно рецензий
 
@@ -543,3 +578,37 @@
 - **feat (editorial/animations)**: Добавлены stagger-анимации карточек, анимации открытия и закрытия модального окна, а также последовательное появление обложки и текста рецензии.
 - **refactor (editorial)**: Удалён spinner из модального окна после перехода на анимацию предварительно подготовленных элементов.
 - **verify**: Проверены `typecheck`, `lint:js`, `test:js` и production-сборка frontend через Vite.
+
+
+---
+
+#### 2026-12-04 — «Топ артисты» на Apple Music RSS (US) + канонические имена через iTunes
+
+- **breaking (backend/trending)**: `/music_api/trending/` строится по топу песен Apple Music RSS (storefront `us`) вместо Deezer `/chart/{genre}/artists`.
+  - Ранжирование: треки чарта группируются по `artistId` из фида (без строкового разбора имен); ранг = лучшая позиция трека, при равенстве — больше треков выше.
+  - Каноническое имя артиста — iTunes Lookup по списку artistId (несколько ID в одном запросе); строковый fallback `_main_artist` используется только если lookup не ответил. Имена вида "Tyler, The Creator", "Earth, Wind & Fire", "Simon & Garfunkel" не режутся по `,` и `&`.
+  - fans/фото/deezer_id — Deezer `/search/artist` с точным (регистронезависимым) совпадением имени; релизы — Deezer `/artist/{id}/albums`; фото-фолбэк — TheAudioDB.
+  - Добавлен маппинг тегов жанров UI на ID жанров Apple (`apple_genre_id`); фильтр по полю `genres` трека. Если после фильтра артистов меньше limit — возвращаем сколько есть; пусто — `empty_reason: "no_artists_for_genre"`, без дополнения чужими жанрами.
+  - `meta`: вместо `deezer_genre_id` теперь `source: "apple"` и `apple_genre_id`.
+  - Deezer-обогащение: семафор + пауза между пачками; при `QuotaException` возвращается уже полученное (для остальных fans=0), неполный результат не кэшируется надолго.
+  - Российских артистов отдельно не исключаем — рынок задаёт storefront `us`.
+- **refactor (backend)**: Новый модуль `music_api/views/apple_trending_async.py`; в `deezer_async.py` добавлена `_get_deezer_artist_profiles_batch_async` (существующие функции не менялись).
+- **test**: Добавлены unit-тесты (`_main_artist`, группировка по artistId, iTunes Lookup с несколькими ID, QuotaException), обновлены `test_public_api.py` и `test_trending_theaudiodb_unit.py`.
+- **verify**: `pytest` (114 passed), `black`, `flake8` — успешно.
+
+---
+
+#### 2026-12-03 — Миграция Last.fm → Deezer + замена статистики
+
+- **breaking (backend/data)**: Полностью убрана зависимость от Last.fm (`LASTFM_KEY`, `ws.audioscrobbler.com`). Источники чартов/поиска/статистики переведены на публичный Deezer API (без ключа).
+  - API-поля: у треков вместо `listeners`/`playcount` — `popularity` (= `rank` Deezer); у артистов вместо `listeners`/`playcount` — `fans` (= `nb_fan`); в релизах вместо `playcount` — `fans` альбома. Поле `rank` в ответы не отдаётся.
+  - Для страницы артистов дозапрос `nb_fan` через `/artist/{id}` (в `/chart/{id}/artists` его нет) с кэшем 72ч и ограничением параллельности.
+  - Добавлен маппинг тегов жанров UI на ID жанров Deezer; неизвестные теги — fallback на глобальный чарт; в `meta` ответов добавлен `deezer_genre_id`.
+  - Apple-чарт (RSS) без `rank`: `popularity` считается от позиции, в UI не показывается.
+  - Preview-ссылки Deezer кэшируются не дольше 6 часов, обложки — надолго.
+- **feat (health)**: `/health/ready` — проверка `deezer_api` вместо `lastfm_api`.
+- **cleanup**: Удалены `LASTFM_KEY` из `.env.example`, `deploy.yml`, CI, настроек, документации; обновлены `service-worker.js`, `readme.md`, `docs_content.html`, `home.html`.
+- **test**: Обновлены backend-тесты (`test_public_api`, `test_artist_search_api`, `test_trending_theaudiodb_unit`) и frontend-тесты на новые поля.
+- **verify**: `pytest`, `test:js`, `typecheck`, `lint:js`, `build:frontend` — успешно.
+
+---

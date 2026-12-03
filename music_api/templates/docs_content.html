@@ -15,7 +15,7 @@ alt="Deploy" /></p>
 <hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%; margin-top: -0.8rem;">
 <p><strong>RubySound.fm</strong> — полнофункциональный музыкальный
 агрегатор с асинхронной архитектурой на Django + DRF, объединяющий
-данные из Last.fm, TheAudioDB,Deezer и iTunes.</p>
+данные из Deezer, TheAudioDB, iTunes, Wikipedia и Apple Music.</p>
 <p>Проект построен на <strong>ASGI-архитектуре</strong>, поддерживает
 высокую нагрузку за счет параллельных запросов и включает глубокую
 систему взаимодействия с пользователем.</p>
@@ -143,8 +143,8 @@ Django/Channels и ASGI-приложение.</li>
 <li><strong>Redis</strong> — кэширование и backend для Channels.</li>
 <li><strong>Django Channels + WebSocket</strong> — realtime presence,
 комментарии и уведомления.</li>
-<li><strong>httpx/aiohttp</strong> — асинхронные запросы к Last.fm,
-TheAudioDB, iTunes, Deezer и Wikipedia.</li>
+<li><strong>httpx/aiohttp</strong> — асинхронные запросы к Deezer,
+TheAudioDB, iTunes и Wikipedia.</li>
 <li><strong>drf-spectacular</strong> — OpenAPI-документация, Swagger UI
 и ReDoc.</li>
 <li><strong>django-prometheus</strong> — endpoint <code>/metrics</code>
@@ -424,7 +424,7 @@ JWT-авторизации успешно выдержала нагрузочн�
 (<code>thresholds</code>) успешно пройдены. Пиковое время ответа для 95%
 запросов составило всего <code>p95 = 544.9 ms</code> (при лимите в
 <code>1500 ms</code>), что подтверждает эффективную работу кэширования
-тяжелых внешних интеграций (Last.fm, iTunes,Deezer) внутри
+тяжелых внешних интеграций (Deezer, iTunes, TheAudioDB) внутри
 <strong>Redis</strong>.</li>
 </ul>
 <hr style="border-top: 1px solid #b6b6b6; opacity: 1; display: block; width: 100%;">
@@ -440,7 +440,7 @@ JWT-авторизации успешно выдержала нагрузочн�
 <ul>
 <li><strong>pytest-asyncio</strong> — поддержка асинхронных тестов.</li>
 <li><strong>respx</strong> — мокирование внешних API
-(iTunes/Last.fm).</li>
+(iTunes/Deezer).</li>
 <li><strong>pytest-cov</strong> — отчеты о покрытии кода.</li>
 <li><strong>Vitest + jsdom</strong> — unit-тесты frontend-логики и
 DOM-сценариев.</li>
@@ -631,22 +631,22 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href=
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="va">ALLOWED_HOSTS</span><span class="op">=</span><span class="pp">*</span></span>
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="co"># API-ключ Last.fm</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="va">LASTFM_KEY</span><span class="op">=</span>your_lastfm_api_key_here</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Настройки Redis</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="va">REDIS_PORT</span><span class="op">=</span>6379</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="va">REDIS_DB</span><span class="op">=</span>0</span></code></pre></div>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="va">ALLOWED_HOSTS</span><span class="op">=</span><span class="pp">*</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Настройки Redis</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="va">REDIS_PORT</span><span class="op">=</span>6379</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="va">REDIS_DB</span><span class="op">=</span>0</span></code></pre></div>
 <p>Для генерации нового случайного значения SECRET_KEY выполните:</p>
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">&quot;from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())&quot;</span></span></code></pre></div>
 <h3 id="key-получение-api-ключей">🔑 Получение API ключей</h3>
 <ul>
-<li>Зарегистрируйтесь на <a
-href="https://www.last.fm/api/account/create">Last.fm API</a> и получите
-персональный API-ключ.</li>
-<li>Вставьте полученный ключ в переменную <code>LASTFM_KEY</code> в
-файле <code>.env</code>.</li>
+<li>Публичный <a href="https://developers.deezer.com/api">Deezer API</a>
+работает <strong>без ключа</strong> и используется как основной источник
+чартов, поиска и статистики (popularity/fans).</li>
+<li>Для фото артистов используется <a
+href="https://www.theaudiodb.com">TheAudioDB</a> (переменная
+<code>THEAUDIO_DB_API_KEY</code>, опционально).</li>
 </ul>
 <h3 id="-предварительные-требования">🛠 Предварительные требования</h3>
 <p>Для корректной работы проекта в локальной среде (при запуске без

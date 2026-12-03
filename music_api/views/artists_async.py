@@ -9,82 +9,117 @@ import logging
 from asgiref.sync import async_to_sync
 
 # Асинхронные сервисные функции
-from .services_async import (
-    _get_lastfm_artists_by_genre_async,
-    _get_lastfm_artists_chart_async,
-    _get_lastfm_releases_batch_async,
-    _get_theaudiodb_artists_batch_async,
-    _search_lastfm_artists_async,
+from .services_async import _get_theaudiodb_artists_batch_async
+from .apple_trending_async import (
+    TRENDING_APPLE_COUNT,
+    TRENDING_STOREFRONT,
+    _aggregate_apple_artists,
+    _apple_genre_id_for_tag,
+    _get_apple_artist_names_batch_async,
+    _get_apple_music_songs_async,
+)
+from .deezer_async import (
+    _get_deezer_albums_batch_async,
+    _get_deezer_artist_profiles_batch_async,
+    _search_deezer_artists_async,
 )
 
 DEFAULT_ARTIST_COUNT = 16
 CACHE_TIMEOUT = 600  # 10 минут
-CACHE_VERSION = "v7"
+CACHE_VERSION = "v9"
 
 THEAUDIODB_ARTISTS_BATCH_LIMIT = 40
-LASTFM_RELEASES_BATCH_LIMIT = 75
-LASTFM_CHART_LIMIT = 75
+DEEZER_ALBUMS_BATCH_LIMIT = 75
+CHART_LIMIT = 75
 
 logger = logging.getLogger(__name__)
 
 
 async def _async_get_artists(genre=None, limit=DEFAULT_ARTIST_COUNT):
-    """Асинхронное получение трендовых артистов с batch обогащением"""
+    """Асинхронное получение трендовых артистов.
+
+    Ранжирование: топ-песни Apple Music RSS (US), группировка по artistId.
+    Канонические имена — iTunes Lookup, fans/фото/id — Deezer /search/artist,
+    фото-фолбэк — TheAudioDB, релизы — Deezer /artist/{id}/albums.
+    """
     cache_key = f"trending_artists_full:{CACHE_VERSION}:{genre or 'all'}:{limit}"
     cached = cache.get(cache_key)
     if cached:
         return cached, True
 
     try:
-        if genre:
-            artists_raw = await _get_lastfm_artists_by_genre_async(genre, limit)
+        apple_genre_id = _apple_genre_id_for_tag(genre)
+        tracks = await _get_apple_music_songs_async(
+            country=TRENDING_STOREFRONT,
+            count=TRENDING_APPLE_COUNT,
+            genre_id=apple_genre_id,
+        )
+        aggregated = _aggregate_apple_artists(tracks, limit)[:limit]
+
+        if not aggregated:
+            data = {"artists": []}
+            if apple_genre_id is not None:
+                data["empty_reason"] = "no_artists_for_genre"
+            cache.set(cache_key, data, timeout=CACHE_TIMEOUT)
+            return data, False
+
+        artist_ids = [art["artist_id"] for art in aggregated]
+        names_lookup = await _get_apple_artist_names_batch_async(
+            artist_ids, country=TRENDING_STOREFRONT
+        )
+        names = [
+            names_lookup.get(art["artist_id"]) or art["name"] for art in aggregated
+        ]
+
+        profiles_result, theaudiodb_photos = await asyncio.gather(
+            _get_deezer_artist_profiles_batch_async(names),
+            _get_theaudiodb_artists_batch_async(
+                [{"name": n} for n in names[:THEAUDIODB_ARTISTS_BATCH_LIMIT]]
+            ),
+            return_exceptions=True,
+        )
+
+        quota_hit = False
+        if isinstance(profiles_result, Exception):
+            logger.error(f"Deezer profiles batch fail: {profiles_result}")
+            profiles = {}
         else:
-            artists_raw = await _get_lastfm_artists_chart_async(limit)
-
-        if not artists_raw:
-            return {"artists": []}, False
-
-        artists_raw = artists_raw[:limit]
-
-        theaudiodb_photos_task = _get_theaudiodb_artists_batch_async(
-            artists_raw[:THEAUDIODB_ARTISTS_BATCH_LIMIT]
-        )
-        releases_task = _get_lastfm_releases_batch_async(
-            artists_raw[:LASTFM_RELEASES_BATCH_LIMIT]
-        )
-
-        theaudiodb_photos, releases_data = await asyncio.gather(
-            theaudiodb_photos_task, releases_task, return_exceptions=True
-        )
+            profiles, quota_hit = profiles_result
 
         if isinstance(theaudiodb_photos, Exception):
             logger.error(f"TheAudioDB batch fail: {theaudiodb_photos}")
             theaudiodb_photos = {}
 
-        if isinstance(releases_data, Exception):
-            logger.error(f"Last.fm releases fail: {releases_data}")
-            releases_data = {}
+        albums_input = [
+            {"name": name, "deezer_id": profiles.get(name, {}).get("deezer_id", "")}
+            for name in names
+        ]
+        albums_data = await _get_deezer_albums_batch_async(
+            albums_input, limit=DEEZER_ALBUMS_BATCH_LIMIT
+        )
+        if isinstance(albums_data, Exception):
+            logger.error(f"Deezer albums batch fail: {albums_data}")
+            albums_data = {}
 
         enriched_artists = []
-        for art in artists_raw:
-            name = art["name"]
+        for name in names:
+            profile = profiles.get(name, {}) or {}
+            photo = profile.get("picture_xl") or theaudiodb_photos.get(name) or ""
             enriched_artists.append(
                 {
                     "name": name,
-                    "photo_url": theaudiodb_photos.get(name) or "",
-                    "listeners": art.get("listeners", 0),
-                    "playcount": art.get("playcount", 0),
-                    "releases": releases_data.get(name, []),
+                    "photo_url": photo,
+                    "fans": profile.get("fans", 0),
+                    "deezer_id": profile.get("deezer_id") or "",
+                    "releases": albums_data.get(name, []),
                 }
             )
 
-        # Сортируем по количеству прослушиваний (сначала listeners, потом playcount)
-        enriched_artists.sort(
-            key=lambda artist: (artist["listeners"], artist["playcount"]), reverse=True
-        )
-
         data = {"artists": enriched_artists}
-        cache.set(cache_key, data, timeout=CACHE_TIMEOUT)
+        # Порядок — по рангу чарта (уже отсортирован в _aggregate_apple_artists).
+        # При QuotaException не кэшируем неполный результат надолго.
+        timeout = CACHE_TIMEOUT if not quota_hit else 120
+        cache.set(cache_key, data, timeout=timeout)
         return data, False
 
     except Exception as e:
@@ -104,25 +139,28 @@ class TrendingArtistsAPIView(APIView):
 
         try:
             limit = int(limit_str)
-            if limit <= 0 or limit > LASTFM_CHART_LIMIT:
+            if limit <= 0 or limit > CHART_LIMIT:
                 raise ValueError()
         except ValueError:
-            return Response(
-                {"error": f"Limit must be 1-{LASTFM_CHART_LIMIT}"}, status=400
-            )
+            return Response({"error": f"Limit must be 1-{CHART_LIMIT}"}, status=400)
 
         try:
             data, cached_flag = async_to_sync(_async_get_artists)(genre, limit)
 
-            response_data = {
-                "artists": data.get("artists", []),
-                "meta": {
-                    "genre": genre or "all",
-                    "count": len(data.get("artists", [])),
-                    "limit": limit,
-                    "cached": cached_flag,
-                },
+            artists = data.get("artists", [])
+            meta = {
+                "genre": genre or "all",
+                "source": "apple",
+                "apple_genre_id": _apple_genre_id_for_tag(genre),
+                "count": len(artists),
+                "limit": limit,
+                "cached": cached_flag,
             }
+            empty_reason = data.get("empty_reason")
+            if empty_reason:
+                meta["empty_reason"] = empty_reason
+
+            response_data = {"artists": artists, "meta": meta}
             return Response(response_data, status=status.HTTP_200_OK)
 
         except Exception as e:
@@ -150,16 +188,14 @@ class ArtistSearchAPIView(APIView):
         locale = (request.META.get("HTTP_ACCEPT_LANGUAGE") or "").split(",")[
             0
         ].strip().lower() or "default"
-        cache_key = f"artist_search:{normalized_query}:{locale}"
+        cache_key = f"artist_search:v2:{normalized_query}:{locale}"
 
         cached = cache.get(cache_key)
         if isinstance(cached, list):
             return Response({"results": cached, "meta": {"cached": True}}, status=200)
 
         try:
-            raw = async_to_sync(_search_lastfm_artists_async)(
-                query, limit=LASTFM_CHART_LIMIT
-            )
+            raw = async_to_sync(_search_deezer_artists_async)(query, limit=CHART_LIMIT)
             results = []
             for artist in raw or []:
                 name = str(artist.get("name") or "").strip()
@@ -169,8 +205,8 @@ class ArtistSearchAPIView(APIView):
                     {
                         "name": name,
                         "url": artist.get("url") or "",
-                        "listeners": int(artist.get("listeners") or 0),
-                        "mbid": artist.get("mbid") or "",
+                        "fans": int(artist.get("fans") or 0),
+                        "deezer_id": artist.get("deezer_id") or "",
                     }
                 )
             cache.set(cache_key, results, timeout=CACHE_TIMEOUT)

@@ -8,11 +8,11 @@ declare module '../../../static/js/features/year2025.ts' {
   export const buildYearChartUrl: any;
   export const extractYearTracks: any;
   export const hasAudioPreview: any;
-  export const resolveTrackPlaycount: any;
+  export const resolveTrackPopularity: any;
 }
 
 export const Year2025App = yearModule.Year2025App;
 export const buildYearChartUrl = yearModule.buildYearChartUrl;
 export const extractYearTracks = yearModule.extractYearTracks;
 export const hasAudioPreview = yearModule.hasAudioPreview;
-export const resolveTrackPlaycount = yearModule.resolveTrackPlaycount;
+export const resolveTrackPopularity = yearModule.resolveTrackPopularity;

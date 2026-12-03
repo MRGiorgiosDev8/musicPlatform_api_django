@@ -10,13 +10,14 @@ from asgiref.sync import async_to_sync
 
 # Асинхронные сервисные функции
 from .services_async import (
-    _get_lastfm_tracks_chart_async,
-    _get_lastfm_tracks_by_genre_async,
-    _search_lastfm_tracks_async,
     _get_apple_music_chart_async,
-    _get_lastfm_track_stats_batch_async,
     _get_itunes_batch_async,
     _get_deezer_batch_async,
+)
+from .deezer_async import (
+    _deezer_genre_id_for_tag,
+    _get_deezer_tracks_chart_async,
+    _search_deezer_tracks_async,
 )
 
 DEFAULT_TRACK_COUNT = 15
@@ -24,7 +25,7 @@ CACHE_TIMEOUT = 600  # 10 минут
 
 ITUNES_BATCH_LIMIT = 25
 DEEZER_BATCH_LIMIT = 40
-LASTFM_BATCH_LIMIT = 75
+TRACKS_LIMIT = 75
 
 logger = logging.getLogger(__name__)
 
@@ -50,6 +51,12 @@ class TrackPagination(PageNumberPagination):
 
 
 async def _enrich_tracks_list_async(tracks_list):
+    """Обогащение сохранённых треков (избранное): обложки/превью/популярность.
+
+    Используется PlaylistMeAPIView для треков вида {name, artist, mbid?}.
+    Чарты и поиск берут данные напрямую из Deezer (обложки/превью уже
+    приходят в ответе) и этот шаг пропускают.
+    """
     if not tracks_list:
         return []
 
@@ -89,9 +96,6 @@ async def _enrich_tracks_list_async(tracks_list):
     itunes_data = itunes_data if not isinstance(itunes_data, Exception) else {}
     deezer_data = deezer_data if not isinstance(deezer_data, Exception) else {}
 
-    # Обработка исключений
-    itunes_data = itunes_data if not isinstance(itunes_data, Exception) else {}
-
     # Собираем финальные данные
     enriched = []
     for tr in tracks_list:
@@ -115,24 +119,24 @@ async def _enrich_tracks_list_async(tracks_list):
         dz_res = deezer_data.get(track_key, {})
 
         cover = it_res.get("cover") or dz_res.get("cover")
-        preview = it_res.get("preview")
+        preview = it_res.get("preview") or dz_res.get("preview")
 
         enriched.append(
             {
                 "name": name,
                 "artist": artist,
-                "listeners": tr.get("listeners", 0),
-                "playcount": tr.get("playcount", 0),
+                "popularity": dz_res.get("popularity", 0) or 0,
                 "url": preview or "",
                 "image_url": cover or "/static/images/default.svg",
                 "mbid": tr.get("mbid", ""),
+                "deezer_track_id": dz_res.get("deezer_track_id", ""),
             }
         )
     return enriched
 
 
 class YearChartAPIView(APIView):
-    """API для получения чарта треков"""
+    """API для получения чарта треков (Deezer)"""
 
     permission_classes = [AllowAny]
     throttle_classes = [AnonRateThrottle, UserRateThrottle]
@@ -140,22 +144,15 @@ class YearChartAPIView(APIView):
     async def _get_chart_data_async(self, genre, limit):
         """Асинхронное получение данных чарта"""
         try:
-            if genre:
-                raw = await _get_lastfm_tracks_by_genre_async(genre, limit)
-            else:
-                raw = await _get_lastfm_tracks_chart_async(limit)
+            genre_id = _deezer_genre_id_for_tag(genre)
+            raw = await _get_deezer_tracks_chart_async(genre_id, limit)
 
             if not raw:
                 return []
 
-            enriched = await _enrich_tracks_list_async(raw)
-
-            # Сортируем по количеству прослушиваний (сначала listeners, потом playcount)
-            enriched.sort(
-                key=lambda track: (track["listeners"], track["playcount"]), reverse=True
-            )
-
-            return enriched
+            # Сортируем по популярности (rank Deezer), по убыванию
+            raw.sort(key=lambda track: track["popularity"], reverse=True)
+            return raw
 
         except Exception as e:
             logger.error(f"Chart data fetch error: {e}", exc_info=True)
@@ -167,17 +164,25 @@ class YearChartAPIView(APIView):
 
         try:
             limit = int(limit_str)
-            if limit <= 0 or limit > LASTFM_BATCH_LIMIT:
+            if limit <= 0 or limit > TRACKS_LIMIT:
                 raise ValueError()
         except ValueError:
-            return Response(
-                {"error": f"Limit must be 1-{LASTFM_BATCH_LIMIT}"}, status=400
-            )
+            return Response({"error": f"Limit must be 1-{TRACKS_LIMIT}"}, status=400)
 
-        cache_key = f"tracks_chart:{genre or 'all'}:{limit}"
+        cache_key = f"tracks_chart:v2:{genre or 'all'}:{limit}"
         cached = cache.get(cache_key)
         if cached:
-            return Response({"tracks": cached, "meta": {"cached": True}}, status=200)
+            return Response(
+                {
+                    "tracks": cached,
+                    "meta": {
+                        "source": "deezer",
+                        "deezer_genre_id": _deezer_genre_id_for_tag(genre),
+                        "cached": True,
+                    },
+                },
+                status=200,
+            )
 
         try:
             enriched = async_to_sync(self._get_chart_data_async)(genre, limit)
@@ -185,13 +190,26 @@ class YearChartAPIView(APIView):
             if enriched:
                 cache.set(cache_key, enriched, timeout=CACHE_TIMEOUT)
                 return Response(
-                    {"tracks": enriched, "meta": {"cached": False}}, status=200
+                    {
+                        "tracks": enriched,
+                        "meta": {
+                            "source": "deezer",
+                            "deezer_genre_id": _deezer_genre_id_for_tag(genre),
+                            "cached": False,
+                        },
+                    },
+                    status=200,
                 )
             else:
                 return Response(
                     {
                         "tracks": [],
-                        "meta": {"cached": False, "error": "No data available"},
+                        "meta": {
+                            "source": "deezer",
+                            "deezer_genre_id": _deezer_genre_id_for_tag(genre),
+                            "cached": False,
+                            "error": "No data available",
+                        },
                     },
                     status=200,
                 )
@@ -209,10 +227,13 @@ class TrackSearchAPIView(APIView):
     pagination_class = TrackPagination
 
     async def _search_and_enrich_async(self, query, page):
-        """Асинхронный поиск и обогащение треков"""
+        """Deezer search уже возвращает обложки и превью — только валидируем."""
         try:
-            enriched_page = await _enrich_tracks_list_async(page)
-            return enriched_page
+            return [
+                tr
+                for tr in (page or [])
+                if isinstance(tr, dict) and tr.get("name") and tr.get("artist")
+            ]
         except Exception as e:
             logger.error(f"Search enrich error: {e}", exc_info=True)
             return []
@@ -227,13 +248,11 @@ class TrackSearchAPIView(APIView):
             locale = (request.META.get("HTTP_ACCEPT_LANGUAGE") or "").split(",")[
                 0
             ].strip().lower() or "default"
-            cache_key_raw = (
-                f"search_raw:{normalized_query}:{LASTFM_BATCH_LIMIT}:{locale}"
-            )
+            cache_key_raw = f"search_raw:v2:{normalized_query}:{TRACKS_LIMIT}:{locale}"
             tracks_raw = cache.get(cache_key_raw)
             if not tracks_raw:
-                tracks_raw = async_to_sync(_search_lastfm_tracks_async)(
-                    query, limit=LASTFM_BATCH_LIMIT
+                tracks_raw = async_to_sync(_search_deezer_tracks_async)(
+                    query, limit=TRACKS_LIMIT
                 )
 
                 cache.set(cache_key_raw, tracks_raw, timeout=CACHE_TIMEOUT)
@@ -246,7 +265,7 @@ class TrackSearchAPIView(APIView):
 
             page_number = request.query_params.get(paginator.page_query_param, "1")
             cache_key_enriched = (
-                "search_enriched:"
+                "search_enriched:v2:"
                 f"{normalized_query}:{locale}:{page_number}:{paginator.page_size}"
             )
             cached_enriched = cache.get(cache_key_enriched)
@@ -271,7 +290,12 @@ class TrackSearchAPIView(APIView):
 
 
 class DeezerChartAPIView(APIView):
-    """API для получения чарта треков (Apple Music RSS)"""
+    """API для получения чарта треков (Apple Music RSS).
+
+    Название класса историческое; источник — Apple Music RSS. У Apple-чарта
+    нет rank, поэтому ``popularity`` считается от позиции в чарте и в UI
+    не показывается (используется только для сортировки).
+    """
 
     permission_classes = [AllowAny]
     throttle_classes = [AnonRateThrottle, UserRateThrottle]
@@ -289,7 +313,7 @@ class DeezerChartAPIView(APIView):
             return Response({"error": "Count must be 1-100"}, status=400)
 
         try:
-            cache_key = f"apple_chart:{country}:{count}:{chart_type}"
+            cache_key = f"apple_chart:v2:{country}:{count}:{chart_type}"
             cached = cache.get(cache_key)
             if cached:
                 return Response(
@@ -308,13 +332,9 @@ class DeezerChartAPIView(APIView):
                 tracks_raw[:itunes_limit], limit=itunes_limit
             )
             itunes_data = itunes_data if not isinstance(itunes_data, Exception) else {}
-            lastfm_stats = async_to_sync(_get_lastfm_track_stats_batch_async)(
-                tracks_raw
-            )
-            lastfm_stats = lastfm_stats if isinstance(lastfm_stats, dict) else {}
 
             enriched = []
-            for tr in tracks_raw:
+            for index, tr in enumerate(tracks_raw):
                 track_key = (tr.get("name"), tr.get("artist"))
                 it_res = itunes_data.get(track_key, {})
                 cover = (
@@ -323,16 +343,15 @@ class DeezerChartAPIView(APIView):
                     or "/static/images/default.svg"
                 )
                 preview = it_res.get("preview") or ""
-                stats = lastfm_stats.get((tr.get("name"), tr.get("artist")), {})
                 enriched.append(
                     {
                         "name": tr.get("name") or "",
                         "artist": tr.get("artist") or "",
-                        "listeners": int(stats.get("listeners", 0)),
-                        "playcount": int(stats.get("playcount", 0)),
+                        "popularity": max(count - index, 0),
                         "url": preview,
                         "image_url": cover,
                         "mbid": "",
+                        "deezer_track_id": "",
                     }
                 )
 

@@ -6,10 +6,7 @@ from django.shortcuts import render, redirect
 # Используется для логирования ошибок и событий
 logger = logging.getLogger(__name__)
 
-# API-ключ Last.fm
-# Загружается из переменных окружения
-# (не хранится в коде и не коммитится в репозиторий)
-LASTFM_KEY = config("LASTFM_KEY")
+# Ключ TheAudioDB (публичный API Deezer не требует ключа)
 THEAUDIO_DB_API_KEY = config("THEAUDIO_DB_API_KEY", default="123")
 
 

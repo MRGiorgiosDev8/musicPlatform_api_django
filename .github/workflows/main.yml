@@ -113,7 +113,6 @@ jobs:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/music_platform
           REDIS_HOST: localhost
           SECRET_KEY: ci-test-key
-          LASTFM_KEY: test-key
           DEBUG: true
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/music_platform
         run: |
@@ -126,7 +125,6 @@ jobs:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/music_platform
           REDIS_HOST: localhost
           SECRET_KEY: ci-test-key
-          LASTFM_KEY: test-key
           DEBUG: true
           TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/music_platform
         run: |

@@ -11,8 +11,7 @@ interface YearTrack {
   url?: string;
   image_url?: string;
   mbid?: string;
-  playcount?: number | string;
-  listeners?: number | string;
+  popularity?: number | string;
 }
 
 interface YearChartResponse {
@@ -36,14 +35,10 @@ const hasAudioPreview = (url: string | undefined | null): boolean => {
   return Boolean(url && /\.(mp3|m4a)(\?.*)?$/i.test(url));
 };
 
-const resolveTrackPlaycount = (track: YearTrack): string | number => {
-  const playcount = track?.playcount;
-  if (playcount !== undefined && playcount !== null && playcount !== '') {
-    return String(playcount);
-  }
-  const listeners = track?.listeners;
-  if (listeners !== undefined && listeners !== null && listeners !== '') {
-    return String(listeners);
+const resolveTrackPopularity = (track: YearTrack): string | number => {
+  const popularity = track?.popularity;
+  if (popularity !== undefined && popularity !== null && popularity !== '') {
+    return String(popularity);
   }
   return 0;
 };
@@ -55,6 +50,7 @@ const Year2025App = {
   audioControlsInitialized: false,
   renderVersion: 0,
   isAuthenticated: false,
+  currentSource: 'deezer' as string,
   marqueeResizeRafId: null as number | null,
   marqueeResizeBound: false,
 
@@ -265,7 +261,7 @@ const Year2025App = {
       metaWrap.className = 'year-track-meta';
 
       const title = document.createElement('h6');
-      title.className = 'card-title mb-1 year-track-title flex-grow-1';
+      title.className = 'card-title mb-2 year-track-title flex-grow-1';
       title.setAttribute('title', t.name);
 
       const titleTrack = document.createElement('span');
@@ -303,7 +299,7 @@ const Year2025App = {
 
       const artistName = t.artist || 'Unknown artist';
       const artistP = document.createElement('p');
-      artistP.className = 'card-text small mb-1 year-track-artist';
+      artistP.className = 'card-text small mb-2 year-track-artist';
       artistP.style.borderLeft = '3px solid rgba(255, 13, 0, 0.73)';
       artistP.style.borderRadius = '3px';
       artistP.style.paddingLeft = '4px';
@@ -341,15 +337,21 @@ const Year2025App = {
         new bootstrap.Tooltip(artistButton);
       }
 
-      const listenersP = document.createElement('p');
-      listenersP.className = 'card-text small text-muted mb-2 year-track-listeners';
-
-      const count = resolveTrackPlaycount(t);
-      listenersP.textContent = `Прослушиваний: ${count}`;
-
       metaWrap.appendChild(titleRow);
       metaWrap.appendChild(artistP);
-      metaWrap.appendChild(listenersP);
+
+      // У Apple-чарта нет рейтинга Deezer — число популярности не показываем,
+      // сортировка идёт по позиции (popularity проставлен на бэкенде).
+      if (this.currentSource !== 'apple') {
+        const popularityP = document.createElement('p');
+        popularityP.className = 'card-text small text-muted mb-2 year-track-popularity';
+
+        const count = resolveTrackPopularity(t);
+        const numeric = Number(count) || 0;
+        popularityP.textContent = `Popularity: ${numeric.toLocaleString('ru-RU')}`;
+        metaWrap.appendChild(popularityP);
+      }
+
       cardBody.appendChild(metaWrap);
 
       const previewMount = document.createElement('div');
@@ -381,6 +383,8 @@ const Year2025App = {
   async load(genre: string = ''): Promise<void> {
     const isGenre = Boolean(genre);
     const cacheKey = genre || 'all';
+    // Источник определяем по URL: без жанра — Apple-чарт, с жанром — Deezer.
+    this.currentSource = isGenre ? 'deezer' : 'apple';
     const cached = Utils.getCached(this.cache, cacheKey);
     if (cached) {
       await this.render(cached);
@@ -394,8 +398,12 @@ const Year2025App = {
         : buildYearChartUrl(this.URL);
       const data = await Utils.fetchData(url);
       const tracks = extractYearTracks(data);
+      const responseSource = String(
+        (data as { meta?: { source?: string } })?.meta?.source || ''
+      ).toLowerCase();
+      if (responseSource) this.currentSource = responseSource;
       tracks.sort(
-        (a, b) => (resolveTrackPlaycount(b) as number) - (resolveTrackPlaycount(a) as number)
+        (a, b) => (resolveTrackPopularity(b) as number) - (resolveTrackPopularity(a) as number)
       );
 
       if (!tracks.length) {
@@ -427,7 +435,7 @@ if (typeof module !== 'undefined' && module.exports) {
     buildYearChartUrl,
     extractYearTracks,
     hasAudioPreview,
-    resolveTrackPlaycount,
+    resolveTrackPopularity,
   };
 }
 

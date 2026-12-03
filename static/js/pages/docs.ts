@@ -173,7 +173,7 @@
             ease: 'power3.out',
             scrollTrigger: {
               trigger: element,
-              start: 'top 86%',
+              start: 'top 94%',
               once: true,
             },
           }

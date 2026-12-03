@@ -6,7 +6,7 @@
 ![Deploy](https://img.shields.io/github/actions/workflow/status/MRGiorgiosDev8/musicPlatform_api_django/main.yml?label=deploy&logo=github&color=%23e0115f)
 
 # 🎵 RubySound.fm
-**RubySound.fm** — полнофункциональный музыкальный агрегатор с асинхронной архитектурой на Django + DRF, объединяющий данные из Last.fm, TheAudioDB,Deezer и iTunes.
+**RubySound.fm** — полнофункциональный музыкальный агрегатор с асинхронной архитектурой на Django + DRF, объединяющий данные из Deezer, TheAudioDB, iTunes и Apple Music.
 
 Проект построен на **ASGI-архитектуре**, поддерживает высокую нагрузку за счет параллельных запросов и включает глубокую систему взаимодействия с пользователем.
 
@@ -98,7 +98,7 @@ Backend построен на **Django 5** и работает через **ASGI
 - **PostgreSQL** — основная база данных; миграции находятся в `music_api/migrations/` и `users/migrations/`.
 - **Redis** — кэширование и backend для Channels.
 - **Django Channels + WebSocket** — realtime presence, комментарии и уведомления.
-- **httpx/aiohttp** — асинхронные запросы к Last.fm, TheAudioDB, iTunes, Deezer и Wikipedia.
+- **httpx/aiohttp** — асинхронные запросы к Deezer, TheAudioDB, iTunes, Wikipedia и Apple Music.
 - **drf-spectacular** — OpenAPI-документация, Swagger UI и ReDoc.
 - **django-prometheus** — endpoint `/metrics` для локального мониторинга.
 
@@ -276,7 +276,7 @@ STEADY_SLEEP=1
 
 * **Надежность:** Бэкенд на Django продемонстрировал 100% отказоустойчивость под нагрузкой в 25 VU — во время теста не зафиксировано ни одного сбоя (`http_req_failed = 0.00%`).
 * **Безопасность и Авторизация:** Интеграция JWT-авторизации успешно выдержала нагрузочный тест. Процесс генерации и верификации токенов для эндпоинтов `/api/users/me/` и `/api/playlists/me/` не создал критической нагрузки на процессор и базу данных PostgreSQL.
-* **Эффективность кэширования:** Все пороговые значения (`thresholds`) успешно пройдены. Пиковое время ответа для 95% запросов составило всего `p95 = 544.9 ms` (при лимите в `1500 ms`), что подтверждает эффективную работу кэширования тяжелых внешних интеграций (Last.fm, iTunes,Deezer) внутри **Redis**.
+* **Эффективность кэширования:** Все пороговые значения (`thresholds`) успешно пройдены. Пиковое время ответа для 95% запросов составило всего `p95 = 544.9 ms` (при лимите в `1500 ms`), что подтверждает эффективную работу кэширования тяжелых внешних интеграций (Deezer, iTunes, TheAudioDB) внутри **Redis**.
 ---
 
 ## 🧪 Тестирование <a id="testing"></a>
@@ -287,7 +287,7 @@ STEADY_SLEEP=1
 
 ### Инструментарий
 * **pytest-asyncio** — поддержка асинхронных тестов.
-* **respx** — мокирование внешних API (iTunes/Last.fm).
+* **respx** — мокирование внешних API (iTunes/Deezer).
 * **pytest-cov** — отчеты о покрытии кода.
 * **Vitest + jsdom** — unit-тесты frontend-логики и DOM-сценариев.
 
@@ -414,9 +414,6 @@ SECRET_KEY=
 
 ALLOWED_HOSTS=*
 
-# API-ключ Last.fm
-LASTFM_KEY=your_lastfm_api_key_here
-
 # Настройки Redis
 REDIS_PORT=6379
 REDIS_DB=0
@@ -428,8 +425,8 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 ```
 
 ### 🔑 Получение API ключей
-- Зарегистрируйтесь на [Last.fm API](https://www.last.fm/api/account/create) и получите персональный API-ключ.
-- Вставьте полученный ключ в переменную `LASTFM_KEY` в файле `.env`.
+- Публичный [Deezer API](https://developers.deezer.com/api) работает **без ключа** и используется как основной источник чартов, поиска и статистики (популярность/fans).
+- Для фото артистов используется TheAudioDB (`THEAUDIO_DB_API_KEY`, опционально, по умолчанию тестовый ключ `123`).
 
 ---
 

@@ -28,7 +28,6 @@ const NETWORK_ONLY_HOSTS = [
   'audio.itunes.apple.com',
   'audio-ssl.itunes.apple.com',
   'preview.itunes.apple.com',
-  'ws.audioscrobbler.com',
   'api.deezer.com',
   'cdn-images.dzcdn.net',
   'e-cdns-images.dzcdn.net',

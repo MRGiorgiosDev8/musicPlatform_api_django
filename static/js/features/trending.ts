@@ -8,7 +8,7 @@
 interface TrendingRelease {
   title?: string;
   cover?: string;
-  playcount?: number | string;
+  fans?: number | string;
 }
 
 interface TrendingArtist {
@@ -128,12 +128,12 @@ const TrendingApp = {
         titleDiv.classList.add('fw-semibold', 'text-body');
         titleDiv.textContent = r.title;
 
-        const playcountDiv = document.createElement('div');
-        playcountDiv.className = 'small text-muted';
-        playcountDiv.textContent = `Прослушиваний:\u00A0${r.playcount || 0}`;
+        const fansDiv = document.createElement('div');
+        fansDiv.className = 'small text-muted';
+        fansDiv.textContent = `DeezerFans:\u00A0${Number(r.fans || 0).toLocaleString('ru-RU')}`;
 
         divInfo.appendChild(titleDiv);
-        divInfo.appendChild(playcountDiv);
+        divInfo.appendChild(fansDiv);
 
         li.appendChild(coverImg);
         li.appendChild(divInfo);

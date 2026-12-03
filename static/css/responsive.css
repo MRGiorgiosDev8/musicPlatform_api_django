@@ -162,7 +162,7 @@
 
     #year2025-container .year-track-title,
     #year2025-container .year-track-artist,
-    #year2025-container .year-track-listeners {
+    #year2025-container .year-track-popularity {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -180,7 +180,7 @@
         margin-bottom: 0.2rem;
     }
 
-    #year2025-container .year-track-listeners {
+    #year2025-container .year-track-popularity {
         margin-bottom: 0;
     }
 

@@ -173,8 +173,6 @@ else:
         }
     }
 
-LASTFM_KEY = config("LASTFM_KEY")
-
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "users.User"

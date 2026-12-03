@@ -50,8 +50,8 @@ describe('trending P2', () => {
         name: 'Muse',
         photo_url: '',
         releases: [
-          { title: 'Absolution', cover: '', playcount: 100 },
-          { title: '', cover: '', playcount: 3 },
+          { title: 'Absolution', cover: '', fans: 100 },
+          { title: '', cover: '', fans: 3 },
         ],
       },
       null,
@@ -61,6 +61,7 @@ describe('trending P2', () => {
     expect(root.querySelectorAll('.card-custom').length).toBe(1);
     expect(root.querySelectorAll('.js-artist-bio-trigger').length).toBe(1);
     expect(root.querySelectorAll('li').length).toBe(1);
+    expect(root.textContent).toContain('Fans:');
     expect(renderedSpy).toHaveBeenCalledTimes(1);
   });
 

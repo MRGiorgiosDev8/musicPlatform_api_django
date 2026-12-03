@@ -48,12 +48,12 @@ describe('year2025 P1', () => {
     expect(() => yearModule.extractYearTracks(null)).toThrow('Неверный формат ответа сервера');
   });
 
-  it('hasAudioPreview and resolveTrackPlaycount behave as expected', () => {
+  it('hasAudioPreview and resolveTrackPopularity behave as expected', () => {
     expect(yearModule.hasAudioPreview('https://x/y.mp3')).toBe(true);
     expect(yearModule.hasAudioPreview('https://x/y.mp4')).toBe(false);
-    expect(yearModule.resolveTrackPlaycount({ playcount: '11', listeners: '3' })).toBe('11');
-    expect(yearModule.resolveTrackPlaycount({ listeners: '3' })).toBe('3');
-    expect(yearModule.resolveTrackPlaycount({})).toBe(0);
+    expect(yearModule.resolveTrackPopularity({ popularity: '11' })).toBe('11');
+    expect(yearModule.resolveTrackPopularity({})).toBe(0);
+    expect(yearModule.resolveTrackPopularity({ popularity: 0 })).toBe('0');
   });
 
   it('load uses cache and skips fetch', async () => {
@@ -108,6 +108,7 @@ describe('year2025 P1', () => {
   it('render skips tracks without preview and shows audio preview block', async () => {
     const app = yearModule.Year2025App;
     app.renderVersion = 0;
+    app.currentSource = 'deezer';
     app.createFavoriteControl = vi.fn().mockResolvedValue(document.createElement('div'));
 
     await app.render([
@@ -115,15 +116,38 @@ describe('year2025 P1', () => {
         name: 'Track 1',
         artist: 'Artist 1',
         url: 'https://x/one.mp3',
-        playcount: 10,
+        popularity: 10,
         image_url: '',
       },
-      { name: 'Track 2', artist: '', url: 'https://x/two.ogg', listeners: 7, image_url: '' },
+      { name: 'Track 2', artist: '', url: 'https://x/two.ogg', popularity: 7, image_url: '' },
     ]);
 
     const root = document.getElementById('year2025-container')!;
     expect(root.querySelectorAll('[data-audio-preview-url]').length).toBe(1);
     expect(root.querySelectorAll('.year-track-no-preview').length).toBe(0);
     expect(root.querySelectorAll('.js-artist-bio-trigger').length).toBe(1);
+    // Источник по умолчанию — deezer: возле трека с превью выводится Popularity.
+    expect(root.querySelectorAll('.year-track-popularity').length).toBe(1);
+    expect(root.querySelector('.year-track-popularity')?.textContent).toContain('Popularity');
+  });
+
+  it('render hides popularity line for apple chart source', async () => {
+    const app = yearModule.Year2025App;
+    app.renderVersion = 0;
+    app.currentSource = 'apple';
+    app.createFavoriteControl = vi.fn().mockResolvedValue(document.createElement('div'));
+
+    await app.render([
+      {
+        name: 'Track 1',
+        artist: 'Artist 1',
+        url: 'https://x/one.mp3',
+        popularity: 10,
+        image_url: '',
+      },
+    ]);
+
+    const root = document.getElementById('year2025-container')!;
+    expect(root.querySelectorAll('.year-track-popularity').length).toBe(0);
   });
 });
