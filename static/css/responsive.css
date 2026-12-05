@@ -21,10 +21,6 @@
         margin-top: 1vh;
     }
 
-    .popular-h2::after {
-        width: 16%;
-    }
-
     .info-project {
         margin-top: -3vh;
         border: none;
@@ -48,10 +44,6 @@
     .genre-btn {
         -webkit-tap-highlight-color: transparent;
         touch-action: manipulation;
-    }
-
-    .about-h2::after {
-        width: 13%;
     }
 
     .small-icon {

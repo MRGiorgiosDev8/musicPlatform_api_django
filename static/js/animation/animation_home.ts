@@ -24,6 +24,30 @@ const Animations = {
       { scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }
     );
   },
+
+  animateHeroLine(): void {
+    if (!document.querySelector('.hero-line')) return;
+
+    const tl = gsap.timeline();
+    document.querySelectorAll<HTMLElement>('.popular-h2, .about-h2').forEach((heading) => {
+      const line = heading.querySelector<HTMLElement>('.hero-line');
+      const text = heading.querySelector<HTMLElement>('.popular-h2-text');
+      if (!line || !text) return;
+
+      tl.to(
+        line,
+        { width: `${text.offsetWidth}px`, duration: 0.8, ease: 'power3.out' },
+        '-=0.3'
+      );
+      tl.to(line, {
+        opacity: 0.6,
+        duration: 1,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+      });
+    });
+  },
 };
 
 const runFadeIfInViewport = (containerSelector: string, itemSelector: string): void => {
@@ -52,6 +76,7 @@ document.addEventListener('publicPlaylists:rendered', () => {
 
 document.addEventListener('DOMContentLoaded', () => {
   Animations.animateHeader();
+  Animations.animateHeroLine();
 
   if (typeof window.IntersectionObserver === 'undefined') {
     setTimeout(() => {

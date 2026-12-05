@@ -31,6 +31,7 @@ import '../animation/navbar_logo_collapse_animation.ts';
 import '../animation/radial_reveal_animation.ts';
 import '../animation/spinner_animation.ts';
 import '../animation/profile_stagger_animation.ts';
+import '../animation/magnetic_button_animation.ts';
 import '../animation/playlist_stagger_animation.ts';
 import '../animation/public_profile_stagger_animation.ts';
 import '../animation/artist_bio_modal_close_animation.ts';
