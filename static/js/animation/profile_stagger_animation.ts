@@ -42,34 +42,30 @@ document.addEventListener('DOMContentLoaded', () => {
       splitTexts.forEach((splitText, index) => {
         timeline.from(
           splitText.chars,
-          index === 0
+          index === 1
             ? {
-                x: () => gsap.utils.random(-200, 200),
-                y: () => gsap.utils.random(-200, 200),
+                scaleX: 0,
                 opacity: 0,
-                rotation: () => gsap.utils.random(-90, 90),
-                stagger: 0.01,
-                duration: 1,
-                ease: 'power3.out',
+                stagger: { each: 0.04, from: 'edges' },
+                duration: 0.4,
+                ease: 'power2.out',
               }
-            : index === 1
+            : index === 2
               ? {
-                  x: () => gsap.utils.random(-200, 200),
-                  y: () => gsap.utils.random(-200, 200),
-                  rotation: () => gsap.utils.random(-90, 90),
-                  scale: 0,
-                  opacity: 0,
-                  stagger: 0.01,
-                  duration: 0.8,
-                  ease: 'power3.out',
+                  opacity: 0.1,
+                  scale: 0.8,
+                  filter: 'blur(4px)',
+                  stagger: { each: 0.015, from: 'center' },
+                  duration: 0.18,
+                  ease: 'power2.out',
                 }
               : {
-                  rotationY: -90,
-                  opacity: 0,
-                  duration: 0.18,
-                  stagger: 0.02,
-                  ease: 'back.out(1.4)',
-                  transformOrigin: '50% 50% -20px',
+                  opacity: 0.1,
+                  scale: 0.8,
+                  filter: 'blur(4px)',
+                  stagger: { each: 0.03, from: 'center' },
+                  duration: 0.25,
+                  ease: 'power2.out',
                 },
           0
         );
