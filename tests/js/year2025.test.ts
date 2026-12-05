@@ -86,6 +86,24 @@ describe('year2025 P1', () => {
     expect(Utils.showYearSpinner).toHaveBeenLastCalledWith(false);
   });
 
+  it('load keeps apple chart order and does not sort by popularity', async () => {
+    const app = yearModule.Year2025App;
+    app.cache = {};
+    vi.mocked(Utils.getCached).mockReturnValue(null);
+    const tracks = [
+      { name: 'Apple 1', artist: 'A', popularity: 5 },
+      { name: 'Apple 2', artist: 'B', popularity: 900000 },
+    ];
+    vi.mocked(Utils.fetchData).mockResolvedValue({ tracks, meta: { source: 'apple' } });
+    const renderSpy = vi.spyOn(app, 'render').mockResolvedValue(undefined);
+
+    await app.load();
+
+    expect(Utils.fetchData).toHaveBeenCalledWith('/music_api/apple-chart/');
+    expect(renderSpy).toHaveBeenCalledWith(tracks);
+    expect(tracks.map((track) => track.name)).toEqual(['Apple 1', 'Apple 2']);
+  });
+
   it('load handles invalid payload as error and renders empty list', async () => {
     const app = yearModule.Year2025App;
     app.cache = {};
@@ -108,7 +126,6 @@ describe('year2025 P1', () => {
   it('render skips tracks without preview and shows audio preview block', async () => {
     const app = yearModule.Year2025App;
     app.renderVersion = 0;
-    app.currentSource = 'deezer';
     app.createFavoriteControl = vi.fn().mockResolvedValue(document.createElement('div'));
 
     await app.render([
@@ -126,15 +143,13 @@ describe('year2025 P1', () => {
     expect(root.querySelectorAll('[data-audio-preview-url]').length).toBe(1);
     expect(root.querySelectorAll('.year-track-no-preview').length).toBe(0);
     expect(root.querySelectorAll('.js-artist-bio-trigger').length).toBe(1);
-    // Источник по умолчанию — deezer: возле трека с превью выводится Popularity.
-    expect(root.querySelectorAll('.year-track-popularity').length).toBe(1);
-    expect(root.querySelector('.year-track-popularity')?.textContent).toContain('Popularity');
+    // Popularity в карточках не выводится.
+    expect(root.querySelectorAll('.year-track-popularity').length).toBe(0);
   });
 
-  it('render hides popularity line for apple chart source', async () => {
+  it('render does not show popularity line for tracks', async () => {
     const app = yearModule.Year2025App;
     app.renderVersion = 0;
-    app.currentSource = 'apple';
     app.createFavoriteControl = vi.fn().mockResolvedValue(document.createElement('div'));
 
     await app.render([

@@ -1351,16 +1351,18 @@ body.public-comment-modal-open {
 
     .account-profile-page .profile-desktop-heading {
         margin: 0 0 1.75rem;
-        min-height: 170px;
-        padding: 0 0.35rem 1.5rem;
-        border-bottom: 1px solid rgba(31, 31, 31, 0.12);
+        min-height: clamp(190px, calc(14vw + 3rem), 240px);
+        padding: 1.5rem 1.8rem;
+        border: var(--border-light-white);
+        border-radius: 18px;
+        box-shadow: 0 10px 28px rgba(23, 23, 23, 0.09);
     }
 
     .account-profile-page .profile-default-icon {
         position: absolute;
         bottom: 0.75rem;
-        width: clamp(105px, 12vw, 180px);
-        height: clamp(105px, 12vw, 180px);
+        width: clamp(111px, 14vw, 200px);
+        height: clamp(111px, 14vw, 200px);
         object-fit: contain;
         pointer-events: none;
         opacity: 0.95;
@@ -1548,7 +1550,8 @@ body.public-comment-modal-open {
     }
 
     :root[data-theme="dark"] .account-profile-page .profile-desktop-heading {
-        border-bottom-color: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow: var(--shadow-card-dark);
     }
 
     :root[data-theme="dark"] .account-profile-page .profile-avatar-card,

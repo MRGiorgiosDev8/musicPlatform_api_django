@@ -50,7 +50,6 @@ const Year2025App = {
   audioControlsInitialized: false,
   renderVersion: 0,
   isAuthenticated: false,
-  currentSource: 'deezer' as string,
   marqueeResizeRafId: null as number | null,
   marqueeResizeBound: false,
 
@@ -340,18 +339,6 @@ const Year2025App = {
       metaWrap.appendChild(titleRow);
       metaWrap.appendChild(artistP);
 
-      // У Apple-чарта нет рейтинга Deezer — число популярности не показываем,
-      // сортировка идёт по позиции (popularity проставлен на бэкенде).
-      if (this.currentSource !== 'apple') {
-        const popularityP = document.createElement('p');
-        popularityP.className = 'card-text small text-muted mb-2 year-track-popularity';
-
-        const count = resolveTrackPopularity(t);
-        const numeric = Number(count) || 0;
-        popularityP.textContent = `Popularity: ${numeric.toLocaleString('ru-RU')}`;
-        metaWrap.appendChild(popularityP);
-      }
-
       cardBody.appendChild(metaWrap);
 
       const previewMount = document.createElement('div');
@@ -383,8 +370,6 @@ const Year2025App = {
   async load(genre: string = ''): Promise<void> {
     const isGenre = Boolean(genre);
     const cacheKey = genre || 'all';
-    // Источник определяем по URL: без жанра — Apple-чарт, с жанром — Deezer.
-    this.currentSource = isGenre ? 'deezer' : 'apple';
     const cached = Utils.getCached(this.cache, cacheKey);
     if (cached) {
       await this.render(cached);
@@ -398,13 +383,6 @@ const Year2025App = {
         : buildYearChartUrl(this.URL);
       const data = await Utils.fetchData(url);
       const tracks = extractYearTracks(data);
-      const responseSource = String(
-        (data as { meta?: { source?: string } })?.meta?.source || ''
-      ).toLowerCase();
-      if (responseSource) this.currentSource = responseSource;
-      tracks.sort(
-        (a, b) => (resolveTrackPopularity(b) as number) - (resolveTrackPopularity(a) as number)
-      );
 
       if (!tracks.length) {
         console.warn('Нет данных для жанра:', genre || 'все');

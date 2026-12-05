@@ -169,9 +169,9 @@ async def _get_itunes_batch_async(tracks, limit=25):
     return results
 
 
-async def _get_deezer_batch_async(tracks):
+async def _get_deezer_batch_async(tracks, limit=40):
     results = {}
-    tracks = tracks[:40]
+    tracks = tracks[:limit]
     deezer_sem = asyncio.Semaphore(15)
 
     async def fetch_track_data(track):
