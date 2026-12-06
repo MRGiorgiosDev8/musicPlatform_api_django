@@ -10,6 +10,34 @@
     color: var(--color-text-light);
 }
 
+/* Ripple-эффект кнопок public-filter-card / #public-comments-root / search summary */
+.btn-ripple-host {
+    position: relative;
+    isolation: isolate;
+}
+
+.btn-ripple-host:not([data-comment-like]) {
+    overflow: hidden;
+}
+
+.btn-ripple-wave {
+    z-index: -1;
+}
+
+#public-filter-panel .btn,
+#public-comments-root .btn,
+.search-results-summary .btn,
+.playlist-filter-card .btn,
+.playlist-filter-offcanvas .btn {
+    background-color: rgba(211, 63, 63, 0.12) !important;
+    color: #d33f3f !important;
+    font-weight: 600;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
+    border-color: rgba(200, 12, 12, 0.23);
+}
+
 .btn-clear-search {
     position: absolute;
     right: 11px;

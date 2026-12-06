@@ -681,14 +681,14 @@ const setupMusicSearch = (): void => {
     if (!navbarCollapse) return;
     if (typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
       const collapseInstance = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+      // `.is-active` на гамбургере снимает обработчик hide.bs.collapse.
       collapseInstance.hide();
     } else {
       navbarCollapse.classList.remove('show');
-    }
-
-    if (navbarToggler) {
-      navbarToggler.classList.remove('is-active');
-      navbarToggler.setAttribute('aria-expanded', 'false');
+      if (navbarToggler) {
+        navbarToggler.classList.remove('is-active');
+        navbarToggler.setAttribute('aria-expanded', 'false');
+      }
     }
   };
 

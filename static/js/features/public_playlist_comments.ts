@@ -652,9 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
       replyMeta.classList.remove('d-none');
     }
 
-    textInput!.placeholder = replyAuthorName
-      ? `Ответ для ${replyAuthorName}...`
-      : 'Напишите ответ...';
+    textInput!.placeholder = 'Напишите ответ...';
     textInput!.focus();
   };
 
@@ -672,7 +670,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cancelReplyBtn = document.createElement('button');
     cancelReplyBtn.type = 'button';
-    cancelReplyBtn.className = 'btn btn-body btn-sm text-decoration-none p-0';
+    cancelReplyBtn.className = 'btn btn-body btn-sm text-decoration-none p-1';
     cancelReplyBtn.dataset.commentReplyCancel = '';
     cancelReplyBtn.textContent = 'Отмена';
 
