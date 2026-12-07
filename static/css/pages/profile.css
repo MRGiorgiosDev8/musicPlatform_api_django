@@ -708,6 +708,8 @@ body.public-comment-modal-open {
     border-color: var(--color-primary);
     color: #fff;
     box-shadow: none;
+    transform-origin: center;
+    will-change: transform;
 }
 
 .public-profile-stats-mobile {

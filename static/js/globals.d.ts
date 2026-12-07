@@ -34,6 +34,7 @@ interface Window {
   SplitText: any;
   ScrambleTextPlugin: any;
   DrawSVGPlugin: any;
+  Physics2DPlugin: any;
   /**
    * Хелперы радиальной reveal-анимации (radial_reveal_animation.ts выставляет их
    * на window): обязательны как `window.*`, но могут быть не заданы в рантайме.

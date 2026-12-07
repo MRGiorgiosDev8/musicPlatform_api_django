@@ -176,6 +176,13 @@ const initPublicPlaylistPage = (): void => {
     let pending = false;
     likeButton.addEventListener('click', async () => {
       if (pending) return;
+      if (typeof gsap !== 'undefined') {
+        gsap
+          .timeline()
+          .to(likeButton, { scaleX: 1.2, scaleY: 0.8, duration: 0.1 })
+          .to(likeButton, { scaleX: 0.9, scaleY: 1.1, duration: 0.1 })
+          .to(likeButton, { scaleX: 1, scaleY: 1, ease: 'elastic.out(1, 0.4)' });
+      }
       if (typeof triggerHapticFeedback === 'function') {
         triggerHapticFeedback();
       }

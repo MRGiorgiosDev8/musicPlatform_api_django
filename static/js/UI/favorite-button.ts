@@ -235,6 +235,71 @@ function emitFavoriteToggled(trackName: string, artistName: string, isFavorite: 
   );
 }
 
+/**
+ * Взрыв конфетти вокруг favorite-кнопки (GSAP Physics2DPlugin).
+ * Частицы вылетают из центра кнопки и падают вниз под действием гравитации.
+ */
+function playFavoriteConfetti(button: HTMLButtonElement): void {
+  if (typeof gsap === 'undefined') {
+    return;
+  }
+  if (
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+
+  const rect = button.getBoundingClientRect();
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+  const duration = 1.1;
+  const colors = ['#dc3545', '#ffb703', '#2ec4b6', '#4d96ff', '#b5179e', '#ffffff'];
+
+  const layer = document.createElement('div');
+  layer.className = 'favorite-confetti-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  Object.assign(layer.style, {
+    position: 'fixed',
+    inset: '0',
+    overflow: 'hidden',
+    pointerEvents: 'none',
+    zIndex: '2000',
+  });
+  document.body.appendChild(layer);
+
+  const createConfetti = (): HTMLSpanElement => {
+    const piece = document.createElement('span');
+    const size = gsap.utils.random(5, 9);
+    Object.assign(piece.style, {
+      position: 'absolute',
+      left: `${originX}px`,
+      top: `${originY}px`,
+      width: `${size}px`,
+      height: `${size * gsap.utils.random(0.6, 1.2)}px`,
+      background: colors[Math.floor(gsap.utils.random(0, colors.length))],
+      borderRadius: gsap.utils.random(0, 1) < 0.5 ? '50%' : '1px',
+    });
+    layer.appendChild(piece);
+    return piece;
+  };
+
+  for (let i = 0; i < 30; i += 1) {
+    const piece = createConfetti();
+    gsap.to(piece, {
+      duration,
+      rotation: gsap.utils.random(-360, 360),
+      physics2D: {
+        velocity: gsap.utils.random(180, 380),
+        angle: gsap.utils.random(230, 310),
+        gravity: 500,
+      },
+    });
+  }
+
+  gsap.delayedCall(duration, () => layer.remove());
+}
+
 function createFavoriteButton(
   trackName: string,
   artistName: string,
@@ -270,6 +335,9 @@ function createFavoriteButton(
         favoritesKeySet.delete(trackKey);
       }
       setButtonState(button, currentState);
+      if (currentState) {
+        playFavoriteConfetti(button);
+      }
       emitFavoriteToggled(trackName, artistName, currentState);
     } catch (error) {
       console.error('Failed to toggle favorite status:', error);

@@ -27,6 +27,7 @@ import SplitText from 'gsap/SplitText';
 import ScrambleTextPlugin from 'gsap/ScrambleTextPlugin';
 import DrawSVGPlugin from 'gsap/DrawSVGPlugin';
 import MorphSVGPlugin from 'gsap/MorphSVGPlugin';
+import Physics2DPlugin from 'gsap/Physics2DPlugin';
 
 // Wavesurfer (превью-плееры)
 import WaveSurfer from 'wavesurfer.js';
@@ -42,7 +43,8 @@ gsap.registerPlugin(
   SplitText,
   ScrambleTextPlugin,
   DrawSVGPlugin,
-  MorphSVGPlugin
+  MorphSVGPlugin,
+  Physics2DPlugin
 );
 
 // Восстановление глобального контракта, который раньше обеспечивали
@@ -59,3 +61,4 @@ window.SplitText = SplitText;
 window.ScrambleTextPlugin = ScrambleTextPlugin;
 window.DrawSVGPlugin = DrawSVGPlugin;
 window.MorphSVGPlugin = MorphSVGPlugin;
+window.Physics2DPlugin = Physics2DPlugin;
