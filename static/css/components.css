@@ -10,6 +10,31 @@
     color: var(--color-text-light);
 }
 
+/* Кнопка поиска: базовый фон сохраняем, при hover — только shimmer-блик */
+.form-search .custom-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.form-search .custom-button:hover {
+    background-color: #8a0101;
+}
+
+.btn-shimmer-overlay {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    pointer-events: none;
+}
+
 /* Ripple-эффект кнопок public-filter-card / #public-comments-root / search summary */
 .btn-ripple-host {
     position: relative;
