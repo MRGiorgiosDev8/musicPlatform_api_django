@@ -16,17 +16,16 @@
     margin-top: 11px;
 }
 
-/* Hover/focus здесь управляет пилюля (gooey_nav.ts), а не старые стили. */
+/* Hover/focus здесь управляет пилюля (gooey_nav.ts), а не старые стили.
+   Активная ссылка сохраняет обычный цвет — выделение даёт gooey-пилюля. */
+.premium-nav-shell .nav-link,
 .premium-nav-shell .nav-link:hover,
-.premium-nav-shell .nav-link:focus {
-    color: #d8d8d8;
-    transform: none;
-}
-
+.premium-nav-shell .nav-link:focus,
 .premium-nav-shell .nav-link.is-active,
 .premium-nav-shell .nav-link.is-active:hover,
 .premium-nav-shell .nav-link.is-active:focus {
-    color: var(--color-primary);
+    color: #d8d8d8;
+    transform: none;
 }
 
 @media (min-width: 992px) {
