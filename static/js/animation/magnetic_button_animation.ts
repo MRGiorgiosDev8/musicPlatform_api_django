@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const playHover = (): void => {
       gsap.to(button, { scale: 1.1, duration: 1, ease: 'elastic.out(1,0.4)', overwrite: true });
       gsap.to(bg, { opacity: 1, duration: 0.3, ease: 'power2.out', overwrite: true });
-      gsap.to(text, { color: '#0a0a14', duration: 0.3, overwrite: true });
+      gsap.to(text, { color: '#fff', duration: 0.3, overwrite: true });
       gsap.to(ring, {
         opacity: 1,
         scale: 1.1,
