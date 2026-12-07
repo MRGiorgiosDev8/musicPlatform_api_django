@@ -1,5 +1,11 @@
+.premium-nav-shell {
+    position: relative;
+    isolation: isolate;
+}
+
 .premium-nav-link {
     position: relative;
+    z-index: 1;
     color: #d8d8d8;
     font-weight: 600;
     letter-spacing: 0.01em;
@@ -8,6 +14,19 @@
     font-family: var(--font-heading);
     font-size: 1.1em;
     margin-top: 11px;
+}
+
+/* Hover/focus здесь управляет пилюля (gooey_nav.ts), а не старые стили. */
+.premium-nav-shell .nav-link:hover,
+.premium-nav-shell .nav-link:focus {
+    color: #d8d8d8;
+    transform: none;
+}
+
+.premium-nav-shell .nav-link.is-active,
+.premium-nav-shell .nav-link.is-active:hover,
+.premium-nav-shell .nav-link.is-active:focus {
+    color: var(--color-primary);
 }
 
 @media (min-width: 992px) {
@@ -34,78 +53,32 @@
     }
 }
 
-.premium-nav-link::after {
-    content: "";
+/* GooeyNav: единая «пилюля», которая перетекает между ссылками. */
+.gooey-nav-pill {
     position: absolute;
-    left: 0.55rem;
-    right: 0.55rem;
-    bottom: 0.2rem;
-    height: 1px;
-    background: var(--color-primary);
-    box-shadow: 0 0 10px #e0115f;
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 0.2s ease;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    display: block;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(229, 47, 47, 0.26), rgba(229, 47, 47, 0.13));
+    border: 1px solid rgba(229, 47, 47, 0.42);
+    box-shadow:
+        0 6px 18px rgba(229, 47, 47, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, width, height;
 }
 
-.premium-nav-link:hover,
-.premium-nav-link:focus {
-    color: #ffffff;
-    transform: none !important;
-}
-
-.premium-nav-link:hover::after,
-.premium-nav-link:focus::after,
-.premium-nav-link.is-active::after {
-    transform: scaleX(1);
-}
-
-.premium-nav-link:hover i,
-.premium-nav-link:focus i,
-.premium-nav-link.is-active i {
-    color: var(--color-primary);
-    text-shadow: 0 0 10px rgba(224, 17, 95, 0.7);
-}
-
-.premium-nav-link.is-active {
-    color: var(--color-primary) !important;
-    font-size: 1.3em;
-    animation: navActiveIn 0.28s ease-out;
-}
-
-.premium-nav-auth:hover {
-    color: var(--color-primary);
-}
-
-.premium-nav-auth {
-    transition: color 0.25s ease, font-size 0.25s ease, text-shadow 0.25s ease;
-    color: #d8d8d8;
-}
-
-.premium-nav-auth.is-active {
-    text-shadow: 0 0 10px rgba(224, 17, 95, 0.55);
-    animation: navActiveIn 0.28s ease-out;
-}
-
-@keyframes navActiveIn {
-    from {
-        font-size: 1.1em;
-        opacity: 0.7;
-    }
-
-    to {
-        font-size: 1.3em;
-        opacity: 1;
-    }
-}
-
-.premium-nav-auth:hover i,
-.premium-nav-auth:focus i {
-    color: var(--color-primary);
-}
-
-.premium-nav-auth::after {
-    display: none;
+:root[data-theme="dark"] .gooey-nav-pill {
+    background: linear-gradient(135deg, rgba(229, 47, 47, 0.34), rgba(229, 47, 47, 0.16));
+    border-color: rgba(229, 47, 47, 0.55);
+    box-shadow:
+        0 8px 22px rgba(229, 47, 47, 0.28),
+        0 0 16px rgba(229, 47, 47, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .theme-toggle-btn {
@@ -211,17 +184,8 @@
         padding: 0.45rem;
     }
 
-    .premium-nav-link:hover::after,
-    .premium-nav-link:focus::after,
-    .premium-nav-link.is-active::after {
-        display: none;
-    }
-
-    .premium-nav-auth:hover,
-    .premium-nav-auth:focus {
-        background: none;
-        color: #d8d8d8 !important;
-        border-radius: 0;
+    .gooey-nav-pill {
+        backdrop-filter: none;
     }
 
     .theme-toggle-btn {

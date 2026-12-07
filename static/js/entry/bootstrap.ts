@@ -28,6 +28,7 @@ import '../animation/auth_widget_animation.ts';
 import '../animation/carousel_animation.ts';
 import '../animation/hamburger_animation.ts';
 import '../animation/navbar_logo_collapse_animation.ts';
+import '../animation/gooey_nav.ts';
 import '../animation/radial_reveal_animation.ts';
 import '../animation/spinner_animation.ts';
 import '../animation/profile_stagger_animation.ts';
