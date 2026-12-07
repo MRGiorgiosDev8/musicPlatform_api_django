@@ -44,12 +44,15 @@ const stubLayout = () => {
   });
 };
 
-const mockMatchMedia = (matches: boolean) => {
+const mockMatchMedia = (matches: boolean, desktop = true) => {
   const media = {
     matches,
     addEventListener: vi.fn(),
   };
-  (window as any).matchMedia = vi.fn(() => media);
+  (window as any).matchMedia = vi.fn((query: string) => ({
+    ...media,
+    matches: query.includes('min-width: 992px') ? desktop : matches,
+  }));
   return media;
 };
 
@@ -169,5 +172,30 @@ describe('gooey_nav — lava-lamp пилюля навигации', () => {
     expect(gsapMock.to.mock.calls.some((call) => call[0] === pill && call[1].opacity === 0)).toBe(
       true
     );
+  });
+
+  it('на мобильных GooeyNav отключён: пилюля скрыта, клик не перехватывается', async () => {
+    document.body.innerHTML = MARKUP;
+    stubLayout();
+    mockMatchMedia(false, false);
+    const gsapMock = createGsapMock();
+    (window as any).gsap = gsapMock;
+
+    await import('../../static/js/animation/gooey_nav.ts');
+
+    const shell = document.querySelector('.premium-nav-shell') as HTMLElement;
+    const pill = shell.querySelector('.gooey-nav-pill') as HTMLElement;
+    expect(shell.classList.contains('has-gooey-nav')).toBe(false);
+    expect(gsapMock.set.mock.calls.some((call) => call[0] === pill)).toBe(false);
+    expect(gsapMock.to.mock.calls.some((call) => call[0] === pill && call[1].opacity === 0)).toBe(
+      true
+    );
+
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.premium-nav-link'));
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    links[2].dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(gsapMock.timeline).not.toHaveBeenCalled();
   });
 });

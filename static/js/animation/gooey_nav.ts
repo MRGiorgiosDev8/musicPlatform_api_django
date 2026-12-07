@@ -45,6 +45,8 @@ interface Rect {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const hasHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    // GooeyNav работает только на десктопе; на мобильных — обычная навигация.
+    const desktopQuery = window.matchMedia('(min-width: 992px)');
 
     let activeLink: HTMLAnchorElement | null =
       links.find((link) => link.classList.contains('is-active')) ?? null;
@@ -54,6 +56,7 @@ interface Rect {
     let resizeTimer = 0;
     let pillVisible = false;
     let userInteracted = false;
+    let enabled = desktopQuery.matches;
 
     // Позиция ссылки относительно padding-box оболочки — именно она является
     // containing block для абсолютно позиционированной пилюли.
@@ -126,6 +129,7 @@ interface Rect {
     };
 
     const moveTo = (link: HTMLAnchorElement | null, animate = true) => {
+      if (!enabled) return;
       const rect = measure(link);
       if (!rect) {
         hide();
@@ -169,6 +173,7 @@ interface Rect {
     };
 
     const handleLinkClick = (event: MouseEvent, link: HTMLAnchorElement) => {
+      if (!enabled) return;
       if (
         event.defaultPrevented ||
         event.button !== 0 ||
@@ -214,6 +219,7 @@ interface Rect {
     };
 
     shell.addEventListener('pointerover', (event) => {
+      if (!enabled) return;
       const target = event.target as Element | null;
       const link = target?.closest<HTMLAnchorElement>(LINK_SELECTOR);
       if (!link || !shell.contains(link) || link === hoverLink) return;
@@ -223,11 +229,13 @@ interface Rect {
     });
 
     shell.addEventListener('pointerleave', () => {
+      if (!enabled) return;
       hoverLink = null;
       moveToDefault();
     });
 
     shell.addEventListener('focusin', (event) => {
+      if (!enabled) return;
       const target = event.target as Element | null;
       const link = target?.closest<HTMLAnchorElement>(LINK_SELECTOR);
       if (!link || !shell.contains(link)) return;
@@ -237,6 +245,7 @@ interface Rect {
     });
 
     shell.addEventListener('focusout', (event) => {
+      if (!enabled) return;
       const next = event.relatedTarget as Element | null;
       if (next && shell.contains(next)) return;
       hoverLink = null;
@@ -244,6 +253,7 @@ interface Rect {
     });
 
     shell.addEventListener('click', (event) => {
+      if (!enabled) return;
       const target = event.target as Element | null;
       const link = target?.closest<HTMLAnchorElement>(LINK_SELECTOR);
       if (!link || !shell.contains(link)) return;
@@ -253,27 +263,50 @@ interface Rect {
 
     // После раскрытия мобильного меню раскладка появляется — выравниваем пилюлю.
     const navbarNav = document.getElementById('navbarNav');
-    navbarNav?.addEventListener('shown.bs.collapse', () => moveToDefault(false));
+    navbarNav?.addEventListener('shown.bs.collapse', () => {
+      if (enabled) moveToDefault(false);
+    });
 
     const handleResize = () => {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => moveToDefault(false), 120);
+      resizeTimer = window.setTimeout(() => {
+        if (enabled) moveToDefault(false);
+      }, 120);
     };
 
     window.addEventListener('resize', handleResize, { passive: true });
 
     // Следим за реальными размерами оболочки (адаптивность, скрытие меню).
     if (typeof ResizeObserver === 'function') {
-      const observer = new ResizeObserver(() => moveToDefault(false));
+      const observer = new ResizeObserver(() => {
+        if (enabled) moveToDefault(false);
+      });
       observer.observe(shell);
     }
 
-    // Стартовое положение и коррекция после загрузки веб-шрифтов.
-    if (activeLink) {
-      moveTo(activeLink, false);
-    } else {
-      hide();
+    // Переключение gooey-режима при переходе через брейкпоинт 992px.
+    const applyMode = () => {
+      enabled = desktopQuery.matches;
+      shell.classList.toggle('has-gooey-nav', enabled);
+
+      if (!enabled) {
+        window.clearTimeout(navigationTimer);
+        window.clearTimeout(resizeTimer);
+        hoverLink = null;
+        hide();
+        return;
+      }
+
+      userInteracted = false;
+      moveToDefault(false);
+    };
+
+    if (typeof desktopQuery.addEventListener === 'function') {
+      desktopQuery.addEventListener('change', applyMode);
     }
+
+    // Стартовое положение и коррекция после загрузки веб-шрифтов.
+    applyMode();
     if (document.fonts && typeof document.fonts.ready?.then === 'function') {
       document.fonts.ready.then(moveToInitial).catch(() => undefined);
     }
