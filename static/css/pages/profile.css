@@ -585,7 +585,7 @@
     width: min(460px, calc(100vw - 24px));
     max-height: calc(100vh - 40px);
     margin: 0;
-    border-radius: 12px;
+    border-radius: 6px;
     overflow: hidden;
     background: #fff;
     border: 1px solid rgba(0, 0, 0, 0.1);
@@ -1583,8 +1583,8 @@ body.public-comment-modal-open {
 .mag-btn {
     position: relative;
     padding: 14px 38px;
-    background: transparent;
-    border: 2px solid #e52f2f;
+    background: rgb(255 213 213 / 0.25);
+    border: 2px solid rgb(229 47 47 / 0.29);
     border-radius: 54px;
     cursor: pointer;
     display: flex;
@@ -1623,7 +1623,7 @@ body.public-comment-modal-open {
 
 .btn-text {
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 500;
     color: #e52f2f;
     position: relative;
     z-index: 1;

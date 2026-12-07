@@ -204,6 +204,15 @@
     border: 1px solid rgba(184, 95, 108, 0.35);
 }
 
+.playlist-filter-card .form-control:focus,
+.playlist-filter-card .form-control:active,
+.playlist-filter-card .form-select:focus,
+.playlist-filter-card .form-select:active {
+    outline: none;
+    box-shadow: none;
+    border-color: rgba(184, 95, 108, 0.35);
+}
+
 .playlist-filter-mobile-trigger {
     box-shadow: var(--shadow-card);
     border: none;
@@ -255,8 +264,9 @@
 .playlist-filter-offcanvas .form-select:focus {
     background: #fff;
     color: #111;
-    border: 1px solid var(--color-primary);
-    box-shadow: 0 0 0 0.12rem rgba(255, 47, 47, 0.35);
+    border: 1px solid rgba(255, 13, 0, 0.85);
+    box-shadow: none;
+    outline: none;
 }
 
 .playlist-filter-offcanvas [data-playlist-title-save] {
@@ -424,11 +434,11 @@
 
 @keyframes searchTrackTitleScroll {
     from {
-        transform: translateX(calc(-1 * var(--playlist-track-title-marquee-distance, 0px)));
+        transform: translateX(0);
     }
 
     to {
-        transform: translateX(0);
+        transform: translateX(calc(-1 * var(--playlist-track-title-marquee-distance, 0px)));
     }
 }
 

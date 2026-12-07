@@ -5,6 +5,8 @@
  * publicPlaylist:* и CJS-мост module.exports. ESM-экспортов намеренно нет.
  */
 
+import { showToast } from './toast.ts';
+
 const normalizePublicArtist = (value: unknown): string => String(value || '').trim();
 
 interface PublicTrackRecord {
@@ -462,6 +464,7 @@ const initPublicPlaylistPage = (): void => {
       syncControlValues();
       visibleTracksCount = pageSize;
       renderTrackPagination(0);
+      showToast('Фильтры сброшены');
       playlistsUtils?.closeParentOffcanvas?.(button);
     });
   });

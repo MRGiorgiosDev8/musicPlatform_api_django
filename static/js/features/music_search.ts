@@ -6,6 +6,8 @@
  * CJS-мост сохранён (см. tests/js/helpers/music_search.js).
  */
 
+import { showToast } from '../UI/toast.ts';
+
 interface MusicSearchTrack {
   name: string;
   artist?: string;
@@ -793,6 +795,7 @@ const setupMusicSearch = (): void => {
       syncControlValues();
       currentPage = 1;
       if (currentQuery) await displayResults();
+      showToast('Фильтры сброшены');
       Utils?.closeParentOffcanvas?.(button);
     });
   });
