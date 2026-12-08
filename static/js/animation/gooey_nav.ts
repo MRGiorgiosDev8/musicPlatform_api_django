@@ -54,6 +54,7 @@ interface Rect {
     let activeRect: Rect | null = null;
     let navigationTimer = 0;
     let resizeTimer = 0;
+    let layoutFrame = 0;
     let pillVisible = false;
     let userInteracted = false;
     let enabled = desktopQuery.matches;
@@ -65,7 +66,17 @@ interface Rect {
 
       const shellRect = shell.getBoundingClientRect();
       const linkRect = link.getBoundingClientRect();
-      if (linkRect.width < 1 || linkRect.height < 1) return null;
+      // During a fast scroll/collapse the browser may expose one intermediate
+      // layout where either box is empty. Do not turn that transient state
+      // into a bogus (0, 0) pill position.
+      if (
+        shellRect.width < 1 ||
+        shellRect.height < 1 ||
+        linkRect.width < 1 ||
+        linkRect.height < 1
+      ) {
+        return null;
+      }
 
       const x = linkRect.left - shellRect.left - shell.clientLeft;
       const y = linkRect.top - shellRect.top - shell.clientTop;
@@ -83,6 +94,9 @@ interface Rect {
     };
 
     const show = (rect: Rect) => {
+      // A previous transient measurement can have scheduled a fade-out. It
+      // must not be allowed to finish after the pill has been placed again.
+      gsap.killTweensOf(pill);
       pillVisible = true;
       gsap.set(pill, { ...rect, scaleX: 1, scaleY: 1, opacity: 1 });
     };
@@ -90,6 +104,7 @@ interface Rect {
     const hide = () => {
       pillVisible = false;
       activeRect = null;
+      gsap.killTweensOf(pill);
       gsap.to(pill, { opacity: 0, duration: reducedMotion.matches ? 0 : 0.18 });
     };
 
@@ -274,7 +289,18 @@ interface Rect {
       }, 120);
     };
 
+    const scheduleLayoutSync = () => {
+      if (!enabled || layoutFrame) return;
+      const requestFrame = window.requestAnimationFrame ?? ((callback: FrameRequestCallback) =>
+        window.setTimeout(callback, 0));
+      layoutFrame = requestFrame(() => {
+        layoutFrame = 0;
+        if (enabled) moveToDefault(false);
+      });
+    };
+
     window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('scroll', scheduleLayoutSync, { passive: true, capture: true });
 
     // Следим за реальными размерами оболочки (адаптивность, скрытие меню).
     if (typeof ResizeObserver === 'function') {

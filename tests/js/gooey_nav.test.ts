@@ -174,6 +174,31 @@ describe('gooey_nav — lava-lamp пилюля навигации', () => {
     );
   });
 
+  it('после transient layout во время scroll устаревший fade-out не скрывает пилюлю', async () => {
+    document.body.innerHTML = MARKUP;
+    stubLayout();
+    mockMatchMedia(false);
+    const gsapMock = createGsapMock();
+    (window as any).gsap = gsapMock;
+
+    await import('../../static/js/animation/gooey_nav.ts');
+
+    const shell = document.querySelector('.premium-nav-shell') as HTMLElement;
+    const pill = shell.querySelector('.gooey-nav-pill') as HTMLElement;
+    const originalShellRect = shell.getBoundingClientRect;
+
+    shell.getBoundingClientRect = () => ({ left: 0, top: 0, width: 0, height: 0 }) as DOMRect;
+    shell.dispatchEvent(new Event('pointerleave'));
+
+    shell.getBoundingClientRect = originalShellRect;
+    window.dispatchEvent(new Event('scroll'));
+    vi.runOnlyPendingTimers();
+
+    const lastSet = [...gsapMock.set.mock.calls].reverse().find((call) => call[0] === pill);
+    expect(lastSet?.[1]).toMatchObject({ x: 100, y: 10, width: 120, height: 40, opacity: 1 });
+    expect(gsapMock.killTweensOf.mock.calls.length).toBeGreaterThan(1);
+  });
+
   it('на мобильных GooeyNav отключён: пилюля скрыта, клик не перехватывается', async () => {
     document.body.innerHTML = MARKUP;
     stubLayout();
