@@ -7,9 +7,7 @@
  * кнопка остаётся полностью рабочей.
  */
 document.addEventListener('DOMContentLoaded', () => {
-  const buttons = document.querySelectorAll<HTMLButtonElement>(
-    '.form-search .custom-button'
-  );
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.form-search .custom-button');
   if (!buttons.length) return;
   if (typeof gsap === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

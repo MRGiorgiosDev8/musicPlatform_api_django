@@ -34,11 +34,7 @@ const Animations = {
       const text = heading.querySelector<HTMLElement>('.popular-h2-text');
       if (!line || !text) return;
 
-      tl.to(
-        line,
-        { width: `${text.offsetWidth}px`, duration: 0.8, ease: 'power3.out' },
-        '-=0.3'
-      );
+      tl.to(line, { width: `${text.offsetWidth}px`, duration: 0.8, ease: 'power3.out' }, '-=0.3');
       tl.to(line, {
         opacity: 0.6,
         duration: 1,

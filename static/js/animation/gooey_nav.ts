@@ -291,8 +291,9 @@ interface Rect {
 
     const scheduleLayoutSync = () => {
       if (!enabled || layoutFrame) return;
-      const requestFrame = window.requestAnimationFrame ?? ((callback: FrameRequestCallback) =>
-        window.setTimeout(callback, 0));
+      const requestFrame =
+        window.requestAnimationFrame ??
+        ((callback: FrameRequestCallback) => window.setTimeout(callback, 0));
       layoutFrame = requestFrame(() => {
         layoutFrame = 0;
         if (enabled) moveToDefault(false);

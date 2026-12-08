@@ -236,7 +236,8 @@ describe('public-playlist-comments P1', () => {
     (replyBtn as HTMLElement).click();
     const textInput = document.getElementById('public-comment-text') as HTMLInputElement;
     if (!textInput) return;
-    expect(textInput.placeholder).toContain('alice');
+    expect(textInput.placeholder).toBe('Напишите ответ...');
+    expect(document.querySelector('[data-reply-author]')?.textContent).toBe('alice');
 
     textInput.value = 'Reply';
     const form = document.getElementById('public-comment-form');
@@ -308,7 +309,8 @@ describe('public-playlist-comments P1', () => {
 
     const textInput = document.getElementById('public-comment-text') as HTMLInputElement;
     if (!textInput) return;
-    expect(textInput.placeholder).toContain('bob');
+    expect(textInput.placeholder).toBe('Напишите ответ...');
+    expect(document.querySelector('[data-reply-author]')?.textContent).toBe('bob');
 
     textInput.value = 'Directed reply';
     const form = document.getElementById('public-comment-form');

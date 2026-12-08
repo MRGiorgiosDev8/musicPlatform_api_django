@@ -13,7 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const hasBootstrapCollapse = typeof bootstrap !== 'undefined' && Boolean(bootstrap.Collapse);
 
   const resolveCollapse = (toggler: HTMLElement): HTMLElement | null => {
-    const selector = toggler.getAttribute('data-bs-target') || toggler.getAttribute('aria-controls');
+    const selector =
+      toggler.getAttribute('data-bs-target') || toggler.getAttribute('aria-controls');
     if (!selector) return null;
     const target = selector.startsWith('#') ? selector : `#${selector}`;
     try {
