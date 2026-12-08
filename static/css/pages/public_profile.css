@@ -1,0 +1,773 @@
+/* Фирменный layout публичного профиля */
+.public-profile-page {
+    max-width: 1440px;
+    padding-top: 0.25rem;
+    padding-bottom: 2.5rem;
+}
+
+/* Hero */
+.public-profile-page #public-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    width: 100% !important;
+    margin: 0 0 1.5rem !important;
+    padding: clamp(1.35rem, 2.5vw, 2.2rem);
+    overflow: hidden;
+    border: var(--border-light-white);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 28px rgba(23, 23, 23, 0.09);
+}
+
+.public-profile-hero__icon {
+    position: absolute;
+    bottom: -10px;
+    width: clamp(90px, 10vw, 150px);
+    height: auto;
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.public-profile-hero__icon--left {
+    left: 3%;
+    transform: rotate(-12deg);
+}
+
+.public-profile-hero__icon--right {
+    right: 3%;
+    transform: rotate(12deg) scaleX(-1);
+}
+
+.public-profile-hero__main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.6rem);
+    min-width: 0;
+}
+
+.public-profile-page .public-profile-hero__avatar {
+    width: clamp(112px, 12vw, 158px);
+    height: clamp(112px, 12vw, 158px);
+    margin: 0;
+    flex: 0 0 auto;
+    border: 3px solid #fff;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(23, 23, 23, 0.18);
+}
+
+.public-profile-page .public-profile-hero__avatar .profile-avatar-placeholder {
+    font-size: 3.4rem;
+}
+
+.public-profile-hero__text {
+    min-width: 0;
+}
+
+.public-profile-hero__kicker {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--color-primary);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.public-profile-hero__title {
+    max-width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: rgba(11, 11, 11, 0.86);
+    font-family: var(--font-logo);
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+.public-profile-hero__playlist {
+    margin-top: 0.55rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.public-profile-page .public-profile-hero__about {
+    margin-top: 0.7rem;
+    padding: 0.32rem 0.7rem;
+    border: 1px solid rgba(229, 47, 47, 0.22);
+    border-radius: 999px;
+    background: rgba(229, 47, 47, 0.06);
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.public-profile-page .public-profile-hero__about:hover {
+    background: rgba(229, 47, 47, 0.12);
+}
+
+.public-profile-hero__side {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.9rem;
+}
+
+.public-profile-hero__like {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.public-profile-hero__like:empty {
+    display: none;
+}
+
+.public-profile-page #public-playlist-like-btn {
+    min-height: 48px;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(229, 47, 47, 0.24);
+}
+
+.public-profile-page .public-profile-hero__stats {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    width: auto !important;
+    font-size: 0.8rem;
+}
+
+.public-profile-page .public-profile-hero__stats .badge {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid rgba(31, 31, 31, 0.12) !important;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7) !important;
+    color: var(--color-text-dark) !important;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* Toolbar */
+.public-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.public-view-switch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid rgba(31, 31, 31, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow: var(--shadow-card);
+}
+
+.public-view-switch .btn {
+    padding: 0.42rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.public-view-switch .btn:hover {
+    background: rgba(229, 47, 47, 0.08);
+    color: var(--color-primary);
+}
+
+.public-view-switch .btn.active {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.public-profile-page .public-filter-mobile-trigger {
+    padding: 0.5rem 0.95rem;
+    border: 1px solid rgba(229, 47, 47, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-card);
+}
+
+/* Content */
+.public-content {
+    display: grid;
+    grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.public-content__main {
+    min-width: 0;
+}
+
+.public-profile-page .public-filter-card {
+    top: 104px;
+    margin: 0 !important;
+    padding: 1.1rem;
+    border: var(--border-light-white);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: var(--shadow-card);
+}
+
+.public-profile-page .public-filter-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: var(--color-text-dark);
+    font-family: var(--font-heading);
+    font-size: 1.02rem;
+    font-weight: 600;
+}
+
+.public-filter-field {
+    margin-bottom: 0.9rem;
+}
+
+.public-profile-page .public-filter-field .form-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.public-profile-page .public-filter-field .form-select {
+    min-height: 40px;
+    border: 1px solid rgba(31, 31, 31, 0.14);
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: var(--color-text-dark);
+}
+
+.public-profile-page .public-filter-reset {
+    width: 100%;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.public-filter-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.public-filter-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.65rem 0.7rem;
+    border: 1px solid rgba(229, 47, 47, 0.12);
+    border-radius: 10px;
+    background: rgba(229, 47, 47, 0.06);
+}
+
+.public-filter-metric__label {
+    color: var(--color-text-muted);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.public-filter-metric__value {
+    color: var(--color-text-dark);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.public-filter-meta {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(31, 31, 31, 0.1);
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+}
+
+/* Tracks */
+.public-profile-page #public-playlist-root .track-list {
+    width: 100% !important;
+    max-width: none;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    counter-reset: public-track;
+    gap: 0.75rem;
+}
+
+.public-profile-page #public-playlist-root .load-more-container {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.public-profile-page .track-item-playlist {
+    margin-bottom: 0 !important;
+    counter-increment: public-track;
+}
+
+.public-profile-page .track-playlist {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    overflow: hidden;
+    border: 1px solid rgba(31, 31, 31, 0.1);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.44);
+    box-shadow: 0 2px 10px rgba(23, 23, 23, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.public-profile-page .track-playlist:hover {
+    transform: translateY(-2px);
+    border-color: rgba(229, 47, 47, 0.3);
+    box-shadow: 0 10px 26px rgba(23, 23, 23, 0.14);
+}
+
+.public-profile-page .track-playlist::before {
+    content: counter(public-track, decimal-leading-zero);
+    flex: 0 0 2rem;
+    align-self: center;
+    color: rgba(229, 47, 47, 0.65);
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.public-profile-page .track-playlist .track-image {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.public-profile-page .track-playlist .track-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.public-profile-page .track-playlist .track-title {
+    max-width: none;
+    margin: 0 0 0.2rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.25;
+}
+
+.public-profile-page .track-playlist .track-artist-label {
+    display: none;
+}
+
+.public-profile-page .track-playlist .artist-bio-trigger {
+    max-width: 32ch;
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.public-profile-page .track-playlist .artist-bio-trigger:hover {
+    color: var(--color-primary);
+}
+
+.public-profile-page .track-playlist .track-player {
+    flex: 0 1 270px;
+    min-width: 200px;
+    order: 0;
+    align-self: center;
+    justify-content: flex-end;
+    margin-left: auto;
+}
+
+.public-profile-page .track-playlist .track-player audio {
+    width: 100%;
+}
+
+.public-profile-page .track-playlist .no-preview-badge {
+    padding: 0.45rem 0.6rem !important;
+    border: 1px solid rgba(229, 47, 47, 0.2) !important;
+    border-radius: 8px !important;
+    background: rgba(229, 47, 47, 0.08) !important;
+    color: var(--color-text-muted) !important;
+    font-size: 0.72rem !important;
+    line-height: 1.2;
+}
+
+.public-profile-page .public-empty-alert {
+    width: fit-content !important;
+    max-width: 100%;
+    margin: 1rem auto 0 !important;
+}
+
+.public-profile-page #public-playlist-root.public-view-grid .track-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.public-profile-page #public-playlist-root.public-view-grid .track-playlist {
+    height: 100%;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.public-profile-page #public-playlist-root.public-view-grid .track-player {
+    flex: 1 0 100%;
+    min-width: 0;
+    order: 4;
+    margin-left: 0;
+}
+
+/* Comments */
+.public-profile-page #public-comments-root {
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+    padding: clamp(1.1rem, 2vw, 1.6rem);
+    border: var(--border-light-white);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: var(--shadow-card);
+}
+
+.public-comments-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.public-comments-title {
+    color: var(--color-text-dark);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.public-profile-page #public-comments-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding-inline: 0.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    opacity: 1;
+}
+
+.public-profile-page #public-filter-panel .public-filter-reset,
+.public-profile-page #public-comments-root #public-comment-submit {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: #fff !important;
+}
+
+.public-profile-page #public-comment-form {
+    padding: 0.85rem;
+    border: 1px solid rgba(229, 47, 47, 0.16) !important;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.55) !important;
+}
+
+.public-profile-page #public-comment-text {
+    border: 1px solid rgba(31, 31, 31, 0.14);
+    border-radius: 10px;
+    background: #fff;
+    resize: vertical;
+}
+
+.public-profile-page #public-comments-root .public-comment-item {
+    padding: 0.7rem 0.8rem;
+    border: 1px solid rgba(31, 31, 31, 0.08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.public-profile-page #public-comments-root .public-comment-item.is-reply {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* Dark theme */
+:root[data-theme="dark"] .public-profile-page #public-card {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(24, 31, 44, 0.55);
+    box-shadow: var(--shadow-card-dark);
+}
+
+:root[data-theme="dark"] .public-profile-hero__title {
+    color: var(--color-text-light);
+}
+
+:root[data-theme="dark"] .public-profile-page .public-profile-hero__avatar {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: #263045;
+}
+
+:root[data-theme="dark"] .public-profile-page .public-profile-hero__stats .badge {
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    background: rgba(24, 31, 44, 0.82) !important;
+    color: var(--color-text-light) !important;
+}
+
+:root[data-theme="dark"] .public-view-switch,
+:root[data-theme="dark"] .public-profile-page .public-filter-mobile-trigger {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(24, 31, 44, 0.7);
+}
+
+:root[data-theme="dark"] .public-view-switch .btn {
+    color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .public-view-switch .btn.active {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+:root[data-theme="dark"] .public-profile-page .public-filter-card {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(24, 31, 44, 0.55);
+    box-shadow: var(--shadow-card-dark);
+}
+
+:root[data-theme="dark"] .public-profile-page .public-filter-title,
+:root[data-theme="dark"] .public-filter-metric__value {
+    color: var(--color-text-light);
+}
+
+:root[data-theme="dark"] .public-profile-page .public-filter-field .form-select {
+    border-color: rgba(255, 255, 255, 0.16);
+    background-color: rgba(17, 23, 35, 0.6);
+    color: var(--color-text-light);
+}
+
+:root[data-theme="dark"] .public-filter-metric {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(229, 47, 47, 0.1);
+}
+
+:root[data-theme="dark"] .public-filter-meta {
+    border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="dark"] .public-profile-page .track-playlist {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(24, 31, 44, 0.62);
+    box-shadow: var(--shadow-card-dark);
+}
+
+:root[data-theme="dark"] .public-profile-page .track-playlist:hover {
+    border-color: rgba(229, 47, 47, 0.4);
+    box-shadow:
+        var(--shadow-card-dark),
+        0 0 18px rgba(229, 47, 47, 0.16);
+}
+
+:root[data-theme="dark"] .public-profile-page .track-playlist .track-title {
+    color: var(--color-text-light);
+}
+
+:root[data-theme="dark"] .public-profile-page .track-playlist .artist-bio-trigger {
+    color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .public-profile-page #public-comments-root {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(24, 31, 44, 0.55);
+    box-shadow: var(--shadow-card-dark);
+}
+
+:root[data-theme="dark"] .public-comments-title {
+    color: var(--color-text-light);
+}
+
+:root[data-theme="dark"] .public-profile-page #public-comment-form {
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    background: rgba(17, 23, 35, 0.6) !important;
+}
+
+:root[data-theme="dark"] .public-profile-page #public-comment-text {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(17, 23, 35, 0.86);
+    color: var(--color-text-light);
+}
+
+:root[data-theme="dark"] .public-profile-page #public-comments-root .public-comment-item {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(17, 23, 35, 0.7);
+}
+
+:root[data-theme="dark"] .public-profile-page #public-comments-root .public-comment-item.is-reply {
+    background: rgba(22, 29, 42, 0.82);
+}
+
+/* Responsive */
+@media (max-width: 1199.98px) {
+    .public-content {
+        grid-template-columns: minmax(230px, 260px) minmax(0, 1fr);
+    }
+
+    .public-profile-page .track-playlist .track-player {
+        flex-basis: 220px;
+        min-width: 170px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .public-profile-page #public-card {
+        grid-template-columns: 1fr;
+    }
+
+    .public-profile-hero__icon {
+        display: none;
+    }
+
+    .public-profile-hero__side {
+        align-items: flex-start;
+    }
+
+    .public-profile-hero__like,
+    .public-profile-page .public-profile-hero__stats {
+        justify-content: flex-start;
+    }
+
+    .public-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .public-profile-page {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+    }
+
+    .public-profile-page #public-card {
+        padding: 1.15rem;
+    }
+
+    .public-profile-hero__main {
+        align-items: flex-start;
+        gap: 0.9rem;
+    }
+
+    .public-profile-page .public-profile-hero__avatar {
+        width: 88px;
+        height: 88px;
+    }
+
+    .public-profile-hero__title {
+        font-size: clamp(1.7rem, 8vw, 2.2rem);
+    }
+
+    .public-profile-hero__playlist {
+        font-size: 0.82rem;
+    }
+
+    .public-profile-hero__side {
+        width: 100%;
+    }
+
+    .public-profile-hero__like {
+        width: 100%;
+    }
+
+    .public-profile-page #public-playlist-like-btn {
+        width: 100%;
+    }
+
+    .public-profile-page .public-profile-hero__stats {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        width: 100% !important;
+    }
+
+    .public-profile-page .public-profile-hero__stats .badge {
+        justify-content: center;
+        width: 100%;
+        white-space: normal;
+    }
+
+    .public-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .public-view-switch {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .public-profile-page .track-playlist {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 0.65rem;
+        padding: 0.7rem;
+    }
+
+    .public-profile-page .track-playlist::before {
+        flex-basis: 1.5rem;
+        align-self: center;
+    }
+
+    .public-profile-page .track-playlist .track-player {
+        flex: 1 0 100%;
+        order: 4;
+        min-width: 0;
+        margin-left: 0;
+    }
+
+    .public-profile-page #public-playlist-root.public-view-grid .track-list {
+        grid-template-columns: 1fr;
+    }
+
+    .public-profile-page #public-comments-root {
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .public-profile-page .track-playlist {
+        transition: none;
+    }
+
+    .public-profile-page .track-playlist:hover {
+        transform: none;
+    }
+}

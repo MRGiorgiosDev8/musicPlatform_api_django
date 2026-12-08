@@ -294,15 +294,27 @@ const openEditorialReview = async (item: EditorialMusicItem): Promise<void> => {
   }
 };
 
+const createEditorialPlaceholder = (): HTMLElement => {
+  const placeholder = document.createElement('div');
+  placeholder.className = 'editorial-card__placeholder';
+  const icon = document.createElement('i');
+  icon.className = 'bi bi-music-note-beamed';
+  icon.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  label.textContent = 'Обложка недоступна';
+  placeholder.append(icon, label);
+  return placeholder;
+};
+
 const createEditorialCard = (item: EditorialMusicItem, index: number): HTMLElement => {
-  const column = document.createElement('div');
-  column.className = 'col';
-  const sourceUrl = item.source_url || item.url || item.link;
+  const title = item.title || 'Без названия';
 
   const card = document.createElement('article');
-  card.className = 'card h-100 rounded-sm card-custom';
+  card.className = 'editorial-card';
+  card.style.setProperty('--editorial-card-delay', `${Math.min(index, 8) * 45}ms`);
   card.setAttribute('role', 'button');
   card.tabIndex = 0;
+  card.setAttribute('aria-label', `Открыть рецензию: ${title}`);
   card.addEventListener('click', () => void openEditorialReview(item));
   card.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -311,37 +323,54 @@ const createEditorialCard = (item: EditorialMusicItem, index: number): HTMLEleme
     }
   });
 
+  const media = document.createElement('div');
+  media.className = 'editorial-card__media';
+
   const coverUrl = item.cover_url || item.image_url;
   if (coverUrl) {
     const image = document.createElement('img');
     image.src = coverUrl;
-    image.alt = item.release || item.title || 'Обложка альбома';
-    image.className = 'card-img-top img-fluid';
+    image.alt = item.release || title || 'Обложка альбома';
+    image.className = 'editorial-card__cover';
     image.loading = 'lazy';
     image.onerror = () => {
-      image.replaceWith(
-        createText('div', 'card-img-top text-muted text-center py-5', 'Обложка недоступна')
-      );
+      image.replaceWith(createEditorialPlaceholder());
     };
-    card.appendChild(image);
+    media.appendChild(image);
   } else {
-    card.appendChild(
-      createText('div', 'card-img-top text-muted text-center py-5', 'Обложка недоступна')
-    );
+    media.appendChild(createEditorialPlaceholder());
+  }
+
+  if (item.rating !== null && item.rating !== undefined && item.rating !== '') {
+    const score = document.createElement('span');
+    score.className = 'editorial-card__score';
+    score.textContent = String(item.rating);
+    score.title = 'Оценка Pitchfork';
+    media.appendChild(score);
   }
 
   const body = document.createElement('div');
-  body.className = 'card-body d-flex flex-column';
+  body.className = 'editorial-card__body';
   body.dataset.editorialTranslationKey = getEditorialTranslationKey(item, `card-${index}`);
-  body.appendChild(createText('h2', 'card-title h5 text-body', item.title || 'Без названия'));
-  body.appendChild(createText('p', 'card-text text-body', item.summary || ''));
 
-  if (item.rating !== null && item.rating !== undefined && item.rating !== '') {
-    body.appendChild(createText('small', 'text-muted mb-2', `Оценка: ${item.rating}`));
+  if (item.artist) {
+    body.appendChild(createText('div', 'editorial-card__artist', item.artist));
   }
 
-  const meta = document.createElement('small');
-  meta.className = 'text-muted mt-auto mb-3';
+  const heading = document.createElement('h3');
+  heading.className = 'editorial-card__title';
+  heading.textContent = title;
+  body.appendChild(heading);
+
+  if (item.summary) {
+    body.appendChild(createText('p', 'editorial-card__summary', item.summary));
+  }
+
+  const footer = document.createElement('div');
+  footer.className = 'editorial-card__footer';
+
+  const meta = document.createElement('div');
+  meta.className = 'editorial-card__meta';
 
   const publishedAt = formatPublishedAt(item.published_at);
   const sourceName = item.source_name || 'Pitchfork';
@@ -355,36 +384,70 @@ const createEditorialCard = (item: EditorialMusicItem, index: number): HTMLEleme
   source.textContent = sourceName;
   meta.appendChild(source);
 
-  body.appendChild(meta);
+  const arrow = document.createElement('i');
+  arrow.className = 'bi bi-arrow-up-right';
+  arrow.setAttribute('aria-hidden', 'true');
 
-  card.appendChild(body);
-  column.appendChild(card);
-  return column;
+  footer.append(meta, arrow);
+  body.appendChild(footer);
+
+  card.append(media, body);
+  return card;
+};
+
+const removeEditorialAlerts = (container: HTMLElement): void => {
+  container.querySelectorAll('.alert-log').forEach((element) => element.remove());
+};
+
+const ensureEditorialFeedStructure = (): {
+  container: HTMLElement;
+  grid: HTMLElement;
+} | null => {
+  const container = document.getElementById('editorial-music-container');
+  if (!container) return null;
+
+  let grid = document.getElementById('editorial-music-grid');
+
+  if (!grid) {
+    container.replaceChildren();
+    grid = document.createElement('div');
+    grid.id = 'editorial-music-grid';
+    grid.className = 'editorial-grid';
+    container.appendChild(grid);
+  }
+
+  return { container, grid };
 };
 
 const renderEditorialMusic = (items: EditorialMusicItem[]): void => {
-  const container = document.getElementById('editorial-music-container');
-  if (!container) return;
+  const feed = ensureEditorialFeedStructure();
+  if (!feed) return;
 
-  container.replaceChildren();
+  removeEditorialAlerts(feed.container);
   document.getElementById('editorialTranslationNotice')?.setAttribute('hidden', '');
+
+  feed.grid.replaceChildren();
+
   if (!items.length) {
     Utils.renderEmpty('editorial-music-container');
     return;
   }
 
   const fragment = document.createDocumentFragment();
-  items.forEach((item, index) => fragment.appendChild(createEditorialCard(item, index)));
-  container.appendChild(fragment);
+  items.forEach((item, index) => {
+    fragment.appendChild(createEditorialCard(item, index));
+  });
+  feed.grid.appendChild(fragment);
+
   const translationNotice = document.getElementById('editorialTranslationNotice');
-  Array.from(container.querySelectorAll<HTMLElement>('[data-editorial-translation-key]')).forEach(
-    (root) => {
-      void translateEditorialRoots(
-        [{ root, cacheKey: root.dataset.editorialTranslationKey || 'unknown' }],
-        translationNotice
-      );
-    }
-  );
+  Array.from(
+    feed.container.querySelectorAll<HTMLElement>('[data-editorial-translation-key]')
+  ).forEach((root) => {
+    void translateEditorialRoots(
+      [{ root, cacheKey: root.dataset.editorialTranslationKey || 'unknown' }],
+      translationNotice
+    );
+  });
   document.dispatchEvent(new Event('editorial:rendered'));
 };
 

@@ -4,7 +4,7 @@
 {% block title %}{{ profile_user.username }} - Public Playlist{% endblock %}
 
 {% block content %}
-<div class="container mt-md-3 d-flex flex-column gap-3 public-profile-container">
+<div class="container public-profile-container public-profile-page">
     <nav aria-label="breadcrumb" class="mb-3 mt-3 ruby-breadcrumb pre-animation">
         <ol class="breadcrumb mb-0">
             <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
@@ -12,38 +12,45 @@
         </ol>
     </nav>
 
-    <section class="profile-widget mb-4 pre-animation" id="public-card">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 public-header-layout">
-            <div class="d-flex align-items-center gap-3">
-                <div class="profile-avatar-wrap flex-shrink-0 public-profile-avatar-wrap">
-                    {% if profile_user.avatar %}
-                    <img src="{{ profile_user.avatar.url }}" alt="{{ profile_user.username }}" class="profile-avatar">
-                    {% else %}
-                    <div class="profile-avatar-placeholder public-profile-avatar-placeholder">
-                        <i class="bi bi-person-fill"></i>
-                    </div>
-                    {% endif %}
+    <section class="public-profile-hero pre-animation" id="public-card">
+        <img src="{% static 'images/note_rubin.svg' %}" alt=""
+            class="public-profile-hero__icon public-profile-hero__icon--left" aria-hidden="true">
+        <img src="{% static 'images/note_rubin.svg' %}" alt=""
+            class="public-profile-hero__icon public-profile-hero__icon--right" aria-hidden="true">
+
+        <div class="public-profile-hero__main">
+            <div class="profile-avatar-wrap public-profile-avatar-wrap public-profile-hero__avatar">
+                {% if profile_user.avatar %}
+                <img src="{{ profile_user.avatar.url }}" alt="{{ profile_user.username }}" class="profile-avatar">
+                {% else %}
+                <div class="profile-avatar-placeholder public-profile-avatar-placeholder">
+                    <i class="bi bi-person-fill"></i>
                 </div>
-                <div>
-                    <h1 class="h4 mb-2">{{ profile_user.username }}</h1>
-                    <div class="small text-muted">{{ playlist.title }}</div>
-                    <div class="small text-muted mt-1 public-profile-about-trigger"
-                        role="button"
-                        tabindex="0"
-                        data-bs-toggle="modal"
-                        data-bs-target="#publicUserInfoModal"
-                        aria-label="Открыть информацию о пользователе {{ profile_user.username }}">
-                        <i class="bi bi-info-circle me-1"></i>Нажмите для подробной информации
-                    </div>
-                </div>
+                {% endif %}
             </div>
 
+            <div class="public-profile-hero__text">
+                <span class="public-profile-hero__kicker">Публичный профиль</span>
+                <h1 class="public-profile-hero__title">{{ profile_user.username }}</h1>
+                <p class="public-profile-hero__playlist mb-0">{{ playlist.title }}</p>
+                <div class="public-profile-about-trigger public-profile-hero__about"
+                    role="button"
+                    tabindex="0"
+                    data-bs-toggle="modal"
+                    data-bs-target="#publicUserInfoModal"
+                    aria-label="Открыть информацию о пользователе {{ profile_user.username }}">
+                    <i class="bi bi-info-circle me-1"></i>О профиле
+                </div>
+            </div>
+        </div>
+
+        <div class="public-profile-hero__side">
             {% if is_public_available %}
-            <div class="d-flex align-items-center gap-2 public-like-wrap" data-public-like-root
+            <div class="public-profile-hero__like" data-public-like-root
                 data-public-username="{{ profile_user.username }}"
                 data-liked-by-me="{% if liked_by_me %}true{% else %}false{% endif %}">
                 {% if user.is_authenticated and user.username != profile_user.username %}
-                <button type="button" class="btn btn-sm btn-danger mx-3" id="public-playlist-like-btn"
+                <button type="button" class="btn btn-sm btn-danger" id="public-playlist-like-btn"
                     aria-pressed="{% if liked_by_me %}true{% else %}false{% endif %}">
                     <i class="bi bi-heart{% if liked_by_me %}-fill{% endif %}"></i>
                     <span class="ms-1">Лайк</span>
@@ -51,94 +58,86 @@
                 {% endif %}
             </div>
             {% endif %}
-        </div>
-        <div class="d-flex mt-3 mx-1 public-profile-stats-mobile">
-            <span class="badge text-bg-light border d-inline-flex align-items-center gap-2" data-presence-badge
-                data-presence-user-id="{{ profile_user.id }}"
-                data-presence-last-seen-iso="{{ profile_user_last_seen_iso|default:'' }}"
-                data-presence-last-seen="{{ profile_user_last_seen_display }}"
-                data-presence-online="{% if profile_user_is_online %}true{% else %}false{% endif %}">
-                <span class="presence-dot {% if profile_user_is_online %}is-online{% endif %}"></span>
-                <span class="presence-label">{% if profile_user_is_online %}Онлайн{% else %}{{
-                    profile_user_last_seen_display }}{% endif %}</span>
-            </span>
-            <span class="badge text-bg-light border">
-                <i class="bi bi-heart-fill text-danger me-1"></i>
-                <span data-public-likes-stat>{{ likes_count }}</span>
-            </span>
-            <span class="badge text-bg-light border">
-                <i class="bi bi-music-note-list text-danger me-1"></i> {{ tracks_count }}
-            </span>
-            <span class="badge text-bg-light border d-none d-md-inline-flex">
-                <i class="bi bi-clock-history text-danger me-1"></i> Обновлено: {{ playlist.created_at|date:"d.m.Y" }}
-            </span>
+
+            <div class="d-flex public-profile-stats-mobile public-profile-hero__stats">
+                <span class="badge text-bg-light border d-inline-flex align-items-center gap-2" data-presence-badge
+                    data-presence-user-id="{{ profile_user.id }}"
+                    data-presence-last-seen-iso="{{ profile_user_last_seen_iso|default:'' }}"
+                    data-presence-last-seen="{{ profile_user_last_seen_display }}"
+                    data-presence-online="{% if profile_user_is_online %}true{% else %}false{% endif %}">
+                    <span class="presence-dot {% if profile_user_is_online %}is-online{% endif %}"></span>
+                    <span class="presence-label">{% if profile_user_is_online %}Онлайн{% else %}{{
+                        profile_user_last_seen_display }}{% endif %}</span>
+                </span>
+                <span class="badge text-bg-light border">
+                    <i class="bi bi-heart-fill text-danger me-1"></i>
+                    <span data-public-likes-stat>{{ likes_count }}</span>
+                </span>
+                <span class="badge text-bg-light border">
+                    <i class="bi bi-music-note-list text-danger me-1"></i> {{ tracks_count }}
+                </span>
+                <span class="badge text-bg-light border">
+                    <i class="bi bi-clock-history text-danger me-1"></i> Обновлено: {{ playlist.created_at|date:"d.m.Y" }}
+                </span>
+            </div>
         </div>
     </section>
 
     {% if not is_public_available %}
-    <div class="alert alert-secondary">Публичное избранное этого пользователя недоступно.</div>
+    <div class="alert alert-secondary public-profile-unavailable">Публичное избранное этого пользователя недоступно.</div>
     {% else %}
-    <div class="d-lg-none mb-1 public-mobile-filter-wrap">
-        <button class="btn btn-outline-danger btn-sm public-filter-mobile-trigger pre-animation" type="button"
+    <div class="public-toolbar">
+        <div class="public-view-switch" role="group" aria-label="Режим отображения треков">
+            <button type="button" class="btn btn-sm active" data-track-view="list">Список</button>
+            <button type="button" class="btn btn-sm" data-track-view="grid">Сетка</button>
+        </div>
+
+        <button class="btn btn-outline-danger btn-sm public-filter-mobile-trigger pre-animation d-lg-none" type="button"
             data-bs-toggle="offcanvas" data-bs-target="#publicFilterOffcanvas" aria-controls="publicFilterOffcanvas">
             <i class="bi bi-sliders me-1"></i> Фильтр
         </button>
     </div>
 
-    <div class="row g-3 g-lg-4 align-items-start public-layout">
-        <aside class="col-12 col-lg-4 col-xl-3 d-none d-lg-block">
-            <section class="public-filter-card pre-animation mb-5 mt-5" id="public-filter-panel">
-                <h3 class="public-filter-title mb-4">
+    <div class="public-content">
+        <aside class="public-content__aside d-none d-lg-block">
+            <section class="public-filter-card pre-animation" id="public-filter-panel">
+                <h3 class="public-filter-title">
                     <i class="bi bi-funnel-fill me-2 text-danger"></i>Фильтр
                 </h3>
 
-                <div class="mb-3 public-user-info-line">
-                    <label class="form-label mb-1" for="public-artist-filter">Артист</label>
+                <div class="public-filter-field">
+                    <label class="form-label" for="public-artist-filter">Артист</label>
                     <select class="form-select form-select-sm" id="public-artist-filter" data-public-artist-filter>
                         <option value="all">Все артисты</option>
                     </select>
                 </div>
 
-                <hr class="text-muted my-3">
+                <button type="button" class="btn btn-sm btn-danger public-filter-reset" data-public-reset-filters>
+                    Очистить
+                </button>
 
-                <div class="mb-2">
-                    <button type="button" class="btn btn-sm btn-danger mx-auto d-block" data-public-reset-filters>
-                        Очистить
-                    </button>
-                </div>
-
-                <hr class="text-muted my-3">
-
-                <div class="mb-2">
-                    <label class="form-label mb-1">Количество треков</label>
-                    <div class="small text-muted" id="public-count-display" data-public-count-display>{{ tracks_count }}
+                <div class="public-filter-metrics">
+                    <div class="public-filter-metric">
+                        <span class="public-filter-metric__label">Всего треков</span>
+                        <span class="public-filter-metric__value" id="public-count-display" data-public-count-display>{{ tracks_count }}</span>
+                    </div>
+                    <div class="public-filter-metric">
+                        <span class="public-filter-metric__label">Показано</span>
+                        <span class="public-filter-metric__value" id="public-shown-display" data-public-shown-display>{{ tracks_count }}</span>
                     </div>
                 </div>
 
-                <div class="mb-2">
-                    <label class="form-label mb-1">Показано:</label>
-                    <div class="small text-muted" id="public-shown-display" data-public-shown-display>{{ tracks_count }}
-                    </div>
-                </div>
-
-                <div id="public-filter-meta" class="small text-muted mt-3" data-public-filter-meta></div>
+                <div id="public-filter-meta" class="public-filter-meta" data-public-filter-meta></div>
             </section>
         </aside>
 
-        <section class="col-12 col-lg-8 col-xl-9">
-            <div id="public-playlist-root" class="mb-4">
-                <div class="d-none d-md-flex justify-content-center mb-3 pre-animation public-track-view-switch">
-                    <div class="btn-group btn-group-sm" role="group" aria-label="Track view mode">
-                        <button type="button" class="btn btn-outline-danger active"
-                            data-track-view="list">Список</button>
-                        <button type="button" class="btn btn-outline-danger" data-track-view="grid">Сетка</button>
-                    </div>
-                </div>
+        <section class="public-content__main">
+            <div id="public-playlist-root">
                 {% if tracks %}
                 <ul class="track-list list-unstyled p-0 m-0">
                     {% for track in tracks %}
                     <li class="track-item-playlist pre-animation">
-                        <div class="track-playlist mb-3">
+                        <div class="track-playlist">
                             <img src="{{ track.image_url|default:'/static/images/default.svg' }}"
                                 alt="{{ track.name|default:'Unknown track' }}" class="track-image shadow-sm img-fluid"
                                 loading="lazy">
@@ -156,7 +155,7 @@
                                     </button>
                                 </p>
                             </div>
-                            <div class="track-player me-sm-2">
+                            <div class="track-player">
                                 {% if track.url %}
                                 <div class="audio-preview-mount" data-audio-preview-url="{{ track.url }}"></div>
                                 {% else %}
@@ -171,21 +170,21 @@
                     {% endfor %}
                 </ul>
                 {% else %}
-                <div class="alert alert-danger mb-0 mt-5 opacity-75 w-50 text-center mx-auto">В публичном избранном пока нет треков.</div>
+                <div class="alert alert-danger mb-0 opacity-75 text-center mx-auto public-empty-alert">В публичном избранном пока нет треков.</div>
                 {% endif %}
             </div>
         </section>
     </div>
 
-    <section class="profile-widget mb-5 mt-5" id="public-comments-root" data-public-comments-root
+    <section class="public-comments-card" id="public-comments-root" data-public-comments-root
         data-public-username="{{ profile_user.username }}">
-        <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
-            <h2 class="h5 mb-0 fw-medium"><i class="bi bi-chat-fill me-2 text-danger"></i>Комментарии</h2>
-            <span class="small text-white fw-medium bg-danger p-2 rounded-5" id="public-comments-count">0</span>
+        <div class="public-comments-head">
+            <h2 class="public-comments-title mb-0"><i class="bi bi-chat-fill me-2 text-danger"></i>Комментарии</h2>
+            <span class="public-comments-count" id="public-comments-count">0</span>
         </div>
 
         {% if user.is_authenticated %}
-        <form id="public-comment-form" class="mb-3 bg-white p-2 rounded-3 border border-danger-subtle">
+        <form id="public-comment-form" class="public-comment-form mb-3">
             <textarea id="public-comment-text" class="form-control" rows="3" maxlength="1000"
                 placeholder="Напишите комментарий..." required></textarea>
             <div class="d-flex justify-content-between align-items-start gap-2 mt-2">

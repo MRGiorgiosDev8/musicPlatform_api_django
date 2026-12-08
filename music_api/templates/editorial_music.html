@@ -1,19 +1,35 @@
 {% extends "base.html" %}
 
+{% load static %}
+
 {% block title %}Новости и обзоры — RubySound.fm{% endblock %}
 
 {% block content %}
-<section class="container container-wide" aria-labelledby="editorial-music-title">
+<section class="container container-wide editorial-page" aria-labelledby="editorial-music-title">
   <nav aria-label="breadcrumb" class="mb-3 mt-3 ruby-breadcrumb pre-animation">
     <ol class="breadcrumb mb-0">
       <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
       <li class="breadcrumb-item active" aria-current="page">Рецензии</li>
     </ol>
   </nav>
-  <h1 id="editorial-music-title" class="mb-4 text-center popular-h2 pb-2 p-2 visually-hidden">Новости и обзоры</h1>
+
+  <header class="editorial-hero">
+    <img src="{% static 'images/note_rubin.svg' %}" alt=""
+      class="editorial-hero__icon editorial-hero__icon--left" aria-hidden="true">
+    <div class="editorial-hero__text">
+      <span class="editorial-hero__kicker">Рецензии · Pitchfork</span>
+      <h1 id="editorial-music-title" class="editorial-hero__title">Новости и обзоры</h1>
+      <p class="editorial-hero__subtitle mb-0">Новинки, обзоры и оценки альбомов.</p>
+    </div>
+    <img src="{% static 'images/note_rubin.svg' %}" alt=""
+      class="editorial-hero__icon editorial-hero__icon--right" aria-hidden="true">
+  </header>
+
   <div id="editorialTranslationNotice" class="alert alert-warning py-2" role="status" hidden></div>
   <div id="editorial-music-spinner" class="search-loading" hidden></div>
-  <div id="editorial-music-container" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5"></div>
+  <div id="editorial-music-container" class="editorial-feed">
+    <div id="editorial-music-grid" class="editorial-grid"></div>
+  </div>
 </section>
 
 <div class="modal fade" id="editorialArticleModal" tabindex="-1" aria-labelledby="editorialArticleModalTitle" aria-hidden="true">
