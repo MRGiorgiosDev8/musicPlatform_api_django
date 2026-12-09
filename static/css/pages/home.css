@@ -540,17 +540,7 @@
     width: auto;
     margin-bottom: 0;
     padding: 0.65rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.7);
     border-radius: 999px;
-    background:
-        radial-gradient(120% 160% at 0% 0%, rgba(229, 47, 47, 0.12), transparent 52%),
-        radial-gradient(100% 140% at 100% 100%, rgba(49, 76, 140, 0.1), transparent 55%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.48));
-    box-shadow:
-        0 22px 46px -26px rgba(20, 20, 24, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
 }
 
 .home-anchor-nav .breadcrumb::before {
@@ -786,17 +776,6 @@
     box-shadow:
         0 12px 28px rgba(0, 0, 0, 0.48),
         0 0 18px rgba(229, 47, 47, 0.22);
-}
-
-:root[data-theme="dark"] .home-anchor-nav .breadcrumb {
-    border-color: rgba(255, 255, 255, 0.12);
-    background:
-        radial-gradient(120% 160% at 0% 0%, rgba(229, 47, 47, 0.22), transparent 52%),
-        radial-gradient(100% 140% at 100% 100%, rgba(96, 142, 255, 0.14), transparent 55%),
-        linear-gradient(145deg, rgba(30, 37, 53, 0.92), rgba(21, 29, 43, 0.78));
-    box-shadow:
-        0 24px 50px -24px rgba(0, 0, 0, 0.7),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 :root[data-theme="dark"] .trending-card-name,

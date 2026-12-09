@@ -34,9 +34,13 @@
             </div>
 
             <div class="playlists-hero__text">
-                <span class="playlists-hero__kicker">Личная коллекция</span>
+                <span class="playlists-hero__kicker">
+                    <span class="playlists-hero__pulse" aria-hidden="true"></span>
+                    Личная коллекция
+                </span>
                 <h1 class="playlists-hero__title" data-playlist-hero-title>{{ playlist.title|default:'Favorites' }}</h1>
                 <p class="playlists-hero__subtitle mb-0">{{ user.username }} · Избранные треки</p>
+                <div class="hero-line" aria-hidden="true"></div>
             </div>
         </div>
 
