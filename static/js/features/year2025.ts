@@ -230,6 +230,7 @@ const Year2025App = {
     container.replaceChildren();
 
     const fragment = document.createDocumentFragment();
+    let rank = 0;
 
     for (const t of list) {
       if (currentRenderVersion !== this.renderVersion) return;
@@ -253,11 +254,32 @@ const Year2025App = {
         img.src = '/static/images/default.svg';
       };
 
+      const hasAudio = hasAudioPreview(t.url);
+      if (!hasAudio) continue;
+
+      rank += 1;
+
+      const rankBadge = document.createElement('span');
+      rankBadge.className = 'trending-card-rank';
+      rankBadge.textContent = `#${String(rank).padStart(2, '0')}`;
+      rankBadge.setAttribute('aria-label', `Место ${rank}`);
+
+      const media = document.createElement('div');
+      media.className = 'year-track-media';
+      media.append(img, rankBadge);
+
       const cardBody = document.createElement('div');
-      cardBody.className = 'card-body p-2 year-track-body';
+      cardBody.className = 'card-body year-track-body';
 
       const metaWrap = document.createElement('div');
       metaWrap.className = 'year-track-meta';
+
+      const meta = document.createElement('div');
+      meta.className = 'trending-card-meta';
+
+      const kicker = document.createElement('span');
+      kicker.className = 'trending-card-kicker';
+      kicker.textContent = 'Top track';
 
       const title = document.createElement('h6');
       title.className = 'card-title mb-2 year-track-title flex-grow-1';
@@ -286,15 +308,29 @@ const Year2025App = {
         new bootstrap.Tooltip(title);
       }
 
-      const hasAudio = hasAudioPreview(t.url);
-      if (!hasAudio) continue;
-
       const favoriteControl = await this.createFavoriteControl(t, hasAudio);
       if (currentRenderVersion !== this.renderVersion) return;
 
+      const liveBadge = document.createElement('span');
+      liveBadge.className = 'trending-card-badge';
+      liveBadge.setAttribute('aria-hidden', 'true');
+
+      const liveBadgeIcon = document.createElement('i');
+      liveBadgeIcon.className = 'bi bi-broadcast';
+
+      const liveBadgeText = document.createElement('span');
+      liveBadgeText.textContent = 'Live';
+
+      liveBadge.append(liveBadgeIcon, liveBadgeText);
+      meta.append(kicker, title);
+
+      const actions = document.createElement('div');
+      actions.className = 'd-flex align-items-center gap-1';
+      actions.append(liveBadge, favoriteControl);
+
       const titleRow = document.createElement('div');
       titleRow.className = 'd-flex align-items-start justify-content-between gap-2 mb-1';
-      titleRow.append(title, favoriteControl);
+      titleRow.append(meta, actions);
 
       const artistName = t.artist || 'Unknown artist';
       const artistP = document.createElement('p');
@@ -346,7 +382,7 @@ const Year2025App = {
       previewMount.dataset.audioPreviewUrl = t.url as string;
       cardBody.appendChild(previewMount);
 
-      card.appendChild(img);
+      card.appendChild(media);
       card.appendChild(cardBody);
       col.appendChild(card);
       fragment.appendChild(col);

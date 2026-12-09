@@ -324,6 +324,11 @@
     color: var(--color-primary);
 }
 
+#year2025-container .year-track-media {
+    position: relative;
+    overflow: hidden;
+}
+
 #year2025-container .year-track-image {
     width: 100%;
     aspect-ratio: 1 / 1;
