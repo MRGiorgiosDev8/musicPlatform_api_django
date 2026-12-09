@@ -20,6 +20,7 @@ from .apple_trending_async import (
 )
 from .deezer_async import (
     _get_deezer_albums_batch_async,
+    _get_deezer_artists_chart_async,
     _get_deezer_artist_profiles_batch_async,
     _search_deezer_artists_async,
 )
@@ -57,6 +58,28 @@ async def _async_get_artists(genre=None, limit=DEFAULT_ARTIST_COUNT):
         aggregated = _aggregate_apple_artists(tracks, limit)[:limit]
 
         if not aggregated:
+            # Apple RSS может быть недоступен, тогда используем Deezer как
+            # резервный источник, чтобы блок не исчезал целиком.
+            fallback = await _get_deezer_artists_chart_async(
+                _deezer_genre_id_for_tag(genre) or 0, limit
+            )
+            if fallback:
+                data = {
+                    "artists": [
+                        {
+                            "name": item["name"],
+                            "photo_url": item.get("picture_xl") or "",
+                            "fans": 0,
+                            "deezer_id": item.get("deezer_id") or "",
+                            "releases": [],
+                        }
+                        for item in fallback
+                    ],
+                    "source": "deezer",
+                }
+                cache.set(cache_key, data, timeout=120)
+                return data, False
+
             data = {"artists": []}
             if apple_genre_id is not None:
                 data["empty_reason"] = "no_artists_for_genre"
@@ -161,6 +184,8 @@ class TrendingArtistsAPIView(APIView):
                 meta["empty_reason"] = empty_reason
 
             response_data = {"artists": artists, "meta": meta}
+            if data.get("source"):
+                response_data["meta"]["source"] = data["source"]
             return Response(response_data, status=status.HTTP_200_OK)
 
         except Exception as e:

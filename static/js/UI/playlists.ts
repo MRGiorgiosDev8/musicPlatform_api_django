@@ -204,6 +204,9 @@ document.addEventListener('DOMContentLoaded', () => {
     titleInputs.forEach((input) => {
       input.value = state.title;
     });
+    document.querySelectorAll<HTMLElement>('[data-playlist-hero-title]').forEach((element) => {
+      element.textContent = state.title;
+    });
   };
 
   const savePlaylistTitle = async () => {

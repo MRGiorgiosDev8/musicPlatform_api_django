@@ -50,59 +50,103 @@ const TrendingApp = {
     container.replaceChildren();
 
     const fragment = document.createDocumentFragment();
+    let rank = 0;
 
     list.forEach((a) => {
       if (!a || !a.name) return;
 
-      const col = document.createElement('div');
-      col.className = 'col';
+      rank += 1;
 
-      const card = document.createElement('div');
-      card.className = 'card h-100 rounded-sm card-custom';
+      const card = document.createElement('article');
+      card.className = 'card card-custom trending-card';
+      card.style.setProperty('--trending-rank', String(rank));
 
-      const row = document.createElement('div');
-      row.className = 'row g-0 h-100';
+      // Медиа: фото артиста, инициал-заглушка и номер в чарте
+      const media = document.createElement('div');
+      media.className = 'trending-card-media';
 
-      const colImg = document.createElement('div');
-      colImg.className = 'col-md-4 shadow';
+      const initials = document.createElement('span');
+      initials.className = 'trending-card-initials';
+      initials.textContent = a.name.charAt(0).toUpperCase();
+      initials.setAttribute('aria-hidden', 'true');
 
       const img = document.createElement('img');
-      img.src = a.photo_url || '';
-      img.className = 'img-fluid rounded-start h-100 w-100 object-fit-cover';
+      img.classList.add('trending-card-photo');
+      if (a.photo_url) {
+        img.src = a.photo_url;
+      } else {
+        img.classList.add('is-broken');
+      }
       img.alt = a.name;
       img.loading = 'lazy';
       img.onerror = () => {
-        img.removeAttribute('src');
+        img.classList.add('is-broken');
       };
 
-      colImg.appendChild(img);
+      const rankBadge = document.createElement('span');
+      rankBadge.className = 'trending-card-rank';
+      rankBadge.textContent = `#${rank.toString().padStart(2, '0')}`;
+      rankBadge.setAttribute('aria-label', `Место ${rank}`);
 
-      const colContent = document.createElement('div');
-      colContent.className = 'col-md-8 d-flex flex-column';
+      media.append(initials, img, rankBadge);
 
-      const cardBody = document.createElement('div');
-      cardBody.className = 'card-body';
+      // Контент карточки
+      const body = document.createElement('div');
+      body.className = 'trending-card-body';
 
-      const cardTitle = document.createElement('h5');
-      cardTitle.className = 'card-title mb-1 text-dark';
+      const top = document.createElement('div');
+      top.className = 'trending-card-top';
+
+      const meta = document.createElement('div');
+      meta.className = 'trending-card-meta';
+
+      const kicker = document.createElement('span');
+      kicker.className = 'trending-card-kicker';
+      kicker.textContent = 'Top artist';
+
+      const title = document.createElement('h3');
+      title.className = 'trending-card-name';
+
       const artistButton = document.createElement('button');
       artistButton.type = 'button';
-      artistButton.className = 'artist-bio-trigger js-artist-bio-trigger fw-semibold color-dark';
+      artistButton.className = 'artist-bio-trigger js-artist-bio-trigger trending-card-link';
       artistButton.dataset.artistName = a.name;
       artistButton.textContent = a.name;
-      cardTitle.appendChild(artistButton);
 
-      cardBody.appendChild(cardTitle);
+      title.appendChild(artistButton);
+      meta.append(kicker, title);
 
-      const cardFooter = document.createElement('div');
-      cardFooter.className = 'card-footer mt-auto';
+      const badge = document.createElement('span');
+      badge.className = 'trending-card-badge';
 
-      const smallText = document.createElement('small');
-      smallText.className = 'text-muted';
-      smallText.textContent = 'Популярные альбомы:';
+      const badgeIcon = document.createElement('i');
+      badgeIcon.className = 'bi bi-broadcast';
+      badgeIcon.setAttribute('aria-hidden', 'true');
+
+      const badgeText = document.createElement('span');
+      badgeText.textContent = 'Live';
+
+      badge.append(badgeIcon, badgeText);
+      top.append(meta, badge);
+
+      // Популярные релизы
+      const releasesWrap = document.createElement('div');
+      releasesWrap.className = 'trending-releases';
+
+      const label = document.createElement('p');
+      label.className = 'trending-releases-label';
+
+      const labelIcon = document.createElement('i');
+      labelIcon.className = 'bi bi-vinyl-fill';
+      labelIcon.setAttribute('aria-hidden', 'true');
+
+      const labelText = document.createElement('span');
+      labelText.textContent = 'Популярные альбомы';
+
+      label.append(labelIcon, labelText);
 
       const ul = document.createElement('ul');
-      ul.className = 'list-unstyled mb-0 mt-1';
+      ul.className = 'trending-releases-list list-unstyled mb-0';
 
       // Защита от отсутствия releases
       const releases = a.releases || [];
@@ -110,50 +154,67 @@ const TrendingApp = {
         if (!r || !r.title) return;
 
         const li = document.createElement('li');
-        li.className = 'd-flex align-items-center mb-1';
+        li.className = 'trending-release';
+
+        const cover = document.createElement('span');
+        cover.className = 'trending-release-cover';
+
+        const coverFallback = document.createElement('i');
+        coverFallback.className = 'bi bi-music-note-beamed';
+        coverFallback.setAttribute('aria-hidden', 'true');
 
         const coverImg = document.createElement('img');
-        coverImg.src = r.cover || '';
-        coverImg.width = 32;
-        coverImg.height = 32;
-        coverImg.className = 'rounded me-2 shadow';
+        coverImg.classList.add('trending-release-cover-img');
+        if (r.cover) {
+          coverImg.src = r.cover;
+        } else {
+          coverImg.classList.add('is-broken');
+        }
+        coverImg.alt = '';
         coverImg.loading = 'lazy';
         coverImg.onerror = () => {
-          coverImg.removeAttribute('src');
+          coverImg.classList.add('is-broken');
         };
 
-        const divInfo = document.createElement('div');
+        cover.append(coverFallback, coverImg);
 
-        const titleDiv = document.createElement('div');
-        titleDiv.classList.add('fw-semibold', 'text-body');
-        titleDiv.textContent = r.title;
+        const info = document.createElement('span');
+        info.className = 'trending-release-info';
 
-        const fansDiv = document.createElement('div');
-        fansDiv.className = 'small text-muted';
-        fansDiv.textContent = `DeezerFans:\u00A0${Number(r.fans || 0).toLocaleString('ru-RU')}`;
+        const releaseTitle = document.createElement('span');
+        releaseTitle.className = 'trending-release-title';
+        releaseTitle.textContent = r.title;
 
-        divInfo.appendChild(titleDiv);
-        divInfo.appendChild(fansDiv);
+        const fans = document.createElement('span');
+        fans.className = 'trending-release-fans';
 
-        li.appendChild(coverImg);
-        li.appendChild(divInfo);
+        const fansLabel = document.createElement('span');
+        fansLabel.textContent = 'DeezerFans:';
 
+        const fansValue = document.createElement('span');
+        fansValue.className = 'trending-release-fans-value';
+        fansValue.textContent = Number(r.fans || 0).toLocaleString('ru-RU');
+
+        fans.append(fansLabel, fansValue);
+        info.append(releaseTitle, fans);
+
+        li.append(cover, info);
         ul.appendChild(li);
       });
 
-      cardFooter.appendChild(smallText);
-      cardFooter.appendChild(ul);
+      if (ul.children.length) {
+        releasesWrap.append(label, ul);
+      } else {
+        const empty = document.createElement('p');
+        empty.className = 'trending-releases-empty';
+        empty.textContent = 'Релизы скоро появятся';
+        releasesWrap.append(label, empty);
+      }
 
-      colContent.appendChild(cardBody);
-      colContent.appendChild(cardFooter);
+      body.append(top, releasesWrap);
+      card.append(media, body);
 
-      row.appendChild(colImg);
-      row.appendChild(colContent);
-
-      card.appendChild(row);
-      col.appendChild(card);
-
-      fragment.appendChild(col);
+      fragment.appendChild(card);
     });
 
     container.appendChild(fragment);

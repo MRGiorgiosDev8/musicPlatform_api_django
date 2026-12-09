@@ -304,6 +304,7 @@ class DeezerChartAPIView(APIView):
         country = request.query_params.get("country", "us").strip().lower()
         count_str = request.query_params.get("count", "50")
         chart_type = request.query_params.get("type", "songs").strip().lower()
+        genre = request.query_params.get("genre")
 
         try:
             count = int(count_str)
@@ -313,7 +314,7 @@ class DeezerChartAPIView(APIView):
             return Response({"error": "Count must be 1-100"}, status=400)
 
         try:
-            cache_key = f"apple_chart:v2:{country}:{count}:{chart_type}"
+            cache_key = f"apple_chart:v3:{country}:{count}:{chart_type}:{genre or 'all'}"
             cached = cache.get(cache_key)
             if cached:
                 return Response(
@@ -325,7 +326,34 @@ class DeezerChartAPIView(APIView):
                 country, count, chart_type
             )
             if not tracks_raw:
-                return Response({"tracks": [], "meta": {"source": "apple"}}, status=200)
+                # Apple RSS иногда недоступен по DNS/сети. Не отдаём пустой
+                # чарт, если тот же набор данных можно получить из Deezer.
+                fallback = async_to_sync(_get_deezer_tracks_chart_async)(
+                    _deezer_genre_id_for_tag(genre), count
+                )
+                if fallback:
+                    cache.set(cache_key, fallback, timeout=CACHE_TIMEOUT)
+                    return Response(
+                        {
+                            "tracks": fallback,
+                            "meta": {
+                                "source": "deezer",
+                                "fallback": "apple_unavailable",
+                                "cached": False,
+                            },
+                        },
+                        status=200,
+                    )
+                return Response(
+                    {
+                        "tracks": [],
+                        "meta": {
+                            "source": "apple",
+                            "fallback": "deezer_unavailable",
+                        },
+                    },
+                    status=200,
+                )
 
             itunes_limit = min(count, 50)
             itunes_data = async_to_sync(_get_itunes_batch_async)(

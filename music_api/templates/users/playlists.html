@@ -6,7 +6,7 @@
 
 {% block content %}
 
-<div class="container mt-md-3">
+<div class="container playlists-page">
     <nav aria-label="breadcrumb" class="mb-3 mt-3 ruby-breadcrumb pre-animation">
         <ol class="breadcrumb mb-0">
             <li class="breadcrumb-item">
@@ -15,152 +15,188 @@
             <li class="breadcrumb-item active" aria-current="page">Плейлисты</li>
         </ol>
     </nav>
-    <div class="d-lg-none mb-3 mt-4 playlist-mobile-filter-wrap">
-        <button
-            class="btn btn-outline-danger btn-sm playlist-filter-mobile-trigger pre-animation"
-            type="button"
-            data-bs-toggle="offcanvas"
-            data-bs-target="#playlistFilterOffcanvas"
-            aria-controls="playlistFilterOffcanvas"
-        >
-            <i class="bi bi-sliders me-1"></i> Фильтр
-        </button>
+
+    <section class="playlists-hero">
+        <img src="{% static 'images/note_rubin.svg' %}" alt=""
+            class="playlists-hero__icon playlists-hero__icon--left" aria-hidden="true">
+        <img src="{% static 'images/note_rubin.svg' %}" alt=""
+            class="playlists-hero__icon playlists-hero__icon--right" aria-hidden="true">
+
+        <div class="playlists-hero__main">
+            <div class="profile-avatar-wrap playlists-hero__avatar">
+                {% if user.avatar %}
+                <img src="{{ user.avatar.url }}" alt="{{ user.username }}" class="profile-avatar">
+                {% else %}
+                <div class="profile-avatar-placeholder public-profile-avatar-placeholder">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="playlists-hero__text">
+                <span class="playlists-hero__kicker">Личная коллекция</span>
+                <h1 class="playlists-hero__title" data-playlist-hero-title>{{ playlist.title|default:'Favorites' }}</h1>
+                <p class="playlists-hero__subtitle mb-0">{{ user.username }} · Избранные треки</p>
+            </div>
+        </div>
+
+        <div class="playlists-hero__side">
+            {% if request.user.is_public_favorites %}
+            <a href="{% url 'public_user_page' request.user.username %}"
+                class="playlists-hero__public-link">
+                <i class="bi bi-arrow-up-right-square-fill"></i>
+                <span>Публичная страница</span>
+            </a>
+            {% endif %}
+
+            <div class="playlists-hero__stats">
+                <span class="badge text-bg-light border">
+                    <i class="bi bi-music-note-list text-danger me-1"></i>
+                    <span data-playlist-count-display>{{ tracks|length }}</span>&nbsp;треков
+                </span>
+                <span class="badge text-bg-light border">
+                    <i class="bi bi-clock-history text-danger me-1"></i>
+                    Обновлено: {{ playlist.created_at|date:"d.m.Y" }}
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <div class="playlists-toolbar">
+        <div class="playlists-toolbar__title">
+            <i class="bi bi-music-note-beamed"></i>
+            <span>Треки</span>
+            <span class="playlists-toolbar__count" data-playlist-count-display>{{ tracks|length }}</span>
+        </div>
+
+        <div class="playlist-mobile-filter-wrap d-lg-none">
+            <button class="btn btn-outline-danger btn-sm playlist-filter-mobile-trigger pre-animation" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#playlistFilterOffcanvas"
+                aria-controls="playlistFilterOffcanvas">
+                <i class="bi bi-sliders me-1"></i> Фильтр
+            </button>
+        </div>
     </div>
 
-    <div class="row g-3 g-lg-4 align-items-start playlist-layout">
-        <aside class="col-12 col-lg-4 col-xl-3 d-none d-lg-block">
+    <div class="playlists-content">
+        <aside class="playlists-content__aside d-none d-lg-block">
             <section class="playlist-filter-card pre-animation" id="playlist-filter-panel">
-                <h3 class="playlist-filter-title mb-4">
-    <i class="bi bi-funnel-fill me-2 text-danger"></i>Фильтр и сортировка
-</h3>
+                <h3 class="playlist-filter-title">
+                    <i class="bi bi-funnel-fill me-2 text-danger"></i>Фильтр и сортировка
+                </h3>
 
-                <div class="mb-3">
-                    <label class="form-label mb-1" for="playlist-title-input">Название плейлиста</label>
-                    <div class="d-flex gap-2">
-                        <input
-                            type="text"
-                            class="form-control form-control-sm"
-                            id="playlist-title-input"
-                            value="{{ playlist.title|default:'Favorites' }}"
-                            maxlength="255"
-                            data-playlist-title-input
-                        >
-                        <button type="button" class="btn btn-sm btn-danger" data-playlist-title-save>
-                            Сохранить
-                        </button>
+                <div class="playlist-filter-field">
+                    <label class="form-label" for="playlist-title-input">Название плейлиста</label>
+                    <div class="playlist-title-field">
+                        <input type="text" class="form-control form-control-sm" id="playlist-title-input"
+                            value="{{ playlist.title|default:'Favorites' }}" maxlength="255"
+                            data-playlist-title-input>
+                        <button type="button" class="btn btn-sm btn-danger playlist-title-save"
+                            data-playlist-title-save>Сохранить</button>
                     </div>
                 </div>
 
-                <hr class="text-muted my-3">
-
-                <div class="mb-3">
-                    <label class="form-label mb-1" for="playlist-sort">Сортировка</label>
+                <div class="playlist-filter-field">
+                    <label class="form-label" for="playlist-sort">Сортировка</label>
                     <select class="form-select form-select-sm" id="playlist-sort" data-playlist-sort>
                         <option value="new">Сначала новые</option>
                         <option value="old">Сначала старые</option>
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label mb-1" for="playlist-artist-filter">Артист</label>
+                <div class="playlist-filter-field">
+                    <label class="form-label" for="playlist-artist-filter">Артист</label>
                     <select class="form-select form-select-sm" id="playlist-artist-filter" data-playlist-artist-filter>
                         <option value="all">Все артисты</option>
                     </select>
                 </div>
 
-                <hr class="text-muted my-3">
+                <button type="button" class="btn btn-sm btn-danger playlist-filter-reset"
+                    data-playlist-reset-filters>Очистить</button>
 
-                <div class="mb-2">
-                    <button type="button" class="btn btn-sm btn-danger mx-auto d-block" data-playlist-reset-filters>
-                        Очистить
-                    </button>
+                <div class="playlist-filter-metrics">
+                    <div class="playlist-filter-metric">
+                        <span class="playlist-filter-metric__label">Всего треков</span>
+                        <span class="playlist-filter-metric__value" id="playlist-count-display"
+                            data-playlist-count-display>0</span>
+                    </div>
+                    <div class="playlist-filter-metric">
+                        <span class="playlist-filter-metric__label">Обновлено</span>
+                        <span class="playlist-filter-metric__value playlist-filter-metric__value--date">{{ playlist.created_at|date:"d.m" }}</span>
+                    </div>
                 </div>
 
-                <hr class="text-muted my-3">
-
-                <div class="mb-2">
-                    <label class="form-label mb-1">Количество треков</label>
-                    <div class="small text-muted" id="playlist-count-display" data-playlist-count-display>0</div>
-                </div>
-
-                <div id="playlist-filter-meta" class="small text-muted mt-3" data-playlist-filter-meta></div>
+                <div id="playlist-filter-meta" class="playlist-filter-meta" data-playlist-filter-meta></div>
             </section>
         </aside>
 
-        <section class="col-12 col-lg-8 col-xl-9">
-            <div id="playlists-root" class="playlist-scroll-wrapper mb-3">
+        <section class="playlists-content__main">
+            <div id="playlists-root" class="playlist-scroll-wrapper">
 
                 {% if tracks %}
 
-                    <ul class="track-list list-unstyled p-0 m-0">
+                <ul class="track-list list-unstyled p-0 m-0">
 
-                        {% for track in tracks %}
-                            <li class="track-item-playlist pre-animation"
-                                data-track-index="{{ forloop.counter0 }}">
+                    {% for track in tracks %}
+                    <li class="track-item-playlist pre-animation" data-track-index="{{ forloop.counter0 }}">
 
-                                <div class="track-playlist mb-3"
-                                     data-track-name="{{ track.name|default:''|escape }}"
-                                     data-track-artist="{{ track.artist|default:''|escape }}"
-                                     {% if track.mbid %}data-track-mbid="{{ track.mbid|escape }}"{% endif %}>
+                        <div class="track-playlist" data-track-name="{{ track.name|default:''|escape }}"
+                            data-track-artist="{{ track.artist|default:''|escape }}"
+                            {% if track.mbid %}data-track-mbid="{{ track.mbid|escape }}"{% endif %}>
 
-                                    <img
-                                            src="{{ track.image_url|default:'/static/images/default.svg' }}"
-                                            alt="{{ track.name|default:'Unknown track' }}"
-                                            class="track-image shadow-sm img-fluid"
-                                            loading="lazy"
-                                    >
+                            <img src="{{ track.image_url|default:'/static/images/default.svg' }}"
+                                alt="{{ track.name|default:'Unknown track' }}" class="track-image shadow-sm img-fluid"
+                                loading="lazy">
 
-                                    <div class="track-meta">
-                                        <h5 class="track-title text-start mb-1">
-                                            <span class="track-title-track">
-                                                <span class="track-title-text">{{ track.name|default:"Unknown track" }}</span>
-                                                <span class="track-title-text track-title-text-clone" aria-hidden="true">{{ track.name|default:"Unknown track" }}</span>
-                                            </span>
-                                        </h5>
-                                        <p class="track-artist">
-                                            <span class="track-artist-label">Артист:</span>
-                                            <button
-                                                type="button"
-                                                class="artist-bio-trigger js-artist-bio-trigger color-dark"
-                                                data-artist-name="{{ track.artist|default:'Unknown artist'|escape }}"
-                                                aria-label="Показать биографию артиста {{ track.artist|default:'Unknown artist' }}">
-                                                <span class="artist-bio-trigger-track">
-                                                    <span class="artist-bio-trigger-text">{{ track.artist|default:"Unknown artist" }}</span>
-                                                    <span class="artist-bio-trigger-text artist-bio-trigger-text-clone" aria-hidden="true">{{ track.artist|default:"Unknown artist" }}</span>
-                                                </span>
-                                            </button>
-                                        </p>
-                                    </div>
+                            <div class="track-meta">
+                                <h5 class="track-title text-start mb-1">
+                                    <span class="track-title-track">
+                                        <span class="track-title-text">{{ track.name|default:"Unknown track" }}</span>
+                                        <span class="track-title-text track-title-text-clone" aria-hidden="true">{{ track.name|default:"Unknown track" }}</span>
+                                    </span>
+                                </h5>
+                                <p class="track-artist">
+                                    <span class="track-artist-label">Артист:</span>
+                                    <button type="button" class="artist-bio-trigger js-artist-bio-trigger color-dark"
+                                        data-artist-name="{{ track.artist|default:'Unknown artist'|escape }}"
+                                        aria-label="Показать биографию артиста {{ track.artist|default:'Unknown artist' }}">
+                                        <span class="artist-bio-trigger-track">
+                                            <span class="artist-bio-trigger-text">{{ track.artist|default:"Unknown artist" }}</span>
+                                            <span class="artist-bio-trigger-text artist-bio-trigger-text-clone" aria-hidden="true">{{ track.artist|default:"Unknown artist" }}</span>
+                                        </span>
+                                    </button>
+                                </p>
+                            </div>
 
-                                    <div class="track-player me-sm-2">
-                                        {% if track.url %}
-                                            <div class="audio-preview-mount" data-audio-preview-url="{{ track.url }}"></div>
-                                        {% else %}
-                                            <div class="no-preview-badge fs-6 text-body d-inline-block border-bottom border-danger bg-danger rounded bg-opacity-10 p-1 border border-white">
-                                                Превью недоступно
-                                            </div>
-                                        {% endif %}
-                                    </div>
-
-                                    <div class="track-actions">
-                                        <button type="button"
-                                                class="btn btn-outline-danger btn-sm remove-favorite-btn ms-sm-2"
-                                                aria-label="Удалить трек">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </div>
-
+                            <div class="track-player">
+                                {% if track.url %}
+                                <div class="audio-preview-mount" data-audio-preview-url="{{ track.url }}"></div>
+                                {% else %}
+                                <div
+                                    class="no-preview-badge fs-6 text-body d-inline-block border-bottom border-danger bg-danger rounded bg-opacity-10 p-1 border border-white">
+                                    Превью недоступно
                                 </div>
+                                {% endif %}
+                            </div>
 
-                            </li>
-                        {% endfor %}
+                            <div class="track-actions">
+                                <button type="button" class="btn btn-outline-danger btn-sm remove-favorite-btn"
+                                    aria-label="Удалить трек">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
 
-                    </ul>
+                        </div>
+
+                    </li>
+                    {% endfor %}
+
+                </ul>
 
                 {% else %}
-                    <div class="alert alert-danger playlist-empty-alert opacity-75 mb-0 mt-3">
-                        У вас пока нет избранных треков.
-                    </div>
+                <div class="alert alert-danger playlist-empty-alert opacity-75 mb-0">
+                    У вас пока нет избранных треков.
+                </div>
                 {% endif %}
             </div>
         </section>
@@ -168,7 +204,7 @@
 </div>
 
 <div class="offcanvas offcanvas-bottom playlist-filter-offcanvas d-lg-none" tabindex="-1" id="playlistFilterOffcanvas"
-     aria-labelledby="playlistFilterOffcanvasLabel">
+    aria-labelledby="playlistFilterOffcanvasLabel">
     <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="playlistFilterOffcanvasLabel">Фильтр и сортировка</h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -179,14 +215,8 @@
                 <i class="bi bi-music-note-list me-2 text-danger"></i>Название плейлиста
             </label>
             <div class="d-flex gap-2">
-                <input
-                    type="text"
-                    class="form-control form-control-sm"
-                    id="playlist-title-mobile"
-                    value="{{ playlist.title|default:'Favorites' }}"
-                    maxlength="255"
-                    data-playlist-title-input
-                >
+                <input type="text" class="form-control form-control-sm" id="playlist-title-mobile"
+                    value="{{ playlist.title|default:'Favorites' }}" maxlength="255" data-playlist-title-input>
                 <button type="button" class="btn btn-sm btn-danger" data-playlist-title-save>
                     Сохранить
                 </button>
@@ -220,7 +250,7 @@
 
         <div class="mb-4">
             <label class="form-label mb-1">
-            Количество треков
+                Количество треков
             </label>
             <div class="small text-white d-md-none" data-playlist-count-display>0</div>
             <div class="small text-muted d-none d-md-block" data-playlist-count-display>0</div>

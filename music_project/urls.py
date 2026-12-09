@@ -17,6 +17,10 @@ from music_project.pwa_views import service_worker_view
 urlpatterns = [
     path("", include("django_prometheus.urls")),
     path("service-worker.js", service_worker_view, name="service-worker"),
+    # Совместимый короткий health-check для локальных мониторов и браузерных
+    # проверок. Расширенные проверки остаются на /health/ready.
+    path("health", live_health_view, name="health"),
+    path("health/", live_health_view, name="health-slash"),
     path("health/live", live_health_view, name="health-live"),
     path("health/ready", ready_health_view, name="health-ready"),
     path("admin/", admin.site.urls),

@@ -5,28 +5,40 @@
 
 
 {% block content %}
-<div class="container mt-md-3">
-    <div class="d-lg-none mb-3 playlist-mobile-filter-wrap search-mobile-filter-wrap">
-        <button
-            class="btn btn-outline-danger btn-sm playlist-filter-mobile-trigger mx-auto mt-2 d-block"
-            type="button"
-            data-bs-toggle="offcanvas"
-            data-bs-target="#searchFilterOffcanvas"
-            aria-controls="searchFilterOffcanvas"
-        >
-            <i class="bi bi-sliders me-1"></i> Фильтр
-        </button>
+<div class="container search-page">
+    <nav aria-label="breadcrumb" class="mb-3 mt-3 ruby-breadcrumb pre-animation" id="search-breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item">
+                <a href="{% url 'home' %}">Главная</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Поиск</li>
+        </ol>
+    </nav>
+
+    <div class="search-toolbar">
+        <div class="search-toolbar__title">
+            <i class="bi bi-search"></i>
+            <span>Результаты поиска</span>
+        </div>
+
+        <div class="playlist-mobile-filter-wrap search-mobile-filter-wrap d-lg-none">
+            <button class="btn btn-outline-danger btn-sm playlist-filter-mobile-trigger pre-animation" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#searchFilterOffcanvas"
+                aria-controls="searchFilterOffcanvas">
+                <i class="bi bi-sliders me-1"></i> Фильтр
+            </button>
+        </div>
     </div>
 
-    <div class="row g-3 g-lg-4 align-items-start playlist-layout">
-        <aside class="col-12 col-lg-4 col-xl-3 d-none d-lg-block">
-            <section class="playlist-filter-card mt-2 pre-animation" id="search-filter-panel">
-                <h3 class="playlist-filter-title mb-4">
+    <div class="search-content">
+        <aside class="search-content__aside d-none d-lg-block">
+            <section class="playlist-filter-card search-filter-card pre-animation" id="search-filter-panel">
+                <h3 class="playlist-filter-title">
                     <i class="bi bi-funnel-fill me-2 text-danger"></i>Фильтр поиска
                 </h3>
 
-                <div class="mb-3">
-                    <label class="form-label mb-1" for="search-popularity-sort">Сортировка по Popularity</label>
+                <div class="search-filter-field">
+                    <label class="form-label" for="search-popularity-sort">Сортировка по Popularity</label>
                     <select class="form-select form-select-sm" id="search-popularity-sort" data-search-popularity-sort>
                         <option value="default">Без сортировки</option>
                         <option value="desc">Сначала популярные</option>
@@ -34,35 +46,29 @@
                     </select>
                 </div>
 
-                <hr class="text-muted my-3">
-
-                <div class="mb-3">
-                    <label class="form-label mb-1" for="search-group-by">Группировка</label>
+                <div class="search-filter-field">
+                    <label class="form-label" for="search-group-by">Группировка</label>
                     <select class="form-select form-select-sm" id="search-group-by" data-search-group-by>
                         <option value="none">Без группировки</option>
                         <option value="artist">По артисту</option>
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label mb-1" for="search-artist-filter">Артист</label>
+                <div class="search-filter-field">
+                    <label class="form-label" for="search-artist-filter">Артист</label>
                     <select class="form-select form-select-sm" id="search-artist-filter" data-search-artist-filter>
                         <option value="all">Все артисты</option>
                     </select>
                 </div>
 
-                <hr class="text-muted my-3">
-
-                <div class="d-flex gap-2 mb-2">
-                    <button type="button" class="btn btn-sm btn-danger mx-auto d-block" data-search-reset-filters>
-                        Очистить фильтры
-                    </button>
-                </div>
+                <button type="button" class="btn btn-sm btn-danger search-filter-reset" data-search-reset-filters>
+                    Очистить фильтры
+                </button>
             </section>
         </aside>
 
-        <section class="col-12 col-lg-8 col-xl-9 search-results-col"> 
-            <div class="container container-small search-results-wrap">
+        <section class="search-content__main search-results-col">
+            <div class="search-results-wrap">
                 <div id="searchResults" class="search-container"></div>
             </div>
         </section>
@@ -70,7 +76,7 @@
 </div>
 
 <div class="offcanvas offcanvas-bottom playlist-filter-offcanvas d-lg-none" tabindex="-1" id="searchFilterOffcanvas"
-     aria-labelledby="searchFilterOffcanvasLabel">
+    aria-labelledby="searchFilterOffcanvasLabel">
     <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="searchFilterOffcanvasLabel">Фильтр поиска</h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>

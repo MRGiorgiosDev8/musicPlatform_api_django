@@ -4,6 +4,10 @@
 
 {% load static %}
 
+{% block extra_page_styles %}
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+{% endblock %}
+
 {% block popular %}
 
 <section id="popular-block" class="container container-wide my-5">
@@ -52,23 +56,38 @@
 
   <img src="{% static 'images/poster_music.png' %}" alt="Poster music" class="img-fluid w-100 mb-4 home-poster-image">
 
-  <h2 class="mb-4 text-center popular-h2 pb-2 p-2">
-    <span class="popular-h2-text">Топ Артисты</span>
-    <div class="hero-line"></div>
-  </h2>
+  <section id="trending-block" class="trending-showcase" aria-labelledby="trending-heading">
+    <div class="trending-showcase-head">
+      <div class="trending-showcase-copy">
+        <span class="trending-eyebrow">
+          <span class="trending-pulse" aria-hidden="true"></span>
+          Trending · Charts
+        </span>
+        <h2 id="trending-heading" class="trending-title">Топ Артисты</h2>
+        <p class="trending-subtitle">
+          Артисты и релизы, которые набирают обороты на RubySound прямо сейчас
+        </p>
+      </div>
+      <span class="trending-live-pill">
+        <i class="bi bi-broadcast" aria-hidden="true"></i>
+        Живой рейтинг
+      </span>
+    </div>
 
-  <div class="carousel-wrapper position-relative shadow-sm mb-2">
-    <button
-      class="scroll-left btn btn-danger btn-sm position-absolute top-50 start-0 translate-middle-y z-3 d-none d-md-block">&lt;</button>
-    <div class="d-flex overflow-auto gap-2 pb-2" id="trending-genre-container"></div>
-    <button
-      class="scroll-right btn btn-danger btn-sm position-absolute top-50 end-0 translate-middle-y z-3 d-none d-md-block">&gt;</button>
-  </div>
+    <div class="trending-toolbar">
+      <div class="carousel-wrapper position-relative mb-2">
+        <button type="button" aria-label="Прокрутить жанры влево"
+          class="scroll-left btn btn-danger btn-sm position-absolute top-50 start-0 translate-middle-y z-3 d-none d-md-block">&lt;</button>
+        <div class="d-flex overflow-auto gap-2 pb-2" id="trending-genre-container"></div>
+        <button type="button" aria-label="Прокрутить жанры вправо"
+          class="scroll-right btn btn-danger btn-sm position-absolute top-50 end-0 translate-middle-y z-3 d-none d-md-block">&gt;</button>
+      </div>
+    </div>
 
+    <div id="trending-spinner" class="search-loading" hidden></div>
 
-  <div id="trending-spinner" class="search-loading" hidden></div>
-
-  <div class="row row-cols-1 mb-4 row-cols-lg-2 g-4" id="trending-container"></div>
+    <div id="trending-container" class="trending-grid" aria-live="polite"></div>
+  </section>
 
 
   <h2 id="year2026-chart" class="mb-4 pb-2 p-2 text-center popular-h2">

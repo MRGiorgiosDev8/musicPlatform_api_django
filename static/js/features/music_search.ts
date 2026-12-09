@@ -242,7 +242,7 @@ const setupMusicSearch = (): void => {
   const ensureResultsList = (): HTMLElement => {
     if (resultsList && resultsContainer.contains(resultsList)) return resultsList;
     resultsList = document.createElement('ul');
-    resultsList.className = 'track-list list-unstyled p-0 m-0 mt-4';
+    resultsList.className = 'track-list list-unstyled p-0 m-0 search-track-list';
     resultsContainer.appendChild(resultsList);
     return resultsList;
   };
@@ -407,7 +407,7 @@ const setupMusicSearch = (): void => {
     hasAudioPreviewAvailable = true
   ): Promise<HTMLDivElement> => {
     const container = document.createElement('div');
-    container.className = 'd-flex align-items-center';
+    container.className = 'd-flex align-items-center search-track-favorite';
     if (!hasAudioPreviewAvailable) return container;
 
     const createFavoriteButtonWithCheck = (
@@ -527,10 +527,10 @@ const setupMusicSearch = (): void => {
     currentRenderVersion: number
   ): Promise<HTMLElement | null> => {
     const trackItemWrapper = document.createElement('li');
-    trackItemWrapper.className = 'track-item-playlist';
+    trackItemWrapper.className = 'track-item-playlist search-track-item';
 
     const trackItem = document.createElement('div');
-    trackItem.className = 'track-playlist mb-3';
+    trackItem.className = 'track-playlist search-track-row';
 
     const img = document.createElement('img');
     img.src = track.image_url as string;
@@ -578,12 +578,13 @@ const setupMusicSearch = (): void => {
     if (currentRenderVersion !== renderVersion) return null;
 
     const titleRow = document.createElement('div');
-    titleRow.className = 'd-flex align-items-center justify-content-between gap-2';
+    titleRow.className =
+      'd-flex align-items-center justify-content-between gap-2 search-track-title-row';
     titleRow.append(h5, favoriteControl);
     trackMeta.append(titleRow, pArtist, pPopularity);
 
     const trackPlayer = document.createElement('div');
-    trackPlayer.className = 'track-player me-sm-2';
+    trackPlayer.className = 'track-player search-track-player';
     if (hasAudio) {
       const previewMount = document.createElement('div');
       previewMount.className = 'audio-preview-mount';
