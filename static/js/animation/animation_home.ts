@@ -29,7 +29,7 @@ const Animations = {
     if (!document.querySelector('.hero-line')) return;
 
     const tl = gsap.timeline();
-    document.querySelectorAll<HTMLElement>('.popular-h2, .about-h2').forEach((heading) => {
+    document.querySelectorAll<HTMLElement>('.popular-h2, .about-h2, .info-project').forEach((heading) => {
       const line = heading.querySelector<HTMLElement>('.hero-line');
       const text = heading.querySelector<HTMLElement>('.popular-h2-text');
       if (!line || !text) return;

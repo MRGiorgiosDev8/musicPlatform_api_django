@@ -33,7 +33,7 @@ const PublicPlaylistsDashboard = {
       col.className = 'col';
 
       const card = document.createElement('a');
-      card.className = 'card h-100 text-decoration-none dashboard-card shadow-sm';
+      card.className = 'card h-100 text-decoration-none dashboard-card';
       card.href = `/u/${encodeURIComponent(item.username)}/`;
 
       const cardBody = document.createElement('div');
@@ -56,7 +56,11 @@ const PublicPlaylistsDashboard = {
       }
 
       const info = document.createElement('div');
-      info.className = 'min-w-0';
+      info.className = 'min-w-0 flex-grow-1';
+
+      const kicker = document.createElement('span');
+      kicker.className = 'trending-card-kicker';
+      kicker.textContent = 'Public playlist';
 
       const title = document.createElement('div');
       title.className = 'fw-semibold text-dark text-truncate';
@@ -70,8 +74,20 @@ const PublicPlaylistsDashboard = {
       meta.className = 'small text-muted';
       meta.textContent = `Треков: ${item.tracks_count || 0} - Лайков: ${item.likes_count || 0}`;
 
-      info.append(title, playlistTitle, meta);
-      cardBody.append(avatar, info);
+      const badge = document.createElement('span');
+      badge.className = 'trending-card-badge';
+      badge.setAttribute('aria-hidden', 'true');
+
+      const badgeIcon = document.createElement('i');
+      badgeIcon.className = 'bi bi-broadcast';
+
+      const badgeText = document.createElement('span');
+      badgeText.textContent = 'Live';
+
+      badge.append(badgeIcon, badgeText);
+
+      info.append(kicker, title, playlistTitle, meta);
+      cardBody.append(avatar, info, badge);
       card.appendChild(cardBody);
       col.appendChild(card);
       fragment.appendChild(col);
