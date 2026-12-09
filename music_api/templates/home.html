@@ -67,6 +67,7 @@
         <p class="trending-subtitle">
           Артисты и релизы, которые набирают обороты на RubySound прямо сейчас
         </p>
+        <div class="hero-line" aria-hidden="true"></div>
       </div>
       <span class="trending-live-pill">
         <i class="bi bi-broadcast" aria-hidden="true"></i>
@@ -90,22 +91,39 @@
   </section>
 
 
-  <h2 id="year2026-chart" class="mb-4 pb-2 p-2 text-center popular-h2">
-    <span class="popular-h2-text">Глобальный чарт</span>
-    <div class="hero-line"></div>
-  </h2>
+  <section id="year2025-block" class="trending-showcase" aria-labelledby="year2026-chart">
+    <div class="trending-showcase-head">
+      <div class="trending-showcase-copy">
+        <span class="trending-eyebrow">
+          <span class="trending-pulse" aria-hidden="true"></span>
+          Global · Charts
+        </span>
+        <h2 id="year2026-chart" class="trending-title">Глобальный чарт</h2>
+        <p class="trending-subtitle">
+          Треки, которые чаще всего слушают на RubySound прямо сейчас
+        </p>
+        <div class="hero-line" aria-hidden="true"></div>
+      </div>
+      <span class="trending-live-pill">
+        <i class="bi bi-broadcast" aria-hidden="true"></i>
+        Живой рейтинг
+      </span>
+    </div>
 
-  <div class="carousel-wrapper position-relative shadow-sm mb-2">
-    <button
-      class="scroll-left btn btn-danger btn-sm position-absolute top-50 start-0 translate-middle-y z-3 d-none d-md-block">&lt;</button>
-    <div class="d-flex overflow-auto gap-2 pb-2" id="year-genre-container"></div>
-    <button
-      class="scroll-right btn btn-danger btn-sm position-absolute top-50 end-0 translate-middle-y z-3 d-none d-md-block">&gt;</button>
-  </div>
+    <div class="trending-toolbar">
+      <div class="carousel-wrapper position-relative mb-2">
+        <button
+          class="scroll-left btn btn-danger btn-sm position-absolute top-50 start-0 translate-middle-y z-3 d-none d-md-block">&lt;</button>
+        <div class="d-flex overflow-auto gap-2 pb-2" id="year-genre-container"></div>
+        <button
+          class="scroll-right btn btn-danger btn-sm position-absolute top-50 end-0 translate-middle-y z-3 d-none d-md-block">&gt;</button>
+      </div>
+    </div>
 
-  <div id="year-spinner" class="search-loading" hidden></div>
+    <div id="year-spinner" class="search-loading" hidden></div>
 
-  <div id="year2025-container" class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3"></div>
+    <div id="year2025-container" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3"></div>
+  </section>
   <img src="{% static 'images/poster_music1.png' %}" alt="Poster music 1" class="img-fluid w-100 mt-5 mb-4 home-poster-image">
 
   <section class="mt-3" id="public-playlists-dashboard-block">
