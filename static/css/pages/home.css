@@ -20,15 +20,9 @@
     margin: clamp(2rem, 5vw, 3.25rem) 0;
     padding: clamp(1.1rem, 2.4vw, 1.9rem);
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 3px solid #fff;
     border-radius: var(--trending-radius);
-    background:
-        radial-gradient(120% 140% at 0% 0%, rgba(229, 47, 47, 0.18), transparent 48%),
-        radial-gradient(90% 120% at 100% 100%, rgba(49, 76, 140, 0.12), transparent 55%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.48));
-    box-shadow:
-        0 30px 60px -28px rgba(20, 20, 24, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background: var(--color-card-bg-light);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 }
@@ -81,6 +75,7 @@
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
+    margin-bottom: 3px;
     background: var(--color-primary);
     animation: trendingPulse 2.2s ease-out infinite;
 }
@@ -101,9 +96,10 @@
 
 .trending-title {
     margin: 0.28rem 0 0;
-    color: var(--color-text-dark);
-    font-family: var(--font-logo);
+    color: rgb(52, 52, 52);
+    font-family: var( --font-heading);
     font-size: clamp(1.8rem, 4.4vw, 2.9rem);
+    font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1;
 }
@@ -146,33 +142,84 @@
 .trending-toolbar {
     position: relative;
     z-index: 1;
-    margin-bottom: 0.85rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
 }
 
 .trending-toolbar .carousel-wrapper {
+    min-width: 0;
     box-shadow: none !important;
 }
 
 .trending-toolbar #trending-genre-container,
 .trending-toolbar #year-genre-container {
-    gap: 0.5rem !important;
-    padding: 0.15rem 0.1rem 0.35rem;
+    gap: 0.6rem !important;
+    padding: 0.2rem 0.1rem 0.4rem;
 }
 
 #trending-genre-container .genre-btn,
 #year-genre-container .genre-btn {
     min-width: auto !important;
-    padding: 0.43rem 0.95rem;
-    border-radius: 999px;
+    min-height: 40px;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
     background: rgba(255, 255, 255, 0.6) !important;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 400;
     box-shadow: 0 4px 14px rgba(20, 20, 24, 0.06) !important;
 }
 
 #trending-genre-container .genre-btn img,
 #year-genre-container .genre-btn img {
-    width: 18px !important;
-    height: 18px !important;
+    width: 25px !important;
+    height: 25px !important;
+}
+
+.trending-toolbar .scroll-left,
+.trending-toolbar .scroll-right {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    opacity: 0.95;
+    padding: 0;
+    margin-right: 8px;
+    margin-left: 8px;
+    overflow: hidden;
+    font-size: 1rem;
+    margin-bottom: 0.9rem;
+    border-radius: 50%;
+    color: #fff;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.trending-toolbar .scroll-left i,
+.trending-toolbar .scroll-right i {
+    font-size: 1.3rem;
+}
+
+.trending-toolbar .scroll-left:hover,
+.trending-toolbar .scroll-right:hover {
+    background-color: #c62424;
+    color: #fff;
+}
+
+/* Блик на маленьких круглых кнопках делаем заметнее, чем на кнопке поиска */
+.trending-toolbar .btn-shimmer-overlay {
+    width: 60%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.55) 40%,
+        rgba(255, 255, 255, 0.95) 50%,
+        rgba(255, 255, 255, 0.55) 60%,
+        transparent
+    );
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
 }
 
 #trending-genre-container .genre-btn.active,
@@ -200,16 +247,6 @@
     border-radius: 20px;
     background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.68));
     box-shadow: 0 10px 28px -10px rgba(20, 20, 24, 0.22);
-    transition:
-        transform 0.28s ease,
-        box-shadow 0.28s ease,
-        border-color 0.28s ease;
-}
-
-#trending-container .trending-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(229, 47, 47, 0.24);
-    box-shadow: 0 24px 44px -18px rgba(229, 47, 47, 0.35);
 }
 
 .trending-card-media {
@@ -228,6 +265,11 @@
     z-index: 1;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.45));
     pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.trending-card-media:hover::after {
+    opacity: 0;
 }
 
 .trending-card-initials {
@@ -254,7 +296,7 @@
     display: none;
 }
 
-#trending-container .trending-card:hover .trending-card-photo {
+.trending-card-media:hover .trending-card-photo {
     transform: scale(1.05);
 }
 
@@ -356,16 +398,6 @@
     border-radius: 20px !important;
     background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.68));
     box-shadow: 0 10px 28px -10px rgba(20, 20, 24, 0.22);
-    transition:
-        transform 0.28s ease,
-        box-shadow 0.28s ease,
-        border-color 0.28s ease;
-}
-
-#year2025-container .year-track-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(229, 47, 47, 0.24);
-    box-shadow: 0 24px 44px -18px rgba(229, 47, 47, 0.35);
 }
 
 #year2025-container .year-track-media {
@@ -379,6 +411,11 @@
     z-index: 1;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.45));
     pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+#year2025-container .year-track-media:hover::after {
+    opacity: 0;
 }
 
 #year2025-container .year-track-image {
@@ -387,7 +424,7 @@
     transition: transform 0.6s ease;
 }
 
-#year2025-container .year-track-card:hover .year-track-image {
+#year2025-container .year-track-media:hover .year-track-image {
     transform: scale(1.05);
 }
 
@@ -419,26 +456,11 @@
     border-radius: 20px !important;
     background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.68));
     box-shadow: 0 10px 28px -10px rgba(20, 20, 24, 0.22);
-    transition:
-        transform 0.28s ease,
-        box-shadow 0.28s ease,
-        border-color 0.28s ease;
-}
-
-#public-playlists-dashboard .dashboard-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(229, 47, 47, 0.24);
-    box-shadow: 0 24px 44px -18px rgba(229, 47, 47, 0.35);
 }
 
 :root[data-theme="default"] #public-playlists-dashboard .dashboard-card,
 :root:not([data-theme]) #public-playlists-dashboard .dashboard-card {
     box-shadow: 0 10px 28px -10px rgba(20, 20, 24, 0.22) !important;
-}
-
-:root[data-theme="default"] #public-playlists-dashboard .dashboard-card:hover,
-:root:not([data-theme]) #public-playlists-dashboard .dashboard-card:hover {
-    box-shadow: 0 24px 44px -18px rgba(229, 47, 47, 0.35) !important;
 }
 
 #public-playlists-dashboard .dashboard-card .card-body {
@@ -461,6 +483,11 @@
 
 #public-playlists-dashboard .dashboard-avatar-img {
     border-radius: 50%;
+    transition: transform 0.6s ease;
+}
+
+#public-playlists-dashboard .dashboard-avatar:hover .dashboard-avatar-img {
+    transform: scale(1.05);
 }
 
 /* Блок «О проекте» в стиле showcase */
@@ -470,18 +497,16 @@
 
 .info-project .info-project-heading {
     margin: 0.28rem 0 0;
-    color: var(--color-text-dark);
-    font-family: var(--font-logo);
-    font-size: clamp(1.8rem, 4.4vw, 2.9rem);
+    font-size: clamp(3rem, 4.4vw, 2.9rem);
     letter-spacing: -0.02em;
     line-height: 1;
 }
 
 .info-project .info-project-lead {
-    max-width: 62ch;
+    max-width: 70ch;
     margin: 0.65rem auto 0;
     color: var(--color-text-muted);
-    font-size: 0.98rem;
+    font-size: 1.2rem;
     line-height: 1.65;
 }
 
@@ -494,17 +519,11 @@
     position: relative;
     margin: clamp(1.75rem, 4vw, 2.75rem) 0;
     padding: clamp(8px, 1vw, 12px);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 3px solid rgba(255, 255, 255, 0.7);
     border-radius: 28px;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.48));
-    box-shadow:
-        0 30px 60px -28px rgba(20, 20, 24, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background: var(--color-card-bg-light);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
 }
 
 .home-poster-frame::after {
@@ -522,10 +541,6 @@
     display: block;
     border-radius: 20px;
     box-shadow: 0 10px 28px -12px rgba(20, 20, 24, 0.35);
-}
-
-.home-poster-frame:hover {
-    transform: translateY(-3px);
 }
 
 /* Стеклянная панель быстрой навигации */
@@ -602,14 +617,6 @@
     padding: 0.32rem 0.4rem;
     border-radius: 10px;
     background: rgba(31, 31, 31, 0.035);
-    transition:
-        background-color 0.2s ease,
-        transform 0.2s ease;
-}
-
-.trending-release:hover {
-    background: rgba(229, 47, 47, 0.08);
-    transform: translateX(2px);
 }
 
 .trending-release-cover {
@@ -727,37 +734,16 @@
     box-shadow: var(--shadow-card-dark);
 }
 
-:root[data-theme="dark"] #trending-container .trending-card:hover {
-    border-color: rgba(229, 47, 47, 0.4);
-    box-shadow:
-        var(--shadow-card-dark),
-        0 0 18px rgba(229, 47, 47, 0.16);
-}
-
 :root[data-theme="dark"] #year2025-container .year-track-card {
     border-color: rgba(255, 255, 255, 0.1);
     background: linear-gradient(155deg, rgba(38, 47, 66, 0.92), rgba(24, 31, 44, 0.86));
     box-shadow: var(--shadow-card-dark);
 }
 
-:root[data-theme="dark"] #year2025-container .year-track-card:hover {
-    border-color: rgba(229, 47, 47, 0.4);
-    box-shadow:
-        var(--shadow-card-dark),
-        0 0 18px rgba(229, 47, 47, 0.16);
-}
-
 :root[data-theme="dark"] #public-playlists-dashboard .dashboard-card {
     border-color: rgba(255, 255, 255, 0.1);
     background: linear-gradient(155deg, rgba(38, 47, 66, 0.92), rgba(24, 31, 44, 0.86));
     box-shadow: var(--shadow-card-dark) !important;
-}
-
-:root[data-theme="dark"] #public-playlists-dashboard .dashboard-card:hover {
-    border-color: rgba(229, 47, 47, 0.4);
-    box-shadow:
-        var(--shadow-card-dark),
-        0 0 18px rgba(229, 47, 47, 0.16) !important;
 }
 
 :root[data-theme="dark"] .info-project .info-project-heading {
@@ -787,10 +773,6 @@
     background: rgba(255, 255, 255, 0.04);
 }
 
-:root[data-theme="dark"] .trending-release:hover {
-    background: rgba(229, 47, 47, 0.12);
-}
-
 :root[data-theme="dark"] .trending-releases-empty {
     border-color: rgba(255, 255, 255, 0.16);
 }
@@ -805,6 +787,13 @@
 @media (max-width: 991.98px) {
     #trending-container.trending-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px), (hover: none) {
+    .trending-card-media::after,
+    #year2025-container .year-track-media::after {
+        display: none;
     }
 }
 
@@ -876,13 +865,19 @@
 
     #trending-container .trending-card,
     .trending-card-photo,
-    .trending-release {
+    #year2025-container .year-track-image,
+    #public-playlists-dashboard .dashboard-avatar-img {
         transition: none;
     }
 
-    #trending-container .trending-card:hover,
-    #trending-container .trending-card:hover .trending-card-photo,
-    .trending-release:hover {
+    .trending-card-media::after,
+    #year2025-container .year-track-media::after {
+        transition: none;
+    }
+
+    .trending-card-media:hover .trending-card-photo,
+    #year2025-container .year-track-media:hover .year-track-image,
+    #public-playlists-dashboard .dashboard-avatar:hover .dashboard-avatar-img {
         transform: none;
     }
 }

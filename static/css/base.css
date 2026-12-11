@@ -318,10 +318,10 @@ body {
 
 :root[data-theme="dark"] .ruby-breadcrumb .breadcrumb::before {
     background: linear-gradient(110deg,
-            rgba(229, 47, 47, 0),
-            rgba(255, 138, 138, 0.34),
-            rgba(165, 198, 255, 0.2),
-            rgba(229, 47, 47, 0));
+            color-mix(in srgb, var(--color-primary) 0%, transparent),
+            color-mix(in srgb, var(--color-primary) 34%, transparent),
+            color-mix(in srgb, var(--color-primary) 20%, transparent),
+            color-mix(in srgb, var(--color-primary) 0%, transparent));
 }
 
 :root[data-theme="dark"] .info-project .django_span,

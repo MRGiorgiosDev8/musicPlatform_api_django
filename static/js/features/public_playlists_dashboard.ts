@@ -74,20 +74,8 @@ const PublicPlaylistsDashboard = {
       meta.className = 'small text-muted';
       meta.textContent = `Треков: ${item.tracks_count || 0} - Лайков: ${item.likes_count || 0}`;
 
-      const badge = document.createElement('span');
-      badge.className = 'trending-card-badge';
-      badge.setAttribute('aria-hidden', 'true');
-
-      const badgeIcon = document.createElement('i');
-      badgeIcon.className = 'bi bi-broadcast';
-
-      const badgeText = document.createElement('span');
-      badgeText.textContent = 'Live';
-
-      badge.append(badgeIcon, badgeText);
-
       info.append(kicker, title, playlistTitle, meta);
-      cardBody.append(avatar, info, badge);
+      cardBody.append(avatar, info);
       card.appendChild(cardBody);
       col.appendChild(card);
       fragment.appendChild(col);

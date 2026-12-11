@@ -261,9 +261,10 @@
 .popular-h2,
 .about-h2 {
     font-family: var(--font-heading);
-    font-weight: 400;
-    color: var(--color-text-dark);
+    font-weight: 600;
+    color: rgb(52, 52, 52);
     font-size: 1.8em;
+    letter-spacing: -0.02em;
 }
 
 .popular-h2 {
@@ -480,6 +481,8 @@
 
 .genre-btn .genre-btn-label {
     color: inherit;
+    position: relative;
+    top: 2px;
 }
 
 .genre-btn,
@@ -542,12 +545,8 @@
     padding: 0.55rem 0.9rem;
     overflow-x: auto;
     overflow-y: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 3px solid rgba(255, 255, 255, 0.7);
     border-radius: 18px;
-    background:
-        radial-gradient(120% 160% at 0% 0%, rgba(229, 47, 47, 0.12), transparent 52%),
-        radial-gradient(100% 140% at 100% 100%, rgba(49, 76, 140, 0.1), transparent 55%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.48));
     box-shadow:
         0 22px 46px -26px rgba(20, 20, 24, 0.4),
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -565,7 +564,12 @@
     content: "";
     position: absolute;
     inset: -2px;
-    background: linear-gradient(110deg, rgba(220, 53, 69, 0), rgba(220, 53, 69, 0.24), rgba(220, 53, 69, 0));
+    background: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--color-primary) 0%, transparent),
+        color-mix(in srgb, var(--color-primary) 24%, transparent),
+        color-mix(in srgb, var(--color-primary) 0%, transparent)
+    );
     transform: translateX(-100%);
     animation: rubyBreadcrumbSweep 3.2s ease-in-out infinite;
     pointer-events: none;
@@ -577,7 +581,7 @@
     z-index: 1;
     display: inline-flex;
     align-items: center;
-    color: var(--color-text-muted);
+    color: rgb(78, 78, 78);
     font-size: 1rem;
     font-weight: 500;
     white-space: nowrap;
@@ -694,11 +698,26 @@
     }
 }
 
+:root[data-theme="default"] .ruby-breadcrumb .breadcrumb::before,
+:root:not([data-theme]) .ruby-breadcrumb .breadcrumb::before {
+    background: linear-gradient(
+        110deg,
+        color-mix(in srgb, var(--color-primary) 0%, transparent),
+        color-mix(in srgb, var(--color-primary) 24%, transparent),
+        color-mix(in srgb, var(--color-primary) 0%, transparent)
+    );
+}
+
+:root[data-theme="default"] .ruby-breadcrumb .breadcrumb,
+:root:not([data-theme]) .ruby-breadcrumb .breadcrumb {
+    background: rgba(255, 255, 255, 0.9);
+}
+
 :root[data-theme="dark"] .ruby-breadcrumb .breadcrumb {
     border-color: rgba(255, 255, 255, 0.12);
     background:
-        radial-gradient(120% 160% at 0% 0%, rgba(229, 47, 47, 0.22), transparent 52%),
-        radial-gradient(100% 140% at 100% 100%, rgba(96, 142, 255, 0.14), transparent 55%),
+        radial-gradient(120% 160% at 0% 0%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 52%),
+        radial-gradient(100% 140% at 100% 100%, color-mix(in srgb, var(--color-primary) 14%, transparent), transparent 55%),
         linear-gradient(145deg, rgba(30, 37, 53, 0.92), rgba(21, 29, 43, 0.78));
     box-shadow:
         0 24px 50px -24px rgba(0, 0, 0, 0.7),
