@@ -85,8 +85,8 @@
     width: 2.8rem;
     height: 2.8rem;
     border-radius: 50%;
-    border: none;
-    background: #ffffff;
+    border: 1px solid rgb(230 47 47 / 0.47);
+    background: rgb(255 255 255 / 0.69);
     color: var(--color-primary);
     display: inline-flex;
     align-items: center;
@@ -104,7 +104,7 @@
 
 .theme-toggle-btn--floating {
     position: fixed;
-    right: 1rem;
+    right: 0.4rem;
     bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
     z-index: 1060;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
@@ -158,8 +158,8 @@
 }
 
 :root[data-theme="dark"] .theme-toggle-btn {
-    border: none;
-    border-color: transparent;
+    border: 1px solid var(--color-primary);
+    border-color: var(--color-primary);
     background: #1d2230;
     color: var(--color-primary);
     box-shadow:
@@ -170,7 +170,7 @@
 
 :root[data-theme="dark"] .theme-toggle-btn:hover {
     background: #1d2230;
-    border-color: transparent;
+    border-color: var(--color-primary);
     color: var(--color-primary);
     box-shadow:
         0 0 0 1px rgba(229, 47, 47, 0.34),
@@ -213,7 +213,7 @@
 
     .theme-toggle-btn--floating {
         left: auto;
-        right: 0.7rem;
+        right: 0.3rem;
         top: 50%;
         bottom: auto;
         transform: translateY(calc(-50% + 10px)) scale(0);
