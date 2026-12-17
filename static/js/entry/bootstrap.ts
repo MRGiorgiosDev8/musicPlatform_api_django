@@ -51,6 +51,7 @@ import '../features/artist_wikipedia_modal.ts';
 import '../features/realtime_notifications.ts';
 import '../features/realtime_presence.ts';
 import '../features/public_playlist_comments.ts';
+import '../features/home_anchor_nav.ts';
 import '../editorial_music_feed.ts';
 
 // Поиск и UI-специфичные скрипты

@@ -6,19 +6,23 @@
 
 {% block extra_page_styles %}
 <link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/home-mobile.css' %}">
 {% endblock %}
 
 {% block popular %}
 
-<section id="popular-block" class="container container-wide my-5">
+<section id="popular-block" class="container container-wide my-5 home-page">
   <h1 class="visually-hidden">Поиск и прослушивание музыки онлайн — тренды и чарты 2026</h1>
-  <nav aria-label="Быстрая навигация по секциям" class="ruby-breadcrumb pre-animation">
-    <ol class="breadcrumb">
+  <nav aria-label="Быстрая навигация по секциям" class="ruby-breadcrumb home-mobile-nav pre-animation">
+    <ol class="breadcrumb home-chips">
       <li class="breadcrumb-item">
-        <a href="#year2026-chart">Глобальный чарт</a>
+        <a href="#trending-heading">Артисты</a>
       </li>
       <li class="breadcrumb-item">
-        <a href="#public-playlists-dashboard-block">Плейлисты</a>
+        <a href="#year2026-chart">Чарт</a>
+      </li>
+      <li class="breadcrumb-item">
+        <a href="#public-playlists-heading">Плейлисты</a>
       </li>
     </ol>
   </nav>
@@ -62,7 +66,7 @@
     <img src="{% static 'images/poster_music.png' %}" alt="Poster music" class="img-fluid w-100 home-poster-image">
   </figure>
 
-  <section id="trending-block" class="trending-showcase" aria-labelledby="trending-heading">
+  <section id="trending-block" class="trending-showcase home-section" aria-labelledby="trending-heading">
     <div class="trending-showcase-head">
       <div class="trending-showcase-copy">
         <span class="trending-eyebrow">
@@ -97,7 +101,7 @@
   </section>
 
 
-  <section id="year2025-block" class="trending-showcase" aria-labelledby="year2026-chart">
+  <section id="year2025-block" class="trending-showcase home-section" aria-labelledby="year2026-chart">
     <div class="trending-showcase-head">
       <div class="trending-showcase-copy">
         <span class="trending-eyebrow">
@@ -134,7 +138,7 @@
     <img src="{% static 'images/poster_music1.png' %}" alt="Poster music 1" class="img-fluid w-100 home-poster-image">
   </figure>
 
-  <section id="public-playlists-dashboard-block" class="trending-showcase"
+  <section id="public-playlists-dashboard-block" class="trending-showcase home-section"
     aria-labelledby="public-playlists-heading">
     <div class="trending-showcase-head">
       <div class="trending-showcase-copy">

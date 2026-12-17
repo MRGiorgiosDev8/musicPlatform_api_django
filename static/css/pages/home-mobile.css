@@ -1,0 +1,558 @@
+/* Мобильный фирменный layout главной страницы «Ruby Radio».
+   Подключается после home.css и переопределяет только ширины <= 767.98px. */
+
+@media (max-width: 767.98px) {
+    #popular-block.home-page {
+        margin-bottom: 0.5rem !important;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    .home-page #trending-block,
+    .home-page #year2025-block,
+    .home-page #public-playlists-dashboard-block {
+        scroll-margin-top: 148px;
+    }
+
+    .home-page #trending-heading,
+    .home-page #year2026-chart,
+    .home-page #public-playlists-heading {
+        scroll-margin-top: 148px;
+    }
+
+    /* Липкие чипы быстрой навигации */
+    .home-mobile-nav {
+        position: sticky;
+        top: 78px;
+        z-index: 1025;
+        display: flex;
+        justify-content: center;
+        margin: 0 0 1rem;
+        padding: 0 0.75rem;
+        text-align: center;
+    }
+
+    /* Отключаем transform-анимацию, чтобы она не мешала position: sticky */
+    .home-mobile-nav.pre-animation {
+        opacity: 1;
+        animation: none;
+    }
+
+    .home-mobile-nav .breadcrumb.home-chips {
+        --chip-x: 0px;
+        --chip-y: 0px;
+        --chip-w: 0px;
+        --chip-h: 0px;
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 0.35rem;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0.3rem;
+        overflow: visible;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 12px 26px -16px rgba(20, 20, 24, 0.45);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    .home-mobile-nav .home-chips-indicator {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        width: var(--chip-w);
+        height: var(--chip-h);
+        border-radius: 999px;
+        background: rgba(229, 47, 47, 0.1);
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(var(--chip-x), var(--chip-y), 0);
+        transition:
+            transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .home-mobile-nav .breadcrumb.home-chips.is-indicator-ready .home-chips-indicator {
+        opacity: 1;
+    }
+
+    .home-mobile-nav .breadcrumb.home-chips.is-indicator-instant .home-chips-indicator {
+        transition: none;
+    }
+
+    .home-mobile-nav .breadcrumb.home-chips::before {
+        display: none;
+    }
+
+    .home-mobile-nav .breadcrumb-item {
+        flex: 1 1 0;
+        justify-content: center;
+        min-width: 0;
+    }
+
+    .home-mobile-nav .breadcrumb-item + .breadcrumb-item {
+        padding-left: 0;
+    }
+
+    .home-mobile-nav .breadcrumb-item + .breadcrumb-item::before,
+    .home-mobile-nav .breadcrumb-item:first-child a::before {
+        display: none;
+        content: none;
+    }
+
+    .home-mobile-nav .breadcrumb-item a {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 36px;
+        padding: 0.4rem 0.65rem;
+        border-radius: 999px;
+        color: #3b3b3f;
+        font-family: var(--font-heading);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-align: center;
+        touch-action: manipulation;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .home-mobile-nav .breadcrumb-item a.is-active,
+    .home-mobile-nav .breadcrumb-item a[aria-current="true"] {
+        color: var(--color-primary);
+    }
+
+    .home-mobile-nav .breadcrumb-item a:active {
+        background: var(--color-primary);
+        color: #fff;
+    }
+
+    .home-mobile-nav .breadcrumb-item a:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    :root[data-theme="dark"] .home-mobile-nav .breadcrumb.home-chips {
+        border-color: rgba(255, 255, 255, 0.12);
+        background: rgba(24, 31, 44, 0.9);
+        box-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.75);
+    }
+
+    :root[data-theme="dark"] .home-mobile-nav .breadcrumb-item a {
+        color: var(--color-text-muted);
+    }
+
+    :root[data-theme="dark"] .home-mobile-nav .home-chips-indicator {
+        background: rgba(229, 47, 47, 0.18);
+    }
+
+    :root[data-theme="dark"] .home-mobile-nav .breadcrumb-item a.is-active,
+    :root[data-theme="dark"] .home-mobile-nav .breadcrumb-item a[aria-current="true"] {
+        color: #ff6b6b;
+    }
+
+    /* «О проекте»: компактнее заголовок и лид на мобильных */
+    .home-page .info-project .info-project-heading,
+    .home-page .info-project .popular-h2-text {
+        font-size: clamp(1.9rem, 8.5vw, 2.35rem);
+        line-height: 1.05;
+    }
+
+    .home-page .info-project .info-project-lead {
+        font-size: 0.93rem;
+        line-height: 1.55;
+    }
+
+    .home-page .info-project .info-project-lead > span,
+    .home-page .info-project .info-project-lead .django_span,
+    .home-page .info-project .info-project-lead .rest_span,
+    .home-page .info-project .info-project-lead .ruby_span {
+        font-size: inherit;
+    }
+
+    /* Единая линия hero-line по центру во всех блоках */
+    .home-page .info-project .hero-line,
+    .home-page .home-section .hero-line {
+        width: min(140px, 50%) !important;
+        margin: 0.75rem auto 0 !important;
+        background: linear-gradient(90deg, transparent, #e52f2f, transparent);
+    }
+
+    .home-page .trending-eyebrow {
+        margin-bottom: 0.75rem;
+    }
+
+    /* Секции-развороты без внешних рамок */
+    .home-page .trending-showcase.home-section {
+        margin: 1.75rem 0 0;
+        padding: 0 0.75rem;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .home-page .trending-showcase.home-section::before {
+        display: none;
+    }
+
+    .home-page .home-section .trending-showcase-head {
+        display: block;
+        margin-bottom: 0.8rem;
+    }
+
+    .home-page .home-section .trending-showcase-copy {
+        text-align: center;
+    }
+
+    .home-page .home-section .trending-eyebrow {
+        justify-content: flex-start;
+        font-size: 0.63rem;
+        letter-spacing: 0.16em;
+    }
+
+    .home-page .home-section .trending-title {
+        margin-top: 0.35rem;
+        font-size: clamp(1.75rem, 8.5vw, 2.3rem);
+        letter-spacing: -0.025em;
+        text-align: center;
+    }
+
+    .home-page .home-section .trending-subtitle {
+        margin: 0.4rem auto 0;
+        font-size: 0.86rem;
+        text-align: center;
+    }
+
+    /* Жанровые чипы */
+    .home-page .home-section .trending-toolbar {
+        display: block;
+        margin-bottom: 0.8rem;
+    }
+
+    .home-page .home-section .trending-toolbar .carousel-wrapper {
+        margin-bottom: 0 !important;
+    }
+
+    .home-page .home-section .trending-toolbar #trending-genre-container,
+    .home-page .home-section .trending-toolbar #year-genre-container {
+        flex-wrap: nowrap;
+        gap: 0.45rem !important;
+        padding: 0.1rem 0 0.4rem !important;
+    }
+
+    .home-page #trending-genre-container .genre-btn,
+    .home-page #year-genre-container .genre-btn {
+        flex: 0 0 auto;
+        min-height: 36px !important;
+        padding: 0.4rem 0.8rem !important;
+        border: 1px solid rgba(229, 47, 47, 0.16) !important;
+        border-radius: 999px !important;
+        background: rgba(255, 255, 255, 0.9) !important;
+        font-size: 0.8rem !important;
+        box-shadow: 0 6px 16px -10px rgba(20, 20, 24, 0.35) !important;
+    }
+
+    .home-page #trending-genre-container .genre-btn.active,
+    .home-page #year-genre-container .genre-btn.active {
+        border-color: var(--color-primary) !important;
+        background: var(--color-primary) !important;
+        color: #fff !important;
+    }
+
+    :root[data-theme="dark"] .home-page #trending-genre-container .genre-btn,
+    :root[data-theme="dark"] .home-page #year-genre-container .genre-btn {
+        border-color: rgba(255, 255, 255, 0.1) !important;
+        background: rgba(24, 31, 44, 0.82) !important;
+    }
+
+    :root[data-theme="dark"] .home-page #trending-genre-container .genre-btn.active,
+    :root[data-theme="dark"] .home-page #year-genre-container .genre-btn.active {
+        border-color: var(--color-primary) !important;
+        background: var(--color-primary) !important;
+    }
+
+    /* 01. Топ артисты — горизонтальная лента-постер */
+    .home-page #trending-container.trending-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+        margin: 0 -0.75rem;
+        padding: 0.15rem 0.75rem 0.85rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 0.75rem;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .home-page #trending-container > .trending-card {
+        flex: 0 0 min(76vw, 300px);
+        width: auto;
+        scroll-snap-align: start;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        background: linear-gradient(165deg, #ffffff, #f7f3f3);
+        box-shadow: 0 16px 32px -20px rgba(20, 20, 24, 0.45);
+    }
+
+    .home-page #trending-container .trending-card-media {
+        aspect-ratio: 4 / 5;
+    }
+
+    .home-page #trending-container .trending-card-rank {
+        top: 0.55rem;
+        bottom: auto;
+        left: 0.55rem;
+        padding: 0.18rem 0.46rem;
+        border-radius: 999px;
+        background: rgba(15, 15, 18, 0.58);
+        font-size: 0.78rem;
+        text-shadow: none;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    .home-page #trending-container .trending-card-body {
+        gap: 0.55rem;
+        padding: 0.8rem 0.85rem 0.9rem;
+    }
+
+    .home-page #trending-container .trending-card-kicker {
+        margin-bottom: 0.12rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.16em;
+    }
+
+    .home-page #trending-container .trending-card-name {
+        font-size: 1.08rem;
+    }
+
+    .home-page #trending-container .trending-card-badge {
+        display: inline-flex;
+        padding: 0.2rem 0.42rem;
+        font-size: 0.56rem;
+    }
+
+    .home-page #trending-container .trending-releases-label {
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+    }
+
+    .home-page #trending-container .trending-releases-list {
+        gap: 0.22rem;
+    }
+
+    .home-page #trending-container .trending-release {
+        gap: 0.45rem;
+        padding: 0.26rem 0.34rem;
+        border-radius: 9px;
+    }
+
+    .home-page #trending-container .trending-release-cover {
+        flex-basis: 26px;
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+    }
+
+    .home-page #trending-container .trending-release-title {
+        font-size: 0.75rem;
+    }
+
+    .home-page #trending-container .trending-release-fans {
+        font-size: 0.62rem;
+    }
+
+    /* 02. Глобальный чарт — компактные чартовые строки */
+    .home-page #year2025-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        margin: 0;
+    }
+
+    .home-page #year2025-container > .col {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 !important;
+    }
+
+    .home-page #year2025-container .year-track-card {
+        display: grid;
+        grid-template-columns: 100px minmax(0, 1fr);
+        align-items: stretch;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 18px !important;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 12px 26px -18px rgba(20, 20, 24, 0.42);
+    }
+
+    .home-page #year2025-container .year-track-media {
+        align-self: stretch;
+        width: 100%;
+        height: 100%;
+        min-height: 104px;
+        aspect-ratio: auto;
+        background: #1a1620;
+        border-radius: 0;
+    }
+
+    .home-page #year2025-container .year-track-image {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        object-fit: contain;
+    }
+
+    .home-page #year2025-container .year-track-card .trending-card-rank {
+        top: auto;
+        bottom: 0.4rem;
+        left: 0.4rem;
+        padding: 0.12rem 0.34rem;
+        border-radius: 999px;
+        background: rgba(15, 15, 18, 0.6);
+        font-size: 0.68rem;
+        text-shadow: none;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    .home-page #year2025-container .year-track-body {
+        gap: 0.35rem;
+        min-width: 0;
+        padding: 0.6rem 0.75rem 0.55rem;
+    }
+
+    .home-page #year2025-container .year-track-body > .year-track-meta {
+        min-width: 0;
+    }
+
+    .home-page #year2025-container .trending-card-kicker {
+        margin-bottom: 0.08rem;
+        font-size: 0.56rem;
+        letter-spacing: 0.16em;
+    }
+
+    .home-page #year2025-container .year-track-title {
+        margin: 0 0 0.2rem !important;
+        font-family: var(--font-heading);
+        font-size: 0.92rem;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--color-text-dark);
+    }
+
+    .home-page #year2025-container .trending-card-badge {
+        display: none;
+    }
+
+    .home-page #year2025-container .year-track-artist {
+        margin-bottom: 0.15rem !important;
+        font-size: 0.74rem;
+        line-height: 1.25;
+        color: var(--color-text-muted);
+    }
+
+    .home-page #year2025-container .year-track-audio {
+        margin-top: auto;
+        min-width: 0;
+    }
+
+    .home-page #year2025-container .audio-preview-player {
+        grid-template-columns: 32px minmax(0, 1fr) auto;
+        gap: 6px;
+    }
+
+    .home-page #year2025-container .audio-preview-toggle {
+        width: 30px;
+        height: 30px;
+    }
+
+    .home-page #year2025-container .audio-preview-time {
+        font-size: 0.64rem;
+    }
+
+    /* Постеры — полноэкранные паузы между секциями */
+    .home-page .home-poster-frame,
+    :root[data-theme="dark"] .home-page .home-poster-frame {
+        margin: 1.5rem 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .home-page .home-poster-frame::after {
+        display: none;
+    }
+
+    .home-page .home-poster-frame .home-poster-image,
+    :root[data-theme="dark"] .home-page .home-poster-frame .home-poster-image {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* Тёмная тема: карточки */
+    :root[data-theme="dark"] .home-page #trending-container > .trending-card,
+    :root[data-theme="dark"] .home-page #year2025-container .year-track-card {
+        border-color: rgba(255, 255, 255, 0.1);
+        background: linear-gradient(155deg, rgba(38, 47, 66, 0.92), rgba(24, 31, 44, 0.86));
+        box-shadow: var(--shadow-card-dark) !important;
+    }
+
+    :root[data-theme="dark"] .home-page #trending-container .trending-card-name {
+        color: var(--color-text-light);
+    }
+
+    :root[data-theme="dark"] .home-page #trending-container .trending-release {
+        background: rgba(255, 255, 255, 0.04);
+    }
+}
+
+/* Десктоп: иконку домика в первом чипе home-навигации не скрываем */
+@media (min-width: 768px) {
+    .ruby-breadcrumb.home-mobile-nav .breadcrumb-item:first-child a::before {
+        display: inline-block;
+        content: "";
+    }
+}
+
+/* Уважение к уменьшению движения */
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+    .home-mobile-nav {
+        position: static;
+    }
+
+    .home-page #trending-container {
+        scroll-behavior: auto;
+    }
+
+    .home-page #trending-genre-container .genre-btn,
+    .home-page #year-genre-container .genre-btn,
+    .home-mobile-nav .breadcrumb-item a,
+    .home-mobile-nav .home-chips-indicator {
+        transition: none !important;
+    }
+}
