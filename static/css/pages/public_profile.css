@@ -18,15 +18,9 @@
     margin: 0 0 1.5rem !important;
     padding: clamp(1.35rem, 2.5vw, 2.2rem);
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 3px solid #fff;
     border-radius: var(--public-hero-radius);
-    background:
-        radial-gradient(120% 140% at 0% 0%, rgba(229, 47, 47, 0.18), transparent 48%),
-        radial-gradient(90% 120% at 100% 100%, rgba(49, 76, 140, 0.12), transparent 55%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.48));
-    box-shadow:
-        0 30px 60px -28px rgba(20, 20, 24, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background: var(--color-card-bg-light);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 }
@@ -44,55 +38,6 @@
     -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 60%);
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 60%);
     pointer-events: none;
-}
-
-.public-profile-hero__icon {
-    position: absolute;
-    bottom: -10px;
-    z-index: 0;
-    width: clamp(90px, 10vw, 150px);
-    height: auto;
-    opacity: 0.2;
-    pointer-events: none;
-}
-
-.public-profile-hero__icon--left {
-    left: 3%;
-    transform: rotate(-12deg);
-}
-
-.public-profile-hero__icon--right {
-    right: 3%;
-    transform: rotate(12deg) scaleX(-1);
-}
-
-.public-profile-hero__main {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: clamp(1rem, 2vw, 1.6rem);
-    min-width: 0;
-}
-
-.public-profile-page .public-profile-hero__avatar {
-    width: clamp(112px, 12vw, 158px);
-    height: clamp(112px, 12vw, 158px);
-    margin: 0;
-    flex: 0 0 auto;
-    border: 3px solid #fff;
-    background: #fff;
-    box-shadow:
-        0 10px 26px rgba(23, 23, 23, 0.18),
-        0 0 0 1px rgba(229, 47, 47, 0.22);
-}
-
-.public-profile-page .public-profile-hero__avatar .profile-avatar-placeholder {
-    font-size: 3.4rem;
-}
-
-.public-profile-hero__text {
-    min-width: 0;
 }
 
 .public-profile-hero__kicker {
@@ -133,57 +78,80 @@
 
 .public-profile-hero__title {
     max-width: 100%;
-    margin: 0;
+    margin: 0.28rem 0 0;
     overflow-wrap: anywhere;
-    color: rgba(11, 11, 11, 0.86);
-    font-family: var(--font-logo);
-    font-size: clamp(2rem, 3.6vw, 3.2rem);
-    letter-spacing: -0.045em;
+    color: rgb(52, 52, 52);
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4.4vw, 2.9rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 1;
 }
 
-.public-profile-hero__playlist {
-    margin-top: 0.55rem;
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-}
-
-.public-profile-hero__playlist + .hero-line {
+.public-profile-hero .hero-line {
     width: min(200px, 100%);
     margin: 0.75rem 0 0;
 }
 
+.public-profile-hero__main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.6rem);
+    min-width: 0;
+}
+
+.public-profile-page .public-profile-hero__avatar {
+    width: clamp(112px, 12vw, 158px);
+    height: clamp(112px, 12vw, 158px);
+    margin: 0;
+    flex: 0 0 auto;
+    border: 3px solid #fff;
+    background: #fff;
+    box-shadow:
+        0 10px 26px rgba(23, 23, 23, 0.18),
+        0 0 0 1px rgba(229, 47, 47, 0.22);
+}
+
+.public-profile-page .public-profile-hero__avatar .profile-avatar-placeholder {
+    font-size: 3.4rem;
+}
+
+.public-profile-hero__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
 .public-profile-page .public-profile-hero__about {
-    margin-top: 0.7rem;
-    padding: 0.32rem 0.7rem;
-    border: 1px solid rgba(229, 47, 47, 0.22);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    justify-self: start;
+    margin-top: 0;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgba(229, 47, 47, 0.24);
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.62);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     color: var(--color-primary);
-    font-size: 0.8rem;
-    font-weight: 500;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: 0 6px 16px rgba(229, 47, 47, 0.12);
+    cursor: pointer;
 }
 
 .public-profile-page .public-profile-hero__about:hover {
     background: rgba(229, 47, 47, 0.12);
 }
 
-.public-profile-hero__side {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.9rem;
-}
-
 .public-profile-hero__like {
     display: flex;
+    flex: 0 0 auto;
+    align-items: center;
     justify-content: flex-end;
-    width: 100%;
+    width: auto;
+    margin-left: 0.85rem;
 }
 
 .public-profile-hero__like:empty {
@@ -191,21 +159,32 @@
 }
 
 .public-profile-page #public-playlist-like-btn {
-    min-height: 48px;
-    padding: 0.7rem 1.5rem;
+    min-height: 0;
+    padding: 0.45rem 0.7rem;
     border-radius: 999px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    box-shadow: 0 10px 24px rgba(229, 47, 47, 0.24);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(229, 47, 47, 0.18);
 }
 
 .public-profile-page .public-profile-hero__stats {
     display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-end;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: flex-start;
     gap: 0.4rem;
     width: auto !important;
+    max-width: 100%;
+    margin-top: 0.85rem;
+    overflow-x: auto;
+    scrollbar-width: none;
     font-size: 0.8rem;
+}
+
+.public-profile-page .public-profile-hero__stats::-webkit-scrollbar {
+    display: none;
 }
 
 .public-profile-page .public-profile-hero__stats .badge {
@@ -228,7 +207,7 @@
 .public-toolbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 1rem;
     margin-bottom: 1rem;
 }
@@ -413,7 +392,6 @@
 
 .public-profile-page .track-playlist:hover {
     transform: translateY(-2px);
-    border-color: rgba(229, 47, 47, 0.3);
     box-shadow: 0 10px 26px rgba(23, 23, 23, 0.14);
 }
 
@@ -617,8 +595,8 @@
 
 :root[data-theme="dark"] .public-profile-page .public-profile-hero__about {
     border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(24, 31, 44, 0.7);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: rgba(24, 31, 44, 0.75);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
 :root[data-theme="dark"] .public-profile-page .public-profile-hero__about:hover {
@@ -680,7 +658,6 @@
 }
 
 :root[data-theme="dark"] .public-profile-page .track-playlist:hover {
-    border-color: rgba(229, 47, 47, 0.4);
     box-shadow:
         var(--shadow-card-dark),
         0 0 18px rgba(229, 47, 47, 0.16);
@@ -742,12 +719,8 @@
         grid-template-columns: 1fr;
     }
 
-    .public-profile-hero__icon {
-        display: none;
-    }
-
-    .public-profile-hero__side {
-        align-items: flex-start;
+    .public-profile-hero__main {
+        flex-wrap: wrap;
     }
 
     .public-profile-hero__like,
@@ -767,7 +740,10 @@
     }
 
     .public-profile-page #public-card {
+        --public-hero-radius: 22px;
         padding: 1.15rem;
+        border: 3px solid #fff;
+        border-radius: var(--public-hero-radius);
     }
 
     .public-profile-hero__main {
@@ -784,33 +760,9 @@
         font-size: clamp(1.7rem, 8vw, 2.2rem);
     }
 
-    .public-profile-hero__playlist {
-        font-size: 0.82rem;
-    }
-
-    .public-profile-hero__side {
-        width: 100%;
-    }
-
-    .public-profile-hero__like {
-        width: 100%;
-    }
-
-    .public-profile-page #public-playlist-like-btn {
-        width: 100%;
-    }
-
     .public-profile-page .public-profile-hero__stats {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.45rem;
-        width: 100% !important;
-    }
-
-    .public-profile-page .public-profile-hero__stats .badge {
-        justify-content: center;
-        width: 100%;
-        white-space: normal;
+        gap: 0.35rem;
+        width: auto !important;
     }
 
     .public-toolbar {
