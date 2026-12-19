@@ -6,25 +6,17 @@
 }
 
 .search-toolbar {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 1rem;
-    margin-bottom: 1rem;
 }
 
-.search-toolbar__title {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-text-dark);
-    font-family: var(--font-heading);
-    font-size: 1.15rem;
-    font-weight: 600;
-}
-
-.search-toolbar__title > .bi {
-    color: var(--color-primary);
+.search-toolbar .search-mobile-filter-wrap {
+    position: absolute;
+    top: 0;
+    right: 0;
 }
 
 .search-page .playlist-filter-mobile-trigger {
@@ -170,7 +162,6 @@
 
 .search-page .track-playlist:hover {
     transform: translateY(-2px);
-    border-color: rgba(229, 47, 47, 0.3);
     box-shadow: 0 10px 26px rgba(23, 23, 23, 0.14);
 }
 
@@ -292,10 +283,6 @@
 }
 
 /* Dark theme */
-:root[data-theme="dark"] .search-toolbar__title {
-    color: var(--color-text-light);
-}
-
 :root[data-theme="dark"] .search-page .playlist-filter-mobile-trigger {
     border-color: rgba(255, 255, 255, 0.12);
     background: rgba(24, 31, 44, 0.7);
@@ -330,7 +317,6 @@
 }
 
 :root[data-theme="dark"] .search-page .track-playlist:hover {
-    border-color: rgba(229, 47, 47, 0.4);
     box-shadow:
         var(--shadow-card-dark),
         0 0 18px rgba(229, 47, 47, 0.16);
@@ -374,7 +360,12 @@
     }
 
     .search-toolbar {
-        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+    .search-toolbar .search-mobile-filter-wrap {
+        position: static;
     }
 
     .search-page .search-results-summary {
@@ -403,6 +394,18 @@
         min-width: 0;
         margin-left: 0;
     }
+}
+
+/* Offcanvas фильтра поиска — как в public_profile */
+#searchFilterOffcanvas {
+    overflow: hidden;
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+}
+
+#searchFilterOffcanvas .form-label,
+:root[data-theme="dark"] #searchFilterOffcanvas .form-label {
+    color: #fff !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
