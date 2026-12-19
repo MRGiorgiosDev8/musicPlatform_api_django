@@ -60,7 +60,7 @@
     background: var(--color-primary);
     vertical-align: middle;
     animation: publicProfileKickerPulse 2.2s ease-out infinite;
-    margin-bottom: 0.14rem;
+    margin-bottom: 0.13rem;
 }
 
 @keyframes publicProfileKickerPulse {
@@ -592,6 +592,12 @@
     resize: vertical;
 }
 
+.public-profile-page #public-comment-text:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(229, 47, 47, 0.18);
+    outline: 0;
+}
+
 .public-profile-page #public-comments-root .public-comment-item {
     padding: 0.7rem 0.8rem;
     border: 1px solid rgba(31, 31, 31, 0.08);
@@ -734,6 +740,11 @@
     border-color: rgba(255, 255, 255, 0.16);
     background: rgba(17, 23, 35, 0.86);
     color: var(--color-text-light);
+}
+
+:root[data-theme="dark"] .public-profile-page #public-comment-text:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(229, 47, 47, 0.24);
 }
 
 :root[data-theme="dark"] .public-profile-page #public-comments-root .public-comment-item {
