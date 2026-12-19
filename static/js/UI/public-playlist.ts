@@ -426,6 +426,53 @@ const initPublicPlaylistPage = (): void => {
   };
 
   const viewButtons = Array.from(document.querySelectorAll<HTMLElement>('[data-track-view]'));
+  const viewSwitch = viewButtons[0]?.closest<HTMLElement>('.public-view-switch') ?? null;
+  const viewIndicatorClass = 'public-view-switch__indicator';
+  const viewIndicatorReadyClass = 'is-indicator-ready';
+  const viewIndicatorInstantClass = 'is-indicator-instant';
+  const prefersReducedMotion = (): boolean =>
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let viewIndicator: HTMLElement | null = null;
+  let hasPlacedViewIndicator = false;
+
+  if (viewSwitch) {
+    viewIndicator = viewSwitch.querySelector<HTMLElement>(`.${viewIndicatorClass}`);
+    if (!viewIndicator) {
+      viewIndicator = document.createElement('span');
+      viewIndicator.className = viewIndicatorClass;
+      viewIndicator.setAttribute('aria-hidden', 'true');
+      viewSwitch.prepend(viewIndicator);
+    }
+  }
+
+  const placeViewIndicator = (button: HTMLElement | null, animate: boolean) => {
+    if (!viewSwitch || !viewIndicator || !button) return;
+    const switchRect = viewSwitch.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    if (switchRect.width < 1 || buttonRect.width < 1 || buttonRect.height < 1) return;
+
+    const x = buttonRect.left - switchRect.left - viewSwitch.clientLeft;
+    const y = buttonRect.top - switchRect.top - viewSwitch.clientTop;
+    const animateNow = animate && hasPlacedViewIndicator && !prefersReducedMotion();
+
+    viewSwitch.classList.toggle(viewIndicatorInstantClass, !animateNow);
+    viewSwitch.style.setProperty('--view-pill-x', `${x}px`);
+    viewSwitch.style.setProperty('--view-pill-y', `${y}px`);
+    viewSwitch.style.setProperty('--view-pill-w', `${buttonRect.width}px`);
+    viewSwitch.style.setProperty('--view-pill-h', `${buttonRect.height}px`);
+
+    if (!animateNow) {
+      void viewIndicator.offsetWidth;
+    }
+    viewSwitch.classList.remove(viewIndicatorInstantClass);
+    viewSwitch.classList.add(viewIndicatorReadyClass);
+    hasPlacedViewIndicator = true;
+  };
+
+  const getActiveViewButton = (): HTMLElement | null =>
+    viewButtons.find((button) => button.classList.contains('active')) ?? null;
+
   const viewStorageKey = getPublicPlaylistViewStorageKey(username);
   const setViewMode = (mode: string) => {
     const nextMode = resolvePublicPlaylistViewMode(mode);
@@ -434,6 +481,7 @@ const initPublicPlaylistPage = (): void => {
       const isActive = button.dataset.trackView === nextMode;
       button.classList.toggle('active', isActive);
     });
+    placeViewIndicator(getActiveViewButton(), hasPlacedViewIndicator);
     localStorage.setItem(viewStorageKey, nextMode);
     document.dispatchEvent(
       new CustomEvent('publicPlaylist:viewChanged', { detail: { mode: nextMode } })
@@ -448,6 +496,23 @@ const initPublicPlaylistPage = (): void => {
         setViewMode(button.dataset.trackView || 'list');
       });
     });
+
+    if (viewSwitch) {
+      const repositionViewIndicator = () => {
+        placeViewIndicator(getActiveViewButton(), false);
+      };
+      window.addEventListener('resize', repositionViewIndicator);
+      if (typeof window.ResizeObserver !== 'undefined') {
+        const viewSwitchObserver = new window.ResizeObserver(repositionViewIndicator);
+        viewSwitchObserver.observe(viewSwitch);
+        viewButtons.forEach((button) => viewSwitchObserver.observe(button));
+      }
+      if (document.fonts?.ready) {
+        document.fonts.ready
+          .then(repositionViewIndicator)
+          .catch(() => undefined);
+      }
+    }
   }
 
   if (trackList) {

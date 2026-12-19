@@ -60,6 +60,7 @@
     background: var(--color-primary);
     vertical-align: middle;
     animation: publicProfileKickerPulse 2.2s ease-out infinite;
+    margin-bottom: 0.14rem;
 }
 
 @keyframes publicProfileKickerPulse {
@@ -213,6 +214,8 @@
 }
 
 .public-view-switch {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     gap: 2px;
     padding: 3px;
@@ -222,7 +225,36 @@
     box-shadow: var(--shadow-card);
 }
 
+.public-view-switch__indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: var(--view-pill-w, 0px);
+    height: var(--view-pill-h, 0px);
+    border-radius: 999px;
+    background: var(--color-primary);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(var(--view-pill-x, 0px), var(--view-pill-y, 0px), 0);
+    transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, width, height;
+}
+
+.public-view-switch.is-indicator-ready .public-view-switch__indicator {
+    opacity: 1;
+}
+
+.public-view-switch.is-indicator-instant .public-view-switch__indicator {
+    transition: none;
+}
+
 .public-view-switch .btn {
+    position: relative;
+    z-index: 1;
     padding: 0.42rem 1.1rem;
     border: 0;
     border-radius: 999px;
@@ -240,6 +272,12 @@
 
 .public-view-switch .btn.active {
     background: var(--color-primary);
+    color: #fff;
+}
+
+.public-view-switch.is-indicator-ready .btn.active,
+.public-view-switch.is-indicator-ready .btn.active:hover {
+    background: transparent;
     color: #fff;
 }
 
@@ -625,6 +663,12 @@
     color: #fff;
 }
 
+:root[data-theme="dark"] .public-view-switch.is-indicator-ready .btn.active,
+:root[data-theme="dark"] .public-view-switch.is-indicator-ready .btn.active:hover {
+    background: transparent;
+    color: #fff;
+}
+
 :root[data-theme="dark"] .public-profile-page .public-filter-card {
     border-color: rgba(255, 255, 255, 0.12);
     background: rgba(24, 31, 44, 0.55);
@@ -747,22 +791,60 @@
     }
 
     .public-profile-hero__main {
-        align-items: flex-start;
-        gap: 0.9rem;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.75rem;
+        padding-top: 2.45rem;
+    }
+
+    .public-profile-hero__text {
+        display: contents;
+    }
+
+    .public-profile-hero__kicker {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.06rem;
+        margin-bottom: 0;
+        text-align: left;
     }
 
     .public-profile-page .public-profile-hero__avatar {
+        order: 2;
         width: 88px;
         height: 88px;
     }
 
     .public-profile-hero__title {
+        order: 3;
+        width: 100%;
         font-size: clamp(1.7rem, 8vw, 2.2rem);
+        text-align: center;
+    }
+
+    .public-profile-hero .hero-line {
+        order: 4;
+        margin: 0.6rem auto 0;
     }
 
     .public-profile-page .public-profile-hero__stats {
+        order: 5;
+        justify-content: center;
         gap: 0.35rem;
         width: auto !important;
+    }
+
+    .public-profile-page .public-profile-hero__about {
+        position: absolute;
+        top: 0.99rem;
+        right: 0.3rem;
+        left: auto;
+        z-index: 2;
     }
 
     .public-toolbar {
@@ -770,8 +852,7 @@
     }
 
     .public-view-switch {
-        flex: 1 1 auto;
-        justify-content: center;
+        display: none;
     }
 
     .public-profile-page .track-playlist {
