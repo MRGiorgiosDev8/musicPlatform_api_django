@@ -13,6 +13,10 @@
     gap: 1rem;
 }
 
+.search-page .search-toolbar:empty {
+    display: none;
+}
+
 .search-toolbar .search-mobile-filter-wrap {
     position: absolute;
     top: 0;
@@ -350,6 +354,15 @@
 @media (max-width: 991.98px) {
     .search-content {
         grid-template-columns: 1fr;
+    }
+
+    .search-page > .ruby-breadcrumb {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .search-page .search-results-summary + .search-mobile-filter-wrap {
+        justify-content: center;
+        margin-bottom: 1rem;
     }
 }
 

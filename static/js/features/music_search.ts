@@ -615,7 +615,14 @@ const setupMusicSearch = (): void => {
     totalPages = Math.max(1, Math.ceil(preparedTracks.length / tracksPerPage));
 
     if (currentPage === 1) {
-      resultsContainer.appendChild(buildResultsSummary(preparedTracks.length));
+      const summary = buildResultsSummary(preparedTracks.length);
+      resultsContainer.appendChild(summary);
+      const filterTriggerWrap = searchFilterTrigger?.closest<HTMLElement>(
+        '.search-mobile-filter-wrap'
+      );
+      if (filterTriggerWrap) {
+        summary.insertAdjacentElement('afterend', filterTriggerWrap);
+      }
     }
 
     if (!preparedTracks.length) {
