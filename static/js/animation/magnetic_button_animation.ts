@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const PARTICLE_COUNT = 8;
   const PARTICLE_STEP = (Math.PI * 2) / PARTICLE_COUNT;
+  const LONG_PRESS_DELAY = 400;
+  const LONG_PRESS_MOVE_TOLERANCE = 10;
 
   const matches = (element: Element, selector: string): boolean => {
     try {
@@ -43,6 +45,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const dots = particleBox.querySelectorAll<HTMLElement>('span');
     let isActive = false;
+    let longPressTimer: number | null = null;
+    let touchPressing = false;
+    let touchPointerId: number | null = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
 
     const playHover = (): void => {
       gsap.to(button, { scale: 1.1, duration: 1, ease: 'elastic.out(1,0.4)', overwrite: true });
@@ -69,13 +76,13 @@ document.addEventListener('DOMContentLoaded', () => {
       );
     };
 
-    const resetHover = (): void => {
+    const resetHover = (syncAfter = true): void => {
       gsap.to(button, {
         scale: 1,
         duration: 0.6,
         ease: 'elastic.out(1,0.35)',
         overwrite: true,
-        onComplete: () => syncState(),
+        onComplete: syncAfter ? () => syncState() : undefined,
       });
       gsap.to(bg, { opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: true });
       gsap.to(text, { color: '#e52f2f', duration: 0.25, overwrite: true });
@@ -83,14 +90,14 @@ document.addEventListener('DOMContentLoaded', () => {
       gsap.to(dots, { scale: 0, opacity: 0, duration: 0.2, stagger: 0.02, overwrite: true });
     };
 
-    const setActive = (next: boolean): void => {
+    const setActive = (next: boolean, syncAfterReset = true): void => {
       if (next === isActive) return;
       isActive = next;
       gsap.killTweensOf([button, bg, ring, text, dots]);
       if (next) {
         playHover();
       } else {
-        resetHover();
+        resetHover(syncAfterReset);
       }
     };
 
@@ -99,17 +106,97 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const syncState = (): void => setActive(isActiveNow());
 
-    button.addEventListener('pointerenter', () => setActive(true));
-    button.addEventListener('pointerleave', syncState);
+    const clearLongPressTimer = (): void => {
+      if (longPressTimer !== null) {
+        window.clearTimeout(longPressTimer);
+        longPressTimer = null;
+      }
+    };
+
+    const cancelTouchPress = (): void => {
+      clearLongPressTimer();
+      touchPressing = false;
+      touchPointerId = null;
+    };
+
+    const endTouchPress = (): void => {
+      if (!touchPressing) return;
+      cancelTouchPress();
+      // На тач-устройствах :hover может «залипнуть» после отпускания,
+      // поэтому не синхронизируем состояние с CSS после сброса.
+      setActive(false, false);
+    };
+
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
+      setActive(true);
+    });
+    button.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'touch') return;
+      syncState();
+    });
     button.addEventListener('focus', syncState);
     button.addEventListener('blur', syncState);
 
+    button.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'touch' || touchPressing) return;
+      touchPressing = true;
+      touchPointerId = event.pointerId;
+      touchStartX = event.clientX;
+      touchStartY = event.clientY;
+      clearLongPressTimer();
+      longPressTimer = window.setTimeout(() => {
+        longPressTimer = null;
+        if (touchPressing) setActive(true);
+      }, LONG_PRESS_DELAY);
+    });
+
+    button.addEventListener('pointermove', (event) => {
+      if (!touchPressing || event.pointerId !== touchPointerId) return;
+      const deltaX = event.clientX - touchStartX;
+      const deltaY = event.clientY - touchStartY;
+      if (Math.hypot(deltaX, deltaY) > LONG_PRESS_MOVE_TOLERANCE) {
+        if (longPressTimer !== null) cancelTouchPress();
+      }
+    });
+
+    button.addEventListener('pointerup', (event) => {
+      if (event.pointerType === 'touch' && event.pointerId === touchPointerId) {
+        endTouchPress();
+      }
+    });
+    button.addEventListener('pointercancel', (event) => {
+      if (event.pointerId === touchPointerId) endTouchPress();
+    });
+
+    window.addEventListener('pointerup', (event) => {
+      if (event.pointerType === 'touch' && event.pointerId === touchPointerId) {
+        endTouchPress();
+      }
+    });
+    window.addEventListener('pointercancel', (event) => {
+      if (event.pointerId === touchPointerId) endTouchPress();
+    });
+
+    button.addEventListener('contextmenu', (event) => {
+      if (touchPressing || isActive) event.preventDefault();
+    });
+
     // Страховки от «потерянного» pointerleave: уход курсора из окна,
     // потеря фокуса окна и скрытие вкладки.
-    document.addEventListener('pointerleave', () => setActive(false));
-    window.addEventListener('blur', () => setActive(false));
+    document.addEventListener('pointerleave', () => {
+      cancelTouchPress();
+      setActive(false);
+    });
+    window.addEventListener('blur', () => {
+      cancelTouchPress();
+      setActive(false);
+    });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) setActive(false);
+      if (document.hidden) {
+        cancelTouchPress();
+        setActive(false);
+      }
     });
   });
 });

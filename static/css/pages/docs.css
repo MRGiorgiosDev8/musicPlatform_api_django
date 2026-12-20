@@ -522,12 +522,12 @@ pre code {
     justify-content: center;
     position: fixed;
     top: calc(50% + 3rem);
-    right: 0.7rem;
+    right: 0.2rem;
     z-index: 1060;
     width: 2.8rem;
     height: 2.8rem;
     padding: 0;
-    border: 0;
+    border: 1px solid rgb(230 47 47 / 0.47);
     border-radius: 50%;
     background: var(--color-card-bg-light);
     color: var(--color-primary);
@@ -554,8 +554,26 @@ pre code {
 
   .docs-sidebar-floating-toggle:hover,
   .docs-sidebar-floating-toggle:focus-visible {
+    border-color: rgba(229, 47, 47, 0.72);
     color: var(--color-primary);
     transform: translateY(0) scale(1);
+  }
+
+  :root[data-theme="dark"] .docs-sidebar-floating-toggle {
+    border-color: var(--color-primary);
+    box-shadow:
+      0 0 0 1px rgba(229, 47, 47, 0.22),
+      0 0 14px rgba(229, 47, 47, 0.26),
+      0 8px 18px rgba(0, 0, 0, 0.36);
+  }
+
+  :root[data-theme="dark"] .docs-sidebar-floating-toggle:hover,
+  :root[data-theme="dark"] .docs-sidebar-floating-toggle:focus-visible {
+    border-color: var(--color-primary);
+    box-shadow:
+      0 0 0 1px rgba(229, 47, 47, 0.34),
+      0 0 18px rgba(229, 47, 47, 0.34),
+      0 10px 22px rgba(0, 0, 0, 0.4);
   }
 
   .docs-sidebar-floating-toggle.docs-sidebar-open {

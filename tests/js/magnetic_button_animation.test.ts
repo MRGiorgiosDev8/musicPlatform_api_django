@@ -133,3 +133,109 @@ describe('magnetic_button_animation — hover/focus state', () => {
     expect(resetCalls(gsapMock).length).toBeGreaterThan(resetsAfterDocumentLeave);
   });
 });
+
+const firePointer = (
+  target: EventTarget,
+  type: string,
+  props: Record<string, unknown> = {}
+) => {
+  const event = new Event(type, { cancelable: true });
+  Object.defineProperties(event, {
+    pointerType: { value: 'touch' },
+    pointerId: { value: 1 },
+    clientX: { value: 10 },
+    clientY: { value: 10 },
+    ...Object.fromEntries(
+      Object.entries(props).map(([key, value]) => [key, { value }])
+    ),
+  });
+  target.dispatchEvent(event);
+  return event;
+};
+
+describe('magnetic_button_animation — touch long-press', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('короткий тап не запускает анимацию', () => {
+    const { gsapMock, button } = setup();
+
+    firePointer(button, 'pointerdown');
+    vi.advanceTimersByTime(399);
+    firePointer(button, 'pointerup');
+    vi.advanceTimersByTime(500);
+
+    expect(gsapMock.to).not.toHaveBeenCalled();
+  });
+
+  it('длинное нажатие запускает hover-анимацию и сбрасывает её при отпускании', () => {
+    const { gsapMock, button } = setup();
+
+    firePointer(button, 'pointerdown');
+    vi.advanceTimersByTime(400);
+
+    expect(gsapMock.to.mock.calls[0][1]).toMatchObject({
+      scale: 1.1,
+      overwrite: true,
+    });
+
+    const callsWhileActive = gsapMock.to.mock.calls.length;
+    firePointer(button, 'pointerup');
+
+    expect(gsapMock.to.mock.calls.length).toBeGreaterThan(callsWhileActive);
+    const reset = gsapMock.to.mock.calls
+      .slice(callsWhileActive)
+      .find((call) => call[0] === button && call[1]?.scale === 1);
+    expect(reset?.[1]).toMatchObject({ scale: 1, overwrite: true });
+  });
+
+  it('сдвиг пальца больше порога отменяет запуск', () => {
+    const { gsapMock, button } = setup();
+
+    firePointer(button, 'pointerdown', { clientX: 10, clientY: 10 });
+    vi.advanceTimersByTime(200);
+    firePointer(button, 'pointermove', { clientX: 30, clientY: 10 });
+    vi.advanceTimersByTime(400);
+
+    expect(gsapMock.to).not.toHaveBeenCalled();
+  });
+
+  it('pointercancel отменяет запуск', () => {
+    const { gsapMock, button } = setup();
+
+    firePointer(button, 'pointerdown');
+    vi.advanceTimersByTime(200);
+    firePointer(button, 'pointercancel');
+    vi.advanceTimersByTime(400);
+
+    expect(gsapMock.to).not.toHaveBeenCalled();
+  });
+
+  it('отпускание пальца вне кнопки сбрасывает анимацию', () => {
+    const { gsapMock, button } = setup();
+
+    firePointer(button, 'pointerdown');
+    vi.advanceTimersByTime(400);
+    const callsWhileActive = gsapMock.to.mock.calls.length;
+    firePointer(window, 'pointerup');
+
+    const reset = gsapMock.to.mock.calls
+      .slice(callsWhileActive)
+      .find((call) => call[0] === button && call[1]?.scale === 1);
+    expect(reset).toBeTruthy();
+  });
+
+  it('подавляет контекстное меню во время удержания', () => {
+    const { button } = setup();
+
+    firePointer(button, 'pointerdown');
+    const event = firePointer(button, 'contextmenu');
+
+    expect(event.defaultPrevented).toBe(true);
+  });
+});
