@@ -314,7 +314,9 @@ class DeezerChartAPIView(APIView):
             return Response({"error": "Count must be 1-100"}, status=400)
 
         try:
-            cache_key = f"apple_chart:v3:{country}:{count}:{chart_type}:{genre or 'all'}"
+            cache_key = (
+                f"apple_chart:v3:{country}:{count}:{chart_type}:{genre or 'all'}"
+            )
             cached = cache.get(cache_key)
             if cached:
                 return Response(

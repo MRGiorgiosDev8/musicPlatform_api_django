@@ -508,9 +508,7 @@ const initPublicPlaylistPage = (): void => {
         viewButtons.forEach((button) => viewSwitchObserver.observe(button));
       }
       if (document.fonts?.ready) {
-        document.fonts.ready
-          .then(repositionViewIndicator)
-          .catch(() => undefined);
+        document.fonts.ready.then(repositionViewIndicator).catch(() => undefined);
       }
     }
   }

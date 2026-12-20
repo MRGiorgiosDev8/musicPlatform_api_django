@@ -19,6 +19,7 @@ from .apple_trending_async import (
     _get_apple_music_songs_async,
 )
 from .deezer_async import (
+    _deezer_genre_id_for_tag,
     _get_deezer_albums_batch_async,
     _get_deezer_artists_chart_async,
     _get_deezer_artist_profiles_batch_async,

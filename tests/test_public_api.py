@@ -141,10 +141,14 @@ async def test_trending_returns_empty_reason_for_empty_genre(
     async def fake_lookup(artist_ids, country="us"):
         return {}
 
+    async def fake_chart(genre_id, limit):
+        return []
+
     monkeypatch.setattr(artists_async, "_get_apple_music_songs_async", fake_songs)
     monkeypatch.setattr(
         artists_async, "_get_apple_artist_names_batch_async", fake_lookup
     )
+    monkeypatch.setattr(artists_async, "_get_deezer_artists_chart_async", fake_chart)
 
     response = await async_api_client.get("/music_api/trending/?genre=alternative")
 

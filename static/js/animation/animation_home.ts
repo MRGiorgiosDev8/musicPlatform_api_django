@@ -29,20 +29,22 @@ const Animations = {
     if (!document.querySelector('.hero-line')) return;
 
     const tl = gsap.timeline();
-    document.querySelectorAll<HTMLElement>('.popular-h2, .about-h2, .info-project').forEach((heading) => {
-      const line = heading.querySelector<HTMLElement>('.hero-line');
-      const text = heading.querySelector<HTMLElement>('.popular-h2-text');
-      if (!line || !text) return;
+    document
+      .querySelectorAll<HTMLElement>('.popular-h2, .about-h2, .info-project')
+      .forEach((heading) => {
+        const line = heading.querySelector<HTMLElement>('.hero-line');
+        const text = heading.querySelector<HTMLElement>('.popular-h2-text');
+        if (!line || !text) return;
 
-      tl.to(line, { width: `${text.offsetWidth}px`, duration: 0.8, ease: 'power3.out' }, '-=0.3');
-      tl.to(line, {
-        opacity: 0.6,
-        duration: 1,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1,
+        tl.to(line, { width: `${text.offsetWidth}px`, duration: 0.8, ease: 'power3.out' }, '-=0.3');
+        tl.to(line, {
+          opacity: 0.6,
+          duration: 1,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+        });
       });
-    });
   },
 };
 

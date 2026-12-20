@@ -134,20 +134,14 @@ describe('magnetic_button_animation — hover/focus state', () => {
   });
 });
 
-const firePointer = (
-  target: EventTarget,
-  type: string,
-  props: Record<string, unknown> = {}
-) => {
+const firePointer = (target: EventTarget, type: string, props: Record<string, unknown> = {}) => {
   const event = new Event(type, { cancelable: true });
   Object.defineProperties(event, {
     pointerType: { value: 'touch' },
     pointerId: { value: 1 },
     clientX: { value: 10 },
     clientY: { value: 10 },
-    ...Object.fromEntries(
-      Object.entries(props).map(([key, value]) => [key, { value }])
-    ),
+    ...Object.fromEntries(Object.entries(props).map(([key, value]) => [key, { value }])),
   });
   target.dispatchEvent(event);
   return event;

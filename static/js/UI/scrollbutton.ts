@@ -19,10 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll<HTMLElement>('.carousel-wrapper').forEach((wrapper) => {
     const container = wrapper.querySelector<HTMLElement>('.d-flex.overflow-auto');
     const toolbar = wrapper.parentElement;
-    const btnLeft = wrapper.querySelector<HTMLElement>('.scroll-left')
-      || toolbar?.querySelector<HTMLElement>('.scroll-left');
-    const btnRight = wrapper.querySelector<HTMLElement>('.scroll-right')
-      || toolbar?.querySelector<HTMLElement>('.scroll-right');
+    const btnLeft =
+      wrapper.querySelector<HTMLElement>('.scroll-left') ||
+      toolbar?.querySelector<HTMLElement>('.scroll-left');
+    const btnRight =
+      wrapper.querySelector<HTMLElement>('.scroll-right') ||
+      toolbar?.querySelector<HTMLElement>('.scroll-right');
     if (!container || !btnLeft || !btnRight) return;
 
     const firstItem = container.querySelector<HTMLElement>('.genre-btn');
