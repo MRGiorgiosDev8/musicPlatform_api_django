@@ -35,18 +35,14 @@
     pointer-events: none;
 }
 
-/* Ripple-эффект кнопок public-filter-card / #public-comments-root / search summary */
-.btn-ripple-host {
+/* Хост shimmer-блика для кнопок фильтров, комментариев и очистки поиска */
+.btn-shimmer-host {
     position: relative;
-    isolation: isolate;
-}
-
-.btn-ripple-host:not([data-comment-like]) {
     overflow: hidden;
 }
 
-.btn-ripple-wave {
-    z-index: -1;
+.btn-shimmer-host[data-comment-like] {
+    overflow: visible;
 }
 
 #public-filter-panel .btn,

@@ -60,7 +60,7 @@
     background: var(--color-primary);
     vertical-align: middle;
     animation: publicProfileKickerPulse 2.2s ease-out infinite;
-    margin-bottom: 0.13rem;
+    margin-bottom: 0.20em;
 }
 
 @keyframes publicProfileKickerPulse {

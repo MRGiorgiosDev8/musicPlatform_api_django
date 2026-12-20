@@ -33,7 +33,6 @@ import '../animation/radial_reveal_animation.ts';
 import '../animation/spinner_animation.ts';
 import '../animation/profile_stagger_animation.ts';
 import '../animation/magnetic_button_animation.ts';
-import '../animation/ripple_button_animation.ts';
 import '../animation/search_button_shimmer_animation.ts';
 import '../animation/playlist_stagger_animation.ts';
 import '../animation/public_profile_stagger_animation.ts';
