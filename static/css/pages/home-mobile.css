@@ -124,17 +124,13 @@
         letter-spacing: 0.01em;
         text-align: center;
         touch-action: manipulation;
-        transition: background-color 0.2s ease, color 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.2s ease;
     }
 
     .home-mobile-nav .breadcrumb-item a.is-active,
     .home-mobile-nav .breadcrumb-item a[aria-current="true"] {
         color: var(--color-primary);
-    }
-
-    .home-mobile-nav .breadcrumb-item a:active {
-        background: var(--color-primary);
-        color: #fff;
     }
 
     .home-mobile-nav .breadcrumb-item a:focus-visible {
@@ -194,19 +190,33 @@
 
     /* Секции-развороты без внешних рамок */
     .home-page .trending-showcase.home-section {
-        margin: 1.75rem 0 0;
-        padding: 0 0.75rem;
+        margin: 1.5rem 0.5rem 0;
+        padding: 1rem 0.75rem 0.85rem;
         overflow: hidden;
         border: 0;
-        border-radius: 0;
+        border-radius: 22px;
         background: transparent;
         box-shadow: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
     }
 
+    /* Белый фон блоков на мобильных без рамок и теней (только светлая тема) */
+    :root:not([data-theme="dark"]) .home-page#popular-block,
+    :root:not([data-theme="dark"]) .home-page .trending-showcase.home-section,
+    :root:not([data-theme="dark"]) .home-page .info-project.trending-showcase {
+        border: 0;
+        background: #fff;
+        box-shadow: none;
+    }
+
     .home-page .trending-showcase.home-section::before {
         display: none;
+    }
+
+    /* Hero-блок «О проекте» на мобильных — белый фон (только светлая тема) */
+    :root:not([data-theme="dark"]) .home-page .info-project.trending-showcase {
+        background: #fff;
     }
 
     .home-page .home-section .trending-showcase-head {

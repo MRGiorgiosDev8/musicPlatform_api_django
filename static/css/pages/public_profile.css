@@ -799,6 +799,7 @@
         padding: 1.15rem;
         border: 3px solid #fff;
         border-radius: var(--public-hero-radius);
+        background: #fff;
     }
 
     .public-profile-hero__main {
@@ -845,9 +846,18 @@
 
     .public-profile-page .public-profile-hero__stats {
         order: 5;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 0.35rem;
-        width: auto !important;
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0;
+        margin-inline: 0;
+        padding: 0.1rem 0.15rem 0.15rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        scroll-padding-inline: 0.15rem;
     }
 
     .public-profile-page .public-profile-hero__about {

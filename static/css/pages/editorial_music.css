@@ -600,6 +600,13 @@
     }
 }
 
+@media (max-width: 767.98px) {
+    .editorial-hero,
+    .editorial-card {
+        background: #fff;
+    }
+}
+
 @media (max-width: 575.98px) {
     .editorial-hero {
         min-height: 0;
