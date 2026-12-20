@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'rubysound-static-v17';
+const CACHE_VERSION = 'rubysound-static-v18';
 const OFFLINE_URL = '/';
 
 // Vendor-ресурсы (bootstrap, gsap, bootstrap-icons) больше не precache-ятся:

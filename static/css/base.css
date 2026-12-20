@@ -488,8 +488,8 @@ body {
 }
 
 :root[data-theme="dark"] .now-playing-bar {
-    background: rgba(32, 40, 58, 0.92);
-    border-color: rgba(255, 255, 255, 0.12);
+    background: #20283a;
+    border-color: #3b424f;
     box-shadow:
         0 14px 32px rgba(0, 0, 0, 0.46),
         0 0 0 1px rgba(255, 255, 255, 0.06);
