@@ -50,8 +50,13 @@
     margin-bottom: 3px;
 }
 
-.btn-shimmer-host[data-comment-like] {
+.btn-shimmer-host[data-comment-like],
+.audio-preview-toggle.btn-shimmer-host {
     overflow: visible;
+}
+
+.audio-preview-toggle.btn-shimmer-host:has(.btn-shimmer-overlay) {
+    overflow: hidden;
 }
 
 #public-filter-panel .btn,

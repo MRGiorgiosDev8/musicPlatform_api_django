@@ -821,8 +821,6 @@
         z-index: 2;
         display: inline-flex;
         align-items: center;
-        min-height: 2.06rem;
-        margin-bottom: 0;
         text-align: left;
     }
 

@@ -11,7 +11,7 @@
  * отсутствии gsap ничего не делаем: кнопки остаются полностью рабочими.
  */
 const SHIMMER_BUTTONS =
-  '.form-search .custom-button, .trending-toolbar .scroll-left, .trending-toolbar .scroll-right, .public-profile-about-trigger, .playlists-hero__public-link';
+  '.form-search .custom-button, .trending-toolbar .scroll-left, .trending-toolbar .scroll-right, .public-profile-about-trigger, .playlists-hero__public-link, .audio-preview-toggle';
 const SHIMMER_CONTAINERS =
   '#public-filter-panel, #public-comments-root, .search-results-summary, .playlist-filter-card, .playlist-filter-offcanvas';
 const SHIMMER_TARGETS = 'button, .btn';
