@@ -41,6 +41,15 @@
     overflow: hidden;
 }
 
+/* Единый отступ для мигающих точек-kicker на всех страницах */
+.trending-pulse,
+.editorial-hero__pulse,
+.playlists-hero__pulse,
+.public-profile-hero__kicker::before,
+.account-profile-page .profile-desktop-kicker::before {
+    margin-bottom: 3px;
+}
+
 .btn-shimmer-host[data-comment-like] {
     overflow: visible;
 }
