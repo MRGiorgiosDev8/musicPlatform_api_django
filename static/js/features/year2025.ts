@@ -333,6 +333,12 @@ const Year2025App = {
       titleRow.append(meta, actions);
 
       const artistName = t.artist || 'Unknown artist';
+      img.classList.add('js-artist-bio-image-trigger');
+      img.dataset.artistName = artistName;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `Открыть биографию артиста ${artistName}`);
+      img.tabIndex = 0;
+
       const artistP = document.createElement('p');
       artistP.className = 'card-text small mb-2 year-track-artist';
       artistP.style.borderLeft = '3px solid rgba(255, 13, 0, 0.73)';

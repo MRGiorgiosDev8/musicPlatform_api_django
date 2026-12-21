@@ -167,6 +167,8 @@ const createWikipediaArtistBatcher = ({
 };
 
 const initArtistWikipediaModal = (): void => {
+  const ARTIST_BIO_TRIGGER_SELECTOR =
+    '.js-artist-bio-trigger[data-artist-name], .js-artist-bio-image-trigger[data-artist-name]';
   const modalElement = document.getElementById('artistBioModal');
   const titleElement = document.getElementById('artistBioModalTitle') as HTMLElement;
   const loadingElement = document.getElementById('artistBioLoading') as HTMLElement;
@@ -268,7 +270,7 @@ const initArtistWikipediaModal = (): void => {
 
   const prefetchVisibleArtists = (): void => {
     const artistNames = Array.from(
-      document.querySelectorAll<HTMLElement>('.js-artist-bio-trigger[data-artist-name]')
+      document.querySelectorAll<HTMLElement>(ARTIST_BIO_TRIGGER_SELECTOR)
     )
       .map((element) => String(element.dataset.artistName || '').trim())
       .filter(Boolean);
@@ -277,7 +279,7 @@ const initArtistWikipediaModal = (): void => {
 
   document.addEventListener('click', async (event) => {
     const trigger = (event.target as Element | null)?.closest?.(
-      '.js-artist-bio-trigger[data-artist-name]'
+      ARTIST_BIO_TRIGGER_SELECTOR
     );
     if (!trigger) return;
 
@@ -295,6 +297,16 @@ const initArtistWikipediaModal = (): void => {
     const payload = await batcher.queueArtist(artistName);
     await renderModalPayload(artistName, payload);
     animateModalLayersIn();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const trigger = (event.target as Element | null)?.closest?.(
+      '.js-artist-bio-image-trigger[data-artist-name]'
+    );
+    if (!trigger) return;
+    event.preventDefault();
+    (trigger as HTMLElement).click();
   });
 
   window.setTimeout(prefetchVisibleArtists, 300);

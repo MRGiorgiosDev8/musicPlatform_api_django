@@ -296,6 +296,17 @@
     display: none;
 }
 
+.trending-card-photo.js-artist-bio-image-trigger,
+#year2025-container .year-track-image.js-artist-bio-image-trigger {
+    cursor: pointer;
+}
+
+.trending-card-photo.js-artist-bio-image-trigger:focus-visible,
+#year2025-container .year-track-image.js-artist-bio-image-trigger:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -4px;
+}
+
 .trending-card-media:hover .trending-card-photo {
     transform: scale(1.05);
 }

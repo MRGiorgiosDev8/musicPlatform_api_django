@@ -79,6 +79,11 @@ const TrendingApp = {
       }
       img.alt = a.name;
       img.loading = 'lazy';
+      img.classList.add('js-artist-bio-image-trigger');
+      img.dataset.artistName = a.name;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `Открыть биографию артиста ${a.name}`);
+      img.tabIndex = 0;
       img.onerror = () => {
         img.classList.add('is-broken');
       };
