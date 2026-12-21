@@ -16,12 +16,7 @@
         </ol>
     </nav>
 
-    <section class="playlists-hero">
-        <img src="{% static 'images/note_rubin.svg' %}" alt=""
-            class="playlists-hero__icon playlists-hero__icon--left" aria-hidden="true">
-        <img src="{% static 'images/note_rubin.svg' %}" alt=""
-            class="playlists-hero__icon playlists-hero__icon--right" aria-hidden="true">
-
+    <section class="playlists-hero pre-animation" id="playlist-card">
         <div class="playlists-hero__main">
             <div class="profile-avatar-wrap playlists-hero__avatar">
                 {% if user.avatar %}
@@ -39,40 +34,31 @@
                     Личная коллекция
                 </span>
                 <h1 class="playlists-hero__title" data-playlist-hero-title>{{ playlist.title|default:'Favorites' }}</h1>
-                <p class="playlists-hero__subtitle mb-0">{{ user.username }} · Избранные треки</p>
                 <div class="hero-line" aria-hidden="true"></div>
-            </div>
-        </div>
 
-        <div class="playlists-hero__side">
-            {% if request.user.is_public_favorites %}
-            <a href="{% url 'public_user_page' request.user.username %}"
-                class="playlists-hero__public-link">
-                <i class="bi bi-arrow-up-right-square-fill"></i>
-                <span>Публичная страница</span>
-            </a>
-            {% endif %}
+                <div class="d-flex playlists-hero__stats">
+                    <span class="badge text-bg-light border">
+                        <i class="bi bi-music-note-list text-danger me-1"></i>
+                        <span data-playlist-count-display>{{ tracks|length }}</span>&nbsp;треков
+                    </span>
+                    <span class="badge text-bg-light border">
+                        <i class="bi bi-clock-history text-danger me-1"></i>
+                        Обновлено: {{ playlist.created_at|date:"d.m.Y" }}
+                    </span>
 
-            <div class="playlists-hero__stats">
-                <span class="badge text-bg-light border">
-                    <i class="bi bi-music-note-list text-danger me-1"></i>
-                    <span data-playlist-count-display>{{ tracks|length }}</span>&nbsp;треков
-                </span>
-                <span class="badge text-bg-light border">
-                    <i class="bi bi-clock-history text-danger me-1"></i>
-                    Обновлено: {{ playlist.created_at|date:"d.m.Y" }}
-                </span>
+                    {% if request.user.is_public_favorites %}
+                    <a href="{% url 'public_user_page' request.user.username %}"
+                        class="playlists-hero__public-link">
+                        <i class="bi bi-arrow-up-right-square-fill"></i>
+                        <span>Публичная страница</span>
+                    </a>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </section>
 
     <div class="playlists-toolbar">
-        <div class="playlists-toolbar__title">
-            <i class="bi bi-music-note-beamed"></i>
-            <span>Треки</span>
-            <span class="playlists-toolbar__count" data-playlist-count-display>{{ tracks|length }}</span>
-        </div>
-
         <div class="playlist-mobile-filter-wrap d-lg-none">
             <button class="btn btn-outline-danger btn-sm playlist-filter-mobile-trigger pre-animation" type="button"
                 data-bs-toggle="offcanvas" data-bs-target="#playlistFilterOffcanvas"

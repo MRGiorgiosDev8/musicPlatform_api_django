@@ -63,17 +63,17 @@
                         {% endif %}
                     </div>
                     {% endif %}
+
+                    <div class="public-profile-about-trigger public-profile-hero__about"
+                        role="button"
+                        tabindex="0"
+                        data-bs-toggle="modal"
+                        data-bs-target="#publicUserInfoModal"
+                        aria-label="Открыть информацию о пользователе {{ profile_user.username }}">
+                        <i class="bi bi-info-circle me-1"></i>О профиле
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div class="public-profile-about-trigger public-profile-hero__about"
-            role="button"
-            tabindex="0"
-            data-bs-toggle="modal"
-            data-bs-target="#publicUserInfoModal"
-            aria-label="Открыть информацию о пользователе {{ profile_user.username }}">
-            <i class="bi bi-info-circle me-1"></i>О профиле
         </div>
     </section>
 

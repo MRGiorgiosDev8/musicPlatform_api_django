@@ -158,18 +158,65 @@ describe('search_button_shimmer_animation', () => {
     expect(gsapMock.fromTo).toHaveBeenCalledTimes(1);
   });
 
-  it('не создаёт shimmer для кнопки «Сохранить» в фильтре плейлистов', () => {
+  it('создаёт shimmer для кнопки «Сохранить» в фильтре плейлистов', () => {
     const gsapMock = setup(`
       <section class="playlist-filter-card" id="playlist-filter-panel">
-        <button type="button" class="btn btn-sm btn-danger" data-playlist-title-save>Сохранить</button>
+        <button type="button" class="btn btn-sm btn-danger playlist-title-save" data-playlist-title-save>Сохранить</button>
       </section>
     `);
     const button = document.querySelector<HTMLButtonElement>('[data-playlist-title-save]')!;
 
     hover(button);
 
-    expect(button.querySelector('.btn-shimmer-overlay')).toBeNull();
-    expect(gsapMock.fromTo).not.toHaveBeenCalled();
+    expect(button.querySelector('.btn-shimmer-overlay')).not.toBeNull();
+    expect(button.classList.contains('btn-shimmer-host')).toBe(true);
+    expect(gsapMock.fromTo).toHaveBeenCalledTimes(1);
+    expect(gsapMock.fromTo).toHaveBeenCalledWith(
+      expect.any(HTMLElement),
+      { left: '-100%' },
+      expect.objectContaining({ duration: 0.6 })
+    );
+  });
+
+  it('добавляет shimmer для кнопки «О профиле» в публичном профиле', () => {
+    const gsapMock = setup(`
+      <div class="public-profile-about-trigger public-profile-hero__about" role="button" tabindex="0">
+        <i class="bi bi-info-circle me-1"></i>О профиле
+      </div>
+    `);
+    const button = document.querySelector<HTMLElement>('.public-profile-about-trigger')!;
+
+    hover(button);
+
+    expect(button.querySelector('.btn-shimmer-overlay')).not.toBeNull();
+    expect(button.classList.contains('btn-shimmer-host')).toBe(true);
+    expect(gsapMock.fromTo).toHaveBeenCalledTimes(1);
+    expect(gsapMock.fromTo).toHaveBeenCalledWith(
+      expect.any(HTMLElement),
+      { left: '-100%' },
+      expect.objectContaining({ duration: 0.6 })
+    );
+  });
+
+  it('добавляет shimmer для ссылки «Публичная страница» в playlists', () => {
+    const gsapMock = setup(`
+      <a href="/u/test/" class="playlists-hero__public-link">
+        <i class="bi bi-arrow-up-right-square-fill"></i>
+        <span>Публичная страница</span>
+      </a>
+    `);
+    const link = document.querySelector<HTMLElement>('.playlists-hero__public-link')!;
+
+    hover(link);
+
+    expect(link.querySelector('.btn-shimmer-overlay')).not.toBeNull();
+    expect(link.classList.contains('btn-shimmer-host')).toBe(true);
+    expect(gsapMock.fromTo).toHaveBeenCalledTimes(1);
+    expect(gsapMock.fromTo).toHaveBeenCalledWith(
+      expect.any(HTMLElement),
+      { left: '-100%' },
+      expect.objectContaining({ duration: 0.6 })
+    );
   });
 
   it('не трогает кнопки вне целевых контейнеров', () => {

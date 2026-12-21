@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const hero = document.getElementById('playlist-card');
   const root = document.getElementById('playlists-root');
   const filterPanel = document.querySelector<HTMLElement>(
     '#playlist-filter-panel, #search-filter-panel'
@@ -8,6 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   const showWithoutAnimation = (): void => {
+    if (hero) {
+      hero.style.opacity = '1';
+      hero.style.transform = 'none';
+    }
     if (filterPanel) {
       filterPanel.style.opacity = '1';
       filterPanel.style.transform = 'none';
@@ -23,6 +28,24 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   };
+
+  const animateHero = (): void => {
+    if (!hero) return;
+    if (typeof gsap === 'undefined') {
+      hero.style.opacity = '1';
+      hero.style.transform = 'none';
+      return;
+    }
+
+    gsap.killTweensOf(hero);
+    gsap.fromTo(
+      hero,
+      { autoAlpha: 0, scale: 0.8, transformOrigin: 'center center' },
+      { autoAlpha: 1, scale: 1, duration: 0.48, ease: 'power2.out', overwrite: 'auto' }
+    );
+  };
+
+  animateHero();
 
   if (typeof gsap === 'undefined') {
     showWithoutAnimation();

@@ -1,7 +1,8 @@
 /**
  * Shimmer-блик на кнопках: поиск (`.form-search .custom-button`),
- * стрелки прокрутки жанров (`.trending-toolbar .scroll-left/right`) и кнопки
- * фильтров/комментариев/очистки поиска.
+ * стрелки прокрутки жанров (`.trending-toolbar .scroll-left/right`),
+ * кнопки фильтров/комментариев/очистки поиска, «О профиле» и ссылка
+ * «Публичная страница».
  *
  * Базовый цвет фона кнопки не меняется: при наведении по ней пробегает
  * световой градиент. Стили блика — static/css/components.css, здесь только
@@ -10,7 +11,7 @@
  * отсутствии gsap ничего не делаем: кнопки остаются полностью рабочими.
  */
 const SHIMMER_BUTTONS =
-  '.form-search .custom-button, .trending-toolbar .scroll-left, .trending-toolbar .scroll-right';
+  '.form-search .custom-button, .trending-toolbar .scroll-left, .trending-toolbar .scroll-right, .public-profile-about-trigger, .playlists-hero__public-link';
 const SHIMMER_CONTAINERS =
   '#public-filter-panel, #public-comments-root, .search-results-summary, .playlist-filter-card, .playlist-filter-offcanvas';
 const SHIMMER_TARGETS = 'button, .btn';
@@ -36,7 +37,6 @@ document.addEventListener('mouseover', (event) => {
   const target = event.target as Element | null;
   const button = resolveShimmerButton(target);
   if (!button || button.matches(':disabled') || button.classList.contains('btn-close')) return;
-  if (button.hasAttribute('data-playlist-title-save')) return;
 
   // Движение курсора внутри самой кнопки не должно перезапускать блик.
   if (event.relatedTarget instanceof Node && button.contains(event.relatedTarget)) return;
