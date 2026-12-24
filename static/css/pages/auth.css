@@ -115,10 +115,38 @@
 
 :root[data-theme="dark"] .auth-widget,
 :root[data-theme="dark"] .signup-widget {
+    background: rgba(24, 31, 44, 0.55);
     box-shadow: var(--shadow-card-dark);
 }
 
 :root[data-theme="dark"] .btn-ruby-solid:hover,
 :root[data-theme="dark"] .btn-ruby-solid:focus {
     border-color: rgba(229, 47, 47, 0.72) !important;
+}
+
+/* Скругление полей в тёмной теме */
+:root[data-theme="dark"] .auth-widget .form-control,
+:root[data-theme="dark"] .signup-widget .form-control {
+    border-radius: var(--border-radius-small);
+}
+
+/* Кнопки отправки форм входа и регистрации */
+.auth-widget .mag-btn,
+.signup-widget .mag-btn {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+.auth-widget .mag-btn .btn-bg,
+.signup-widget .mag-btn .btn-bg {
+    background: var(--color-primary-dark);
+}
+
+.auth-widget .mag-btn .btn-text,
+.signup-widget .mag-btn .btn-text,
+.auth-widget .mag-btn:hover .btn-text,
+.signup-widget .mag-btn:hover .btn-text,
+.auth-widget .mag-btn:focus-visible .btn-text,
+.signup-widget .mag-btn:focus-visible .btn-text {
+    color: #fff;
 }

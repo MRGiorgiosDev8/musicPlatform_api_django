@@ -543,16 +543,27 @@ const setupMusicSearch = (): void => {
 
     const h5 = document.createElement('h5');
     h5.className = 'track-title search-track-title text-start';
+    h5.style.whiteSpace = 'nowrap';
+    h5.style.minWidth = '0';
+    h5.style.maxWidth = '100%';
+    h5.style.flex = '1 1 0%';
+    h5.style.overflow = 'hidden';
 
     const titleTrack = document.createElement('span');
     titleTrack.className = 'track-title-track';
+    titleTrack.style.whiteSpace = 'nowrap';
+    titleTrack.style.flexWrap = 'nowrap';
 
     const titleText = document.createElement('span');
     titleText.className = 'track-title-text';
+    titleText.style.whiteSpace = 'nowrap';
+    titleText.style.flex = '0 0 auto';
     titleText.textContent = track.name;
 
     const titleTextClone = titleText.cloneNode(true) as HTMLSpanElement;
     titleTextClone.className = 'track-title-text track-title-text-clone';
+    titleTextClone.style.whiteSpace = 'nowrap';
+    titleTextClone.style.flex = '0 0 auto';
     titleTextClone.setAttribute('aria-hidden', 'true');
 
     titleTrack.append(titleText, titleTextClone);
@@ -580,8 +591,14 @@ const setupMusicSearch = (): void => {
     const titleRow = document.createElement('div');
     titleRow.className =
       'd-flex align-items-center justify-content-between gap-2 search-track-title-row';
-    titleRow.append(h5, favoriteControl);
-    trackMeta.append(titleRow, pArtist, pPopularity);
+    titleRow.style.flexWrap = 'nowrap';
+    titleRow.append(h5);
+
+    const popularityRow = document.createElement('div');
+    popularityRow.className = 'search-track-popularity-row d-flex align-items-center gap-2';
+    popularityRow.append(pPopularity, favoriteControl);
+
+    trackMeta.append(titleRow, pArtist, popularityRow);
 
     const trackPlayer = document.createElement('div');
     trackPlayer.className = 'track-player search-track-player';

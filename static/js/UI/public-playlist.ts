@@ -327,6 +327,28 @@ const initPublicPlaylistPage = (): void => {
     });
   };
 
+  const syncTrackTitleMarquee = () => {
+    if (
+      typeof playlistsUtils === 'undefined' ||
+      typeof playlistsUtils.syncInfiniteMarquee !== 'function'
+    )
+      return;
+    playlistsUtils.syncInfiniteMarquee({
+      container: playlistRoot,
+      targetSelector: '.track-title',
+      trackSelector: '.track-title-track',
+      textSelector: '.track-title-text',
+      distanceVar: '--playlist-track-title-marquee-distance',
+      durationVar: '--playlist-track-title-marquee-duration',
+      gapVar: '--playlist-track-title-marquee-gap',
+      gap: 16,
+      overflowThreshold: 8,
+      minDuration: 4,
+      maxDuration: 12,
+      speed: 40,
+    });
+  };
+
   const scheduleArtistBioMarqueeSync = () => {
     if (marqueeResizeRafId) {
       window.cancelAnimationFrame(marqueeResizeRafId);
@@ -334,6 +356,7 @@ const initPublicPlaylistPage = (): void => {
     marqueeResizeRafId = window.requestAnimationFrame(() => {
       marqueeResizeRafId = null;
       syncArtistBioMarquee();
+      syncTrackTitleMarquee();
     });
   };
 
@@ -421,6 +444,7 @@ const initPublicPlaylistPage = (): void => {
     });
 
     syncArtistBioMarquee();
+    syncTrackTitleMarquee();
 
     return newlyVisible;
   };
@@ -540,7 +564,10 @@ const initPublicPlaylistPage = (): void => {
   });
 
   renderTrackPagination(0);
-  window.setTimeout(syncArtistBioMarquee, 100);
+  window.setTimeout(() => {
+    syncArtistBioMarquee();
+    syncTrackTitleMarquee();
+  }, 100);
   if (!marqueeResizeBound) {
     window.addEventListener('resize', scheduleArtistBioMarqueeSync);
     marqueeResizeBound = true;

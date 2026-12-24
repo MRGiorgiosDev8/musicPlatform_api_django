@@ -341,6 +341,33 @@
     margin-bottom: 0 !important;
 }
 
+.track-playlist,
+.track-item-playlist,
+.trending-card,
+.year-track-card,
+.editorial-card {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.track-playlist:active,
+.track-playlist:focus,
+.track-playlist:focus-visible,
+.track-item-playlist:active,
+.track-item-playlist:focus,
+.track-item-playlist:focus-visible,
+.trending-card:active,
+.trending-card:focus,
+.trending-card:focus-visible,
+.year-track-card:active,
+.year-track-card:focus,
+.year-track-card:focus-visible,
+.editorial-card:active,
+.editorial-card:focus,
+.editorial-card:focus-visible {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
 .track-list {
     width: min(100%, 920px);
     display: flex;
@@ -653,6 +680,24 @@
 }
 
 @media (min-width: 768px) {
+    .track-title-text-clone {
+        max-width: 18ch;
+    }
+
+    .playlists-page .track-title.is-marquee {
+        text-overflow: ellipsis;
+    }
+
+    .playlists-page .track-title.is-marquee .track-title-text-clone {
+        display: none;
+    }
+
+    .playlists-page .track-title.is-marquee .track-title-track {
+        animation: none;
+        transform: none;
+        will-change: auto;
+    }
+
     #public-card {
         width: min(100%, 920px);
     }
@@ -1268,10 +1313,9 @@
 /* Dark theme */
 :root[data-theme="dark"] .playlists-hero {
     border-color: rgba(255, 255, 255, 0.12);
-    background:
-        radial-gradient(120% 140% at 0% 0%, rgba(229, 47, 47, 0.22), transparent 48%),
-        radial-gradient(90% 120% at 100% 100%, rgba(96, 142, 255, 0.14), transparent 55%),
-        linear-gradient(145deg, rgba(30, 37, 53, 0.92), rgba(21, 29, 43, 0.78));
+    background: rgba(24, 31, 44, 0.55);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     box-shadow:
         0 30px 60px -20px rgba(0, 0, 0, 0.7),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -1286,11 +1330,11 @@
 }
 
 :root[data-theme="dark"] .playlists-page .playlists-hero__avatar {
-    border-color: rgba(255, 255, 255, 0.14);
+    border-color: #fff;
     background: #263045;
     box-shadow:
         0 10px 26px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(229, 47, 47, 0.3);
+        0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 :root[data-theme="dark"] .playlists-hero__public-link {
@@ -1321,8 +1365,9 @@
 }
 
 :root[data-theme="dark"] .playlists-page .playlist-filter-title,
-:root[data-theme="dark"] .playlist-filter-metric__value {
-    color: var(--color-text-light);
+:root[data-theme="dark"] .playlist-filter-metric__value,
+:root[data-theme="dark"] .playlist-filter-metric__value--date {
+    color: #fff;
 }
 
 :root[data-theme="dark"] .playlists-page .playlist-filter-field .form-control,
@@ -1468,10 +1513,10 @@
 
     .playlists-page .track-playlist {
         display: grid;
-        grid-template-columns: auto 56px minmax(0, 1fr) auto;
+        grid-template-columns: auto 56px minmax(0, 1fr);
         grid-template-areas:
-            "index image meta actions"
-            "player player player player";
+            "index image meta"
+            "player player player";
         align-items: center;
         gap: 0.5rem 0.65rem;
         padding: 0.7rem;
@@ -1494,6 +1539,7 @@
         grid-area: meta;
         width: 100%;
         min-width: 0;
+        padding-right: 2.6rem;
     }
 
     .playlists-page .track-playlist .track-player {
@@ -1506,9 +1552,17 @@
     }
 
     .playlists-page .track-playlist .track-actions {
-        grid-area: actions;
+        position: absolute;
+        top: 0.6rem;
+        right: 0.7rem;
         margin-left: 0;
         align-self: center;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body .track-playlist .track-meta .track-title {
+        max-width: 23ch;
     }
 }
 

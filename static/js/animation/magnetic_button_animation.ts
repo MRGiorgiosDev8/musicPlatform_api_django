@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const dots = particleBox.querySelectorAll<HTMLElement>('span');
+    const resetTextColor = button.closest('.auth-widget, .signup-widget') || button.matches('[data-profile-save]') ? '#fff' : '#e52f2f';
     let isActive = false;
     let longPressTimer: number | null = null;
     let touchPressing = false;
@@ -85,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
         onComplete: syncAfter ? () => syncState() : undefined,
       });
       gsap.to(bg, { opacity: 0, duration: 0.25, ease: 'power2.in', overwrite: true });
-      gsap.to(text, { color: '#e52f2f', duration: 0.25, overwrite: true });
+      gsap.to(text, { color: resetTextColor, duration: 0.25, overwrite: true });
       gsap.to(ring, { opacity: 0, scale: 0.95, duration: 0.3, overwrite: true });
       gsap.to(dots, { scale: 0, opacity: 0, duration: 0.2, stagger: 0.02, overwrite: true });
     };

@@ -554,13 +554,23 @@ pre code {
 
   .docs-sidebar-floating-toggle:hover,
   .docs-sidebar-floating-toggle:focus-visible {
-    border-color: rgba(229, 47, 47, 0.72);
+    border-color: rgba(255, 102, 102, 0.47);
     color: var(--color-primary);
     transform: translateY(0) scale(1);
   }
 
+  /* Убираем активную линию/тень Bootstrap при клике, не меняя border и фон. */
+  .docs-sidebar-floating-toggle:active,
+  .docs-sidebar-floating-toggle.active,
+  .docs-sidebar-floating-toggle:focus,
+  .docs-sidebar-floating-toggle:focus-visible {
+    box-shadow: var(--shadow-card);
+    outline: none;
+  }
+
   :root[data-theme="dark"] .docs-sidebar-floating-toggle {
     border-color: var(--color-primary);
+    background: var(--docs-surface);
     box-shadow:
       0 0 0 1px rgba(229, 47, 47, 0.22),
       0 0 14px rgba(229, 47, 47, 0.26),
@@ -570,19 +580,26 @@ pre code {
   :root[data-theme="dark"] .docs-sidebar-floating-toggle:hover,
   :root[data-theme="dark"] .docs-sidebar-floating-toggle:focus-visible {
     border-color: var(--color-primary);
+    background: var(--docs-surface);
     box-shadow:
-      0 0 0 1px rgba(229, 47, 47, 0.34),
-      0 0 18px rgba(229, 47, 47, 0.34),
-      0 10px 22px rgba(0, 0, 0, 0.4);
+      0 0 0 1px rgba(229, 47, 47, 0.22),
+      0 0 14px rgba(229, 47, 47, 0.26),
+      0 8px 18px rgba(0, 0, 0, 0.36);
+  }
+
+  :root[data-theme="dark"] .docs-sidebar-floating-toggle:active,
+  :root[data-theme="dark"] .docs-sidebar-floating-toggle.active,
+  :root[data-theme="dark"] .docs-sidebar-floating-toggle:focus,
+  :root[data-theme="dark"] .docs-sidebar-floating-toggle:focus-visible {
+    box-shadow:
+      0 0 0 1px rgba(229, 47, 47, 0.22),
+      0 0 14px rgba(229, 47, 47, 0.26),
+      0 8px 18px rgba(0, 0, 0, 0.36);
+    outline: none;
   }
 
   .docs-sidebar-floating-toggle.docs-sidebar-open {
     background: #000;
-    color: var(--color-primary);
-  }
-
-  :root[data-theme="dark"] .docs-sidebar-floating-toggle.docs-sidebar-open {
-    background: var(--docs-surface);
     color: var(--color-primary);
   }
 

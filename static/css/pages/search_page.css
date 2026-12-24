@@ -191,7 +191,7 @@
 }
 
 .search-page .track-playlist .track-meta {
-    flex: 1 1 auto;
+    flex: 1 1 0%;
     min-width: 0;
     overflow: hidden;
 }
@@ -206,11 +206,23 @@
 
 .search-track-title-row {
     min-width: 0;
+    flex-wrap: nowrap;
 }
 
 .search-page .search-track-title {
     flex: 1 1 auto;
     min-width: 0;
+}
+
+.search-page .track-playlist .track-title,
+.search-page .track-playlist .track-title-track,
+.search-page .track-playlist .track-title-text,
+.search-page .track-playlist .track-title-text-clone {
+    white-space: nowrap !important;
+}
+
+.search-page .track-playlist .track-title-track {
+    flex-wrap: nowrap;
 }
 
 .search-track-favorite {
@@ -406,6 +418,24 @@
         order: 4;
         min-width: 0;
         margin-left: 0;
+    }
+
+    .search-page .track-playlist .track-meta {
+        padding-right: 2.6rem;
+    }
+
+    .search-page .search-track-favorite {
+        display: contents;
+    }
+
+    .search-page .favorite-icon-btn {
+        position: absolute;
+        top: 0.6rem;
+        right: 0.7rem;
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        padding: 0 !important;
     }
 }
 

@@ -725,10 +725,7 @@
 
 :root[data-theme="dark"] .ruby-breadcrumb .breadcrumb {
     border-color: rgba(255, 255, 255, 0.12);
-    background:
-        radial-gradient(120% 160% at 0% 0%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 52%),
-        radial-gradient(100% 140% at 100% 100%, color-mix(in srgb, var(--color-primary) 14%, transparent), transparent 55%),
-        linear-gradient(145deg, rgba(30, 37, 53, 0.92), rgba(21, 29, 43, 0.78));
+    background: rgba(24, 31, 44, 0.9);
     box-shadow:
         0 24px 50px -24px rgba(0, 0, 0, 0.7),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -736,7 +733,7 @@
 
 :root[data-theme="dark"] .ruby-breadcrumb .breadcrumb-item,
 :root[data-theme="dark"] .ruby-breadcrumb .breadcrumb-item a {
-    color: var(--color-text-muted);
+    color: var(--color-text-light);
 }
 
 :root[data-theme="dark"] .ruby-breadcrumb .breadcrumb-item.active {

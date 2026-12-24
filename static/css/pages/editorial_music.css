@@ -550,10 +550,9 @@
 
 :root[data-theme="dark"] .editorial-hero {
     border-color: rgba(255, 255, 255, 0.12);
-    background:
-        radial-gradient(120% 140% at 0% 0%, rgba(229, 47, 47, 0.22), transparent 48%),
-        radial-gradient(90% 120% at 100% 100%, rgba(96, 142, 255, 0.14), transparent 55%),
-        linear-gradient(145deg, rgba(30, 37, 53, 0.92), rgba(21, 29, 43, 0.78));
+    background: rgba(24, 31, 44, 0.55);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     box-shadow:
         0 30px 60px -20px rgba(0, 0, 0, 0.7),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -569,10 +568,7 @@
 
 :root[data-theme="dark"] .editorial-card {
     border-color: rgba(255, 255, 255, 0.1);
-    background:
-        radial-gradient(120% 140% at 0% 0%, rgba(229, 47, 47, 0.22), transparent 48%),
-        radial-gradient(90% 120% at 100% 100%, rgba(96, 142, 255, 0.14), transparent 55%),
-        linear-gradient(145deg, rgba(30, 37, 53, 0.92), rgba(21, 29, 43, 0.78));
+    background: rgba(24, 31, 44, 0.55);
     box-shadow: var(--shadow-card-dark);
 }
 

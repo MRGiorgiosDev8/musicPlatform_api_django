@@ -613,10 +613,9 @@
 /* Dark theme */
 :root[data-theme="dark"] .public-profile-page #public-card {
     border-color: rgba(255, 255, 255, 0.12);
-    background:
-        radial-gradient(120% 140% at 0% 0%, rgba(229, 47, 47, 0.22), transparent 48%),
-        radial-gradient(90% 120% at 100% 100%, rgba(96, 142, 255, 0.14), transparent 55%),
-        linear-gradient(145deg, rgba(30, 37, 53, 0.92), rgba(21, 29, 43, 0.78));
+    background: rgba(24, 31, 44, 0.55);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     box-shadow:
         0 30px 60px -20px rgba(0, 0, 0, 0.7),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -631,11 +630,11 @@
 }
 
 :root[data-theme="dark"] .public-profile-page .public-profile-hero__avatar {
-    border-color: rgba(255, 255, 255, 0.14);
+    border-color: #fff;
     background: #263045;
     box-shadow:
         0 10px 26px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(229, 47, 47, 0.3);
+        0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 :root[data-theme="dark"] .public-profile-page .public-profile-hero__about {
@@ -683,7 +682,7 @@
 
 :root[data-theme="dark"] .public-profile-page .public-filter-title,
 :root[data-theme="dark"] .public-filter-metric__value {
-    color: var(--color-text-light);
+    color: #fff;
 }
 
 :root[data-theme="dark"] .public-profile-page .public-filter-field .form-select {

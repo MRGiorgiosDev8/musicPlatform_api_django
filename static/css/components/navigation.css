@@ -97,7 +97,7 @@
 
 .theme-toggle-btn:hover {
     background: #ffffff;
-    border-color: rgba(229, 47, 47, 0.72);
+    border-color: rgb(230 47 47 / 0.47);
     color: var(--color-primary);
     transform: translateY(0) scale(1);
 }
@@ -172,10 +172,6 @@
     background: #1d2230;
     border-color: var(--color-primary);
     color: var(--color-primary);
-    box-shadow:
-        0 0 0 1px rgba(229, 47, 47, 0.34),
-        0 0 18px rgba(229, 47, 47, 0.34),
-        0 10px 22px rgba(0, 0, 0, 0.4);
 }
 
 @media (max-width: 991.98px) {

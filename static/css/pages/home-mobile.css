@@ -145,7 +145,7 @@
     }
 
     :root[data-theme="dark"] .home-mobile-nav .breadcrumb-item a {
-        color: var(--color-text-muted);
+        color: var(--color-text-light);
     }
 
     :root[data-theme="dark"] .home-mobile-nav .home-chips-indicator {
@@ -208,6 +208,10 @@
         border: 0;
         background: #fff;
         box-shadow: none;
+    }
+
+    :root[data-theme="dark"] .home-page .trending-showcase.home-section {
+        background: rgba(24, 31, 44, 0.55);
     }
 
     .home-page .trending-showcase.home-section::before {
@@ -284,15 +288,11 @@
     }
 
     :root[data-theme="dark"] .home-page #trending-genre-container .genre-btn,
-    :root[data-theme="dark"] .home-page #year-genre-container .genre-btn {
-        border-color: rgba(255, 255, 255, 0.1) !important;
-        background: rgba(24, 31, 44, 0.82) !important;
-    }
-
+    :root[data-theme="dark"] .home-page #year-genre-container .genre-btn,
     :root[data-theme="dark"] .home-page #trending-genre-container .genre-btn.active,
     :root[data-theme="dark"] .home-page #year-genre-container .genre-btn.active {
-        border-color: var(--color-primary) !important;
-        background: var(--color-primary) !important;
+        border: none !important;
+        background: #263045 !important;
     }
 
     /* 01. Топ артисты — горизонтальная лента-постер */
