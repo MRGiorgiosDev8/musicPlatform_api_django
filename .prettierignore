@@ -22,7 +22,6 @@ static/js/animation/track-animations.js
 static/js/animation/artist_bio_modal_close_animation.js
 static/js/animation/alert_log_animation.js
 static/js/animation/card_search_animation.js
-static/js/animation/carousel_animation.js
 static/js/animation/navbar_logo_collapse_animation.js
 static/js/animation/public_comments_animation.js
 static/js/animation/radial_reveal_animation.js

@@ -25,7 +25,6 @@ import '../animation/animation_home.ts';
 import '../animation/card_search_animation.ts';
 import '../animation/alert_log_animation.ts';
 import '../animation/auth_widget_animation.ts';
-import '../animation/carousel_animation.ts';
 import '../animation/hamburger_animation.ts';
 import '../animation/navbar_logo_collapse_animation.ts';
 import '../animation/gooey_nav.ts';

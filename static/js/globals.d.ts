@@ -39,6 +39,7 @@ interface Window {
    * Хелперы радиальной reveal-анимации (radial_reveal_animation.ts выставляет их
    * на window): обязательны как `window.*`, но могут быть не заданы в рантайме.
    */
+  animateGenreBtn: (btn: Element | null | undefined, idx?: number) => void;
   showActiveReveal: ((btn: Element | null | undefined) => void) | undefined;
   hideActiveReveal: ((btn: Element | null | undefined) => void) | undefined;
 }
@@ -47,6 +48,7 @@ interface Window {
  * Хелперы радиальной reveal-анимации (radial_reveal_animation.ts выставляет их
  * на window): utils.ts обращается к ним как к глобалам.
  */
+declare const animateGenreBtn: (btn: Element | null | undefined, idx?: number) => void;
 declare const showActiveReveal: ((btn: Element | null | undefined) => void) | undefined;
 declare const hideActiveReveal: ((btn: Element | null | undefined) => void) | undefined;
 

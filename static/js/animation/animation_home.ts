@@ -17,34 +17,24 @@ const Animations = {
     );
   },
 
-  animateHeader(): void {
-    gsap.fromTo(
-      '.popular-h2',
-      { scale: 0, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }
-    );
-  },
-
   animateHeroLine(): void {
-    if (!document.querySelector('.hero-line')) return;
+    if (!document.querySelector('.info-project .hero-line')) return;
 
     const tl = gsap.timeline();
-    document
-      .querySelectorAll<HTMLElement>('.popular-h2, .about-h2, .info-project')
-      .forEach((heading) => {
-        const line = heading.querySelector<HTMLElement>('.hero-line');
-        const text = heading.querySelector<HTMLElement>('.popular-h2-text');
-        if (!line || !text) return;
+    document.querySelectorAll<HTMLElement>('.info-project').forEach((section) => {
+      const line = section.querySelector<HTMLElement>('.hero-line');
+      const text = section.querySelector<HTMLElement>('.popular-h2-text');
+      if (!line || !text) return;
 
-        tl.to(line, { width: `${text.offsetWidth}px`, duration: 0.8, ease: 'power3.out' }, '-=0.3');
-        tl.to(line, {
-          opacity: 0.6,
-          duration: 1,
-          ease: 'sine.inOut',
-          yoyo: true,
-          repeat: -1,
-        });
+      tl.to(line, { width: `${text.offsetWidth}px`, duration: 0.8, ease: 'power3.out' }, '-=0.3');
+      tl.to(line, {
+        opacity: 0.6,
+        duration: 1,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
       });
+    });
   },
 };
 
@@ -73,7 +63,6 @@ document.addEventListener('publicPlaylists:rendered', () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  Animations.animateHeader();
   Animations.animateHeroLine();
 
   if (typeof window.IntersectionObserver === 'undefined') {

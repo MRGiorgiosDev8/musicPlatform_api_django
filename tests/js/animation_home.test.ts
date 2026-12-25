@@ -41,7 +41,7 @@ afterEach(() => {
 });
 
 describe('animation_home — оба режима загрузки', () => {
-  it('Vite-режим: с IntersectionObserver анимирует заголовок и наблюдает контейнеры', () => {
+  it('Vite-режим: с IntersectionObserver наблюдает контейнеры и анимирует карточки', () => {
     const gsapMock = createGsapMock();
     (window as any).gsap = gsapMock;
     const observed: Element[] = [];
@@ -50,10 +50,8 @@ describe('animation_home — оба режима загрузки', () => {
 
     document.dispatchEvent(new Event('DOMContentLoaded'));
 
-    // заголовок анимируется сразу (первый аргумент — строка-селектор)
-    expect(gsapMock.fromTo).toHaveBeenCalledTimes(1);
-    expect(gsapMock.fromTo.mock.calls[0][0]).toBe('.popular-h2');
-    expect(gsapMock.fromTo.mock.calls[0][1]).toEqual({ scale: 0, opacity: 0 });
+    // Без .hero-line на странице анимаций при загрузке нет
+    expect(gsapMock.fromTo).not.toHaveBeenCalled();
 
     // наблюдаются только существующие контейнеры (все три есть)
     expect(observed.map((el: Element) => (el as HTMLElement).id)).toEqual([
@@ -66,8 +64,8 @@ describe('animation_home — оба режима загрузки', () => {
     (window.IntersectionObserver as any).lastInstance.callback([
       { isIntersecting: true, target: document.getElementById('trending-container') },
     ]);
-    expect(gsapMock.fromTo).toHaveBeenCalledTimes(2);
-    expect(Array.from(gsapMock.fromTo.mock.calls[1][0])).toEqual([
+    expect(gsapMock.fromTo).toHaveBeenCalledTimes(1);
+    expect(Array.from(gsapMock.fromTo.mock.calls[0][0])).toEqual([
       document.querySelector('#trending-container .card-custom'),
     ]);
 
@@ -75,7 +73,7 @@ describe('animation_home — оба режима загрузки', () => {
     (window.IntersectionObserver as any).lastInstance.callback([
       { isIntersecting: true, target: document.getElementById('trending-container') },
     ]);
-    expect(gsapMock.fromTo).toHaveBeenCalledTimes(2);
+    expect(gsapMock.fromTo).toHaveBeenCalledTimes(1);
   });
 
   it('Vite-режим: без IntersectionObserver запускает запасную анимацию через setTimeout', () => {
@@ -87,20 +85,20 @@ describe('animation_home — оба режима загрузки', () => {
 
     document.dispatchEvent(new Event('DOMContentLoaded'));
 
-    // пока не прошло 200 мс — только заголовок
-    expect(gsapMock.fromTo).toHaveBeenCalledTimes(1);
+    // пока не прошло 200 мс — анимаций нет
+    expect(gsapMock.fromTo).not.toHaveBeenCalled();
 
     vi.advanceTimersByTime(200);
 
-    // заголовок + три fadeUp-вызова (каждый с NodeList найденных элементов)
-    expect(gsapMock.fromTo).toHaveBeenCalledTimes(4);
-    expect(Array.from(gsapMock.fromTo.mock.calls[1][0])).toEqual([
+    // три fadeUp-вызова (каждый с NodeList найденных элементов)
+    expect(gsapMock.fromTo).toHaveBeenCalledTimes(3);
+    expect(Array.from(gsapMock.fromTo.mock.calls[0][0])).toEqual([
       document.querySelector('#trending-container .card-custom'),
     ]);
-    expect(Array.from(gsapMock.fromTo.mock.calls[2][0])).toEqual([
+    expect(Array.from(gsapMock.fromTo.mock.calls[1][0])).toEqual([
       document.querySelector('#year2025-container .card-year'),
     ]);
-    expect(Array.from(gsapMock.fromTo.mock.calls[3][0])).toEqual([
+    expect(Array.from(gsapMock.fromTo.mock.calls[2][0])).toEqual([
       document.querySelector('#public-playlists-dashboard .dashboard-card'),
     ]);
   });
