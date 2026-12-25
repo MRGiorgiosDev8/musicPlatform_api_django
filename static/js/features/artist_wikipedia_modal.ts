@@ -278,9 +278,7 @@ const initArtistWikipediaModal = (): void => {
   };
 
   document.addEventListener('click', async (event) => {
-    const trigger = (event.target as Element | null)?.closest?.(
-      ARTIST_BIO_TRIGGER_SELECTOR
-    );
+    const trigger = (event.target as Element | null)?.closest?.(ARTIST_BIO_TRIGGER_SELECTOR);
     if (!trigger) return;
 
     const artistName = String((trigger as HTMLElement).dataset.artistName || '').trim();

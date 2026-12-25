@@ -44,7 +44,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const dots = particleBox.querySelectorAll<HTMLElement>('span');
-    const resetTextColor = button.closest('.auth-widget, .signup-widget') || button.matches('[data-profile-save]') ? '#fff' : '#e52f2f';
+    const resetTextColor =
+      button.closest('.auth-widget, .signup-widget') || button.matches('[data-profile-save]')
+        ? '#fff'
+        : '#e52f2f';
     let isActive = false;
     let longPressTimer: number | null = null;
     let touchPressing = false;
