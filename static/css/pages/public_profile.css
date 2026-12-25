@@ -1,9 +1,4 @@
 /* Фирменный layout публичного профиля */
-.public-profile-page {
-    max-width: 1440px;
-    padding-top: 0.25rem;
-    padding-bottom: 2.5rem;
-}
 
 /* Hero */
 .public-profile-page #public-card {
@@ -23,21 +18,6 @@
     background: var(--color-card-bg-light);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-}
-
-.public-profile-page #public-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-image: repeating-linear-gradient(
-        90deg,
-        rgba(229, 47, 47, 0.05) 0 1px,
-        transparent 1px 26px
-    );
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 60%);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 60%);
-    pointer-events: none;
 }
 
 .public-profile-hero__kicker {
@@ -76,42 +56,9 @@
     }
 }
 
-.public-profile-hero__title {
-    max-width: 100%;
-    margin: 0.28rem 0 0;
-    overflow-wrap: anywhere;
-    color: rgb(52, 52, 52);
-    font-family: var(--font-heading);
-    font-size: clamp(1.8rem, 4.4vw, 2.9rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1;
-}
-
 .public-profile-hero .hero-line {
     width: min(200px, 100%);
     margin: 0.75rem 0 0;
-}
-
-.public-profile-hero__main {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: clamp(1rem, 2vw, 1.6rem);
-    min-width: 0;
-}
-
-.public-profile-page .public-profile-hero__avatar {
-    width: clamp(112px, 12vw, 158px);
-    height: clamp(112px, 12vw, 158px);
-    margin: 0;
-    flex: 0 0 auto;
-    border: 3px solid #fff;
-    background: #fff;
-    box-shadow:
-        0 10px 26px rgba(23, 23, 23, 0.18),
-        0 0 0 1px rgba(229, 47, 47, 0.22);
 }
 
 .public-profile-page .public-profile-hero__avatar .profile-avatar-placeholder {
@@ -171,38 +118,8 @@
     box-shadow: 0 6px 16px rgba(229, 47, 47, 0.18);
 }
 
-.public-profile-page .public-profile-hero__stats {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.4rem;
-    width: auto !important;
-    max-width: 100%;
-    margin-top: 0.85rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    font-size: 0.8rem;
-}
-
 .public-profile-page .public-profile-hero__stats::-webkit-scrollbar {
     display: none;
-}
-
-.public-profile-page .public-profile-hero__stats .badge {
-    flex: 0 0 auto;
-    min-width: 0;
-    padding: 0.45rem 0.7rem;
-    border: 1px solid rgba(31, 31, 31, 0.1) !important;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.62) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    color: var(--color-text-dark) !important;
-    font-size: 0.78rem;
-    font-weight: 500;
-    line-height: 1;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
 }
 
 /* Toolbar */
@@ -282,114 +199,14 @@
     color: #fff;
 }
 
-.public-profile-page .public-filter-mobile-trigger {
-    padding: 0.5rem 0.95rem;
-    border: 1px solid rgba(229, 47, 47, 0.3);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.55);
-    color: var(--color-primary);
-    box-shadow: var(--shadow-card);
-}
-
 /* Content */
-.public-content {
-    display: grid;
-    grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(1rem, 2vw, 1.75rem);
-}
 
 .public-content__main {
     min-width: 0;
 }
 
-.public-profile-page .public-filter-card {
-    top: 104px;
-    margin: 0 !important;
-    padding: 1.1rem;
-    border: var(--border-light-white);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.4);
-    box-shadow: var(--shadow-card);
-}
-
-.public-profile-page .public-filter-title {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1rem;
-    color: var(--color-text-dark);
-    font-family: var(--font-heading);
-    font-size: 1.02rem;
-    font-weight: 600;
-}
-
 .public-filter-field {
     margin-bottom: 0.9rem;
-}
-
-.public-profile-page .public-filter-field .form-label {
-    display: block;
-    margin-bottom: 0.35rem;
-    color: var(--color-text-muted);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.public-profile-page .public-filter-field .form-select {
-    min-height: 40px;
-    border: 1px solid rgba(31, 31, 31, 0.14);
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.8);
-    color: var(--color-text-dark);
-}
-
-.public-profile-page .public-filter-reset {
-    width: 100%;
-    border-radius: 10px;
-    font-weight: 600;
-}
-
-.public-filter-metrics {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin-top: 1rem;
-}
-
-.public-filter-metric {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.65rem 0.7rem;
-    border: 1px solid rgba(229, 47, 47, 0.12);
-    border-radius: 10px;
-    background: rgba(229, 47, 47, 0.06);
-}
-
-.public-filter-metric__label {
-    color: var(--color-text-muted);
-    font-size: 0.64rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.public-filter-metric__value {
-    color: var(--color-text-dark);
-    font-family: var(--font-heading);
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.public-filter-meta {
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid rgba(31, 31, 31, 0.1);
-    color: var(--color-text-muted);
-    font-size: 0.78rem;
 }
 
 /* Tracks */
@@ -402,31 +219,9 @@
     gap: 0.75rem;
 }
 
-.public-profile-page #public-playlist-root .load-more-container {
-    width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-}
-
 .public-profile-page .track-item-playlist {
     margin-bottom: 0 !important;
     counter-increment: public-track;
-}
-
-.public-profile-page .track-playlist {
-    position: relative;
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 0.85rem;
-    width: 100%;
-    padding: 0.7rem 0.9rem;
-    overflow: hidden;
-    border: 1px solid rgba(31, 31, 31, 0.1);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.44);
-    box-shadow: 0 2px 10px rgba(23, 23, 23, 0.06);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .public-profile-page .track-playlist:hover {
@@ -446,65 +241,16 @@
     text-align: center;
 }
 
-.public-profile-page .track-playlist .track-image {
-    width: 56px;
-    height: 56px;
-    flex: 0 0 56px;
-    border-radius: 10px;
-    object-fit: cover;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
-.public-profile-page .track-playlist .track-meta {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.public-profile-page .track-playlist .track-title {
-    max-width: none;
-    margin: 0 0 0.2rem;
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    line-height: 1.25;
-}
-
 .public-profile-page .track-playlist .track-artist-label {
     display: none;
-}
-
-.public-profile-page .track-playlist .artist-bio-trigger {
-    max-width: 32ch;
-    color: var(--color-text-muted);
-    font-size: 0.84rem;
-    font-weight: 500;
 }
 
 .public-profile-page .track-playlist .artist-bio-trigger:hover {
     color: var(--color-primary);
 }
 
-.public-profile-page .track-playlist .track-player {
-    flex: 0 1 270px;
-    min-width: 200px;
-    order: 0;
-    align-self: center;
-    justify-content: flex-end;
-    margin-left: auto;
-}
-
 .public-profile-page .track-playlist .track-player audio {
     width: 100%;
-}
-
-.public-profile-page .track-playlist .no-preview-badge {
-    padding: 0.45rem 0.6rem !important;
-    border: 1px solid rgba(229, 47, 47, 0.2) !important;
-    border-radius: 8px !important;
-    background: rgba(229, 47, 47, 0.08) !important;
-    color: var(--color-text-muted) !important;
-    font-size: 0.72rem !important;
-    line-height: 1.2;
 }
 
 .public-profile-page .public-empty-alert {
@@ -541,14 +287,6 @@
     box-shadow: var(--shadow-card);
 }
 
-.public-comments-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
 .public-comments-title {
     color: var(--color-text-dark);
     font-family: var(--font-heading);
@@ -570,13 +308,6 @@
     font-size: 0.76rem;
     font-weight: 700;
     opacity: 1;
-}
-
-.public-profile-page #public-filter-panel .public-filter-reset,
-.public-profile-page #public-comments-root #public-comment-submit {
-    background-color: var(--color-primary) !important;
-    border-color: var(--color-primary) !important;
-    color: #fff !important;
 }
 
 .public-profile-page #public-comment-form {
@@ -611,15 +342,6 @@
 }
 
 /* Dark theme */
-:root[data-theme="dark"] .public-profile-page #public-card {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(24, 31, 44, 0.55);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow:
-        0 30px 60px -20px rgba(0, 0, 0, 0.7),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
 
 :root[data-theme="dark"] .public-profile-page #public-card::before {
     opacity: 0.5;
@@ -629,14 +351,6 @@
     color: var(--color-text-light);
 }
 
-:root[data-theme="dark"] .public-profile-page .public-profile-hero__avatar {
-    border-color: #fff;
-    background: #263045;
-    box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(255, 255, 255, 0.85);
-}
-
 :root[data-theme="dark"] .public-profile-page .public-profile-hero__about {
     border-color: rgba(255, 255, 255, 0.12);
     background: rgba(24, 31, 44, 0.75);
@@ -644,13 +358,6 @@
 
 :root[data-theme="dark"] .public-profile-page .public-profile-hero__about:hover {
     background: rgba(229, 47, 47, 0.16);
-}
-
-:root[data-theme="dark"] .public-profile-page .public-profile-hero__stats .badge {
-    border-color: rgba(255, 255, 255, 0.14) !important;
-    background: rgba(24, 31, 44, 0.82) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    color: var(--color-text-light) !important;
 }
 
 :root[data-theme="dark"] .public-view-switch,
@@ -674,21 +381,9 @@
     color: #fff;
 }
 
-:root[data-theme="dark"] .public-profile-page .public-filter-card {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(24, 31, 44, 0.55);
-    box-shadow: var(--shadow-card-dark);
-}
-
 :root[data-theme="dark"] .public-profile-page .public-filter-title,
 :root[data-theme="dark"] .public-filter-metric__value {
     color: #fff;
-}
-
-:root[data-theme="dark"] .public-profile-page .public-filter-field .form-select {
-    border-color: rgba(255, 255, 255, 0.16);
-    background-color: rgba(17, 23, 35, 0.6);
-    color: var(--color-text-light);
 }
 
 :root[data-theme="dark"] .public-filter-metric {
@@ -698,12 +393,6 @@
 
 :root[data-theme="dark"] .public-filter-meta {
     border-top-color: rgba(255, 255, 255, 0.12);
-}
-
-:root[data-theme="dark"] .public-profile-page .track-playlist {
-    border-color: rgba(255, 255, 255, 0.1);
-    background: rgba(24, 31, 44, 0.62);
-    box-shadow: var(--shadow-card-dark);
 }
 
 :root[data-theme="dark"] .public-profile-page .track-playlist:hover {
@@ -720,12 +409,6 @@
     color: var(--color-text-muted);
 }
 
-:root[data-theme="dark"] .public-profile-page #public-comments-root {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(24, 31, 44, 0.55);
-    box-shadow: var(--shadow-card-dark);
-}
-
 :root[data-theme="dark"] .public-comments-title {
     color: var(--color-text-light);
 }
@@ -733,12 +416,6 @@
 :root[data-theme="dark"] .public-profile-page #public-comment-form {
     border-color: rgba(255, 255, 255, 0.12) !important;
     background: rgba(17, 23, 35, 0.6) !important;
-}
-
-:root[data-theme="dark"] .public-profile-page #public-comment-text {
-    border-color: rgba(255, 255, 255, 0.16);
-    background: rgba(17, 23, 35, 0.86);
-    color: var(--color-text-light);
 }
 
 :root[data-theme="dark"] .public-profile-page #public-comment-text:focus {
@@ -777,8 +454,7 @@
         flex-wrap: wrap;
     }
 
-    .public-profile-hero__like,
-    .public-profile-page .public-profile-hero__stats {
+    .public-profile-hero__like {
         justify-content: flex-start;
     }
 
@@ -796,15 +472,12 @@
     .public-profile-page #public-card {
         --public-hero-radius: 22px;
         padding: 1.15rem;
-        border: 3px solid #fff;
-        border-radius: var(--public-hero-radius);
         background: #fff;
     }
 
     .public-profile-hero__main {
         flex-direction: column;
         flex-wrap: nowrap;
-        align-items: center;
         gap: 0.75rem;
         padding-top: 2.45rem;
     }
@@ -843,14 +516,11 @@
 
     .public-profile-page .public-profile-hero__stats {
         order: 5;
-        justify-content: flex-start;
         gap: 0.35rem;
         width: 100% !important;
-        max-width: 100%;
         min-width: 0;
         margin-inline: 0;
         padding: 0.1rem 0.15rem 0.15rem;
-        overflow-x: auto;
         overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior-x: contain;
@@ -874,7 +544,6 @@
 
     .public-profile-page .track-playlist::before {
         flex-basis: 1.5rem;
-        align-self: center;
     }
 
     .public-profile-page .track-playlist .track-player {

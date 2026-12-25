@@ -1,42 +1,9 @@
-.nav-link {
-    transition: all 0.2s ease-in-out;
-}
-
-.custom-button {
-    transition: all 0.2s ease;
-}
-
-.btn-clear-search {
-    transition: all 0.2s ease;
-}
-
-.carousel-wrapper .scroll-left,
-.carousel-wrapper .scroll-right {
-    transition: opacity 0.2s;
-}
-
-.genre-btn .genre-btn-reveal {
-    transform-origin: center center;
-    transform: scale(0);
-}
-
-.input-search:-webkit-autofill,
-.input-search:-webkit-autofill:hover,
-.input-search:-webkit-autofill:focus,
-.input-search:-webkit-autofill:active {
-    transition: background-color 5000s ease-in-out 0s;
-}
-
 .pre-animation {
     opacity: 0;
 }
 
 .ruby-breadcrumb.pre-animation {
     animation: breadcrumb-fade-in 0.5s ease-out 0.12s both;
-}
-
-.public-track-view-switch.pre-animation {
-    animation: public-switch-fade-in 0.42s ease-out 0.1s both;
 }
 
 @keyframes breadcrumb-fade-in {
@@ -50,25 +17,8 @@
     }
 }
 
-@keyframes public-switch-fade-in {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .ruby-breadcrumb.pre-animation {
-        animation: none;
-        opacity: 1;
-        transform: none;
-    }
-
-    .public-track-view-switch.pre-animation {
         animation: none;
         opacity: 1;
         transform: none;

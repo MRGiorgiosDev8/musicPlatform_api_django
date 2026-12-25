@@ -27,21 +27,6 @@
     -webkit-backdrop-filter: blur(18px);
 }
 
-.trending-showcase::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-image: repeating-linear-gradient(
-        90deg,
-        rgba(229, 47, 47, 0.05) 0 1px,
-        transparent 1px 26px
-    );
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 60%);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 60%);
-    pointer-events: none;
-}
-
 .trending-showcase-head {
     position: relative;
     z-index: 1;
@@ -113,29 +98,6 @@
 .trending-subtitle + .hero-line {
     width: min(180px, 60%);
     margin: 0.75rem auto 0;
-}
-
-.trending-live-pill {
-    position: absolute;
-    top: 0;
-    right: 0;
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.5rem 0.9rem;
-    border: 1px solid rgba(229, 47, 47, 0.24);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.62);
-    color: var(--color-primary);
-    font-size: 0.78rem;
-    font-weight: 600;
-    white-space: nowrap;
-    box-shadow: 0 6px 16px rgba(229, 47, 47, 0.12);
-}
-
-.trending-live-pill .bi {
-    font-size: 0.9rem;
 }
 
 .trending-toolbar {
@@ -256,16 +218,6 @@
     aspect-ratio: 1 / 1;
     overflow: hidden;
     background: var(--color-primary-dark);
-}
-
-.trending-card-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.45));
-    pointer-events: none;
-    transition: opacity 0.3s ease;
 }
 
 .trending-card-media:hover::after {
@@ -415,16 +367,6 @@
     background: var(--color-primary-dark);
 }
 
-#year2025-container .year-track-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.45));
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-
 #year2025-container .year-track-media:hover::after {
     opacity: 0;
 }
@@ -557,38 +499,6 @@
 }
 
 /* Стеклянная панель быстрой навигации */
-.home-anchor-nav {
-    margin-bottom: 0;
-}
-
-.home-anchor-nav .breadcrumb {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    width: auto;
-    margin-bottom: 0;
-    padding: 0.65rem 1rem;
-    border-radius: 999px;
-}
-
-.home-anchor-nav .breadcrumb::before {
-    border-radius: inherit;
-    opacity: 0.6;
-}
-
-.home-anchor-nav .breadcrumb-item a {
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    transition:
-        color 0.2s ease,
-        background-color 0.2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .home-anchor-nav .breadcrumb-item a:hover {
-        background: rgba(229, 47, 47, 0.1);
-    }
-}
 
 .trending-releases {
     display: flex;
@@ -704,15 +614,6 @@
 }
 
 /* Тёмная тема */
-:root[data-theme="dark"] .trending-showcase {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(24, 31, 44, 0.55);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow:
-        0 30px 60px -20px rgba(0, 0, 0, 0.7),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
 
 :root[data-theme="dark"] .trending-showcase::before {
     opacity: 0.5;
@@ -720,11 +621,6 @@
 
 :root[data-theme="dark"] .trending-title {
     color: var(--color-text-light);
-}
-
-:root[data-theme="dark"] .trending-live-pill {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(24, 31, 44, 0.75);
 }
 
 :root[data-theme="dark"] #trending-genre-container .genre-btn,
@@ -757,7 +653,6 @@
 :root[data-theme="dark"] #public-playlists-dashboard .dashboard-card {
     border-color: rgba(255, 255, 255, 0.1);
     background: linear-gradient(155deg, rgba(38, 47, 66, 0.92), rgba(24, 31, 44, 0.86));
-    box-shadow: var(--shadow-card-dark) !important;
 }
 
 :root[data-theme="dark"] .info-project .info-project-heading {
@@ -821,11 +716,6 @@
         align-items: center;
     }
 
-    .trending-live-pill {
-        position: static;
-        margin: 0 auto;
-    }
-
     .trending-subtitle {
         font-size: 0.88rem;
     }
@@ -864,11 +754,6 @@
 
     .home-poster-frame .home-poster-image {
         border-radius: 14px;
-    }
-
-    .home-anchor-nav .breadcrumb {
-        padding: 0.6rem 0.8rem;
-        border-radius: 999px;
     }
 }
 

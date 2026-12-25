@@ -189,7 +189,6 @@
     .premium-nav-shell .nav-link:hover,
     .premium-nav-shell .nav-link:focus {
         color: #ffffff;
-        transform: none;
     }
 
     .premium-nav-shell .nav-link.is-active,

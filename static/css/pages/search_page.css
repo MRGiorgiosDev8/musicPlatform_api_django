@@ -1,9 +1,4 @@
 /* Layout страницы поиска */
-.search-page {
-    max-width: 1440px;
-    padding-top: 0.25rem;
-    padding-bottom: 2.5rem;
-}
 
 .search-toolbar {
     position: relative;
@@ -21,22 +16,6 @@
     position: absolute;
     top: 0;
     right: 0;
-}
-
-.search-page .playlist-filter-mobile-trigger {
-    padding: 0.5rem 0.95rem;
-    border: 1px solid rgba(229, 47, 47, 0.3);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.55);
-    color: var(--color-primary);
-    box-shadow: var(--shadow-card);
-}
-
-.search-content {
-    display: grid;
-    grid-template-columns: minmax(240px, 290px) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(1rem, 2vw, 1.75rem);
 }
 
 .search-content:has(#search-filter-panel.is-search-hidden) {
@@ -60,46 +39,8 @@
     padding: 0;
 }
 
-.search-page .search-filter-card {
-    top: 104px;
-    margin: 0 !important;
-    padding: 1.1rem;
-    border: var(--border-light-white);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.4);
-    box-shadow: var(--shadow-card);
-}
-
-.search-page .playlist-filter-title {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1rem;
-    color: var(--color-text-dark);
-    font-family: var(--font-heading);
-    font-size: 1.02rem;
-    font-weight: 600;
-}
-
 .search-filter-field {
     margin-bottom: 0.9rem;
-}
-
-.search-page .search-filter-field .form-label {
-    display: block;
-    margin-bottom: 0.35rem;
-    color: var(--color-text-muted);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.search-page .search-filter-field .form-select {
-    min-height: 40px;
-    border: 1px solid rgba(31, 31, 31, 0.14);
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.8);
-    color: var(--color-text-dark);
 }
 
 .search-page #search-filter-panel .search-filter-reset {
@@ -181,15 +122,6 @@
     text-align: center;
 }
 
-.search-page .track-playlist .track-image {
-    width: 56px;
-    height: 56px;
-    flex: 0 0 56px;
-    border-radius: 10px;
-    object-fit: cover;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
 .search-page .track-playlist .track-meta {
     flex: 1 1 0%;
     min-width: 0;
@@ -234,13 +166,6 @@
     display: none;
 }
 
-.search-page .track-playlist .artist-bio-trigger {
-    max-width: 32ch;
-    color: var(--color-text-muted);
-    font-size: 0.84rem;
-    font-weight: 500;
-}
-
 .search-page .track-playlist .artist-bio-trigger:hover {
     color: var(--color-primary);
 }
@@ -258,27 +183,8 @@
     line-height: 1.2;
 }
 
-.search-page .track-playlist .track-player {
-    flex: 0 1 270px;
-    min-width: 200px;
-    order: 0;
-    align-self: center;
-    justify-content: flex-end;
-    margin-left: auto;
-}
-
 .search-page .track-playlist .track-player audio {
     width: 100%;
-}
-
-.search-page .track-playlist .no-preview-badge {
-    padding: 0.45rem 0.6rem !important;
-    border: 1px solid rgba(229, 47, 47, 0.2) !important;
-    border-radius: 8px !important;
-    background: rgba(229, 47, 47, 0.08) !important;
-    color: var(--color-text-muted) !important;
-    font-size: 0.72rem !important;
-    line-height: 1.2;
 }
 
 .search-page .search-group-title {
@@ -304,32 +210,8 @@
     background: rgba(24, 31, 44, 0.7);
 }
 
-:root[data-theme="dark"] .search-page .search-filter-card {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(24, 31, 44, 0.55);
-    box-shadow: var(--shadow-card-dark);
-}
-
 :root[data-theme="dark"] .search-page .playlist-filter-title {
     color: var(--color-text-light);
-}
-
-:root[data-theme="dark"] .search-page .search-filter-field .form-select {
-    border-color: rgba(255, 255, 255, 0.16);
-    background-color: rgba(17, 23, 35, 0.6);
-    color: var(--color-text-light);
-}
-
-:root[data-theme="dark"] .search-page .search-results-summary {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(24, 31, 44, 0.55);
-    box-shadow: var(--shadow-card-dark);
-}
-
-:root[data-theme="dark"] .search-page .track-playlist {
-    border-color: rgba(255, 255, 255, 0.1);
-    background: rgba(24, 31, 44, 0.62);
-    box-shadow: var(--shadow-card-dark);
 }
 
 :root[data-theme="dark"] .search-page .track-playlist:hover {
@@ -385,7 +267,6 @@
     }
 
     .search-toolbar {
-        justify-content: center;
         margin-bottom: 1rem;
     }
 
@@ -410,7 +291,6 @@
 
     .search-page .track-playlist::before {
         flex-basis: 1.5rem;
-        align-self: center;
     }
 
     .search-page .track-playlist .track-player {

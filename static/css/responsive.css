@@ -1,16 +1,8 @@
 @media (max-width: 575.98px) {
-    body {
-        background-attachment: scroll;
-    }
-
     .custom-navbar,
     .footer-nav {
         border: none;
         border-radius: 0;
-    }
-
-    .form-search {
-        margin-bottom: 16px;
     }
 
     .logo-text {
@@ -25,10 +17,6 @@
         margin-top: -3vh;
         border: none;
         border-radius: 0;
-    }
-
-    .box-info p {
-        font-size: 1.1em;
     }
 
     .django_span,
@@ -48,11 +36,6 @@
 
     .small-icon {
         font-size: 1.7rem;
-    }
-
-    .container-small {
-        max-width: 100%;
-        padding: 0;
     }
 
     .search-results-col {
@@ -78,17 +61,15 @@
 
 }
 
-@media (min-width: 576px) and (max-width: 767.98px) {
+@media (max-width: 767.98px) {
     body {
-        background-attachment: scroll
+        background-attachment: scroll;
     }
 
     .form-search {
         margin-bottom: 16px;
     }
-}
 
-@media (max-width: 767.98px) {
     .container,
     .container-fluid,
     .container-sm,
@@ -96,8 +77,7 @@
     .container-lg,
     .container-xl,
     .container-xxl,
-    .container-wide,
-    .container-small {
+    .container-wide {
         padding-left: 0 !important;
         padding-right: 0 !important;
     }
@@ -127,8 +107,7 @@
 (width: 1113px) and (height: 744px),
 (width: 744px) and (height: 1113px) {
 
-    .hide-ipad-pro,
-    .hide-ipad-mini {
+    .hide-ipad-pro {
         display: none !important;
     }
 }

@@ -19,14 +19,6 @@
     padding: 2.1rem 1.9rem;
 }
 
-.auth-title {
-    font-weight: 300;
-    letter-spacing: 0.04em;
-    color: #1f1f1f;
-    text-align: center;
-    margin-bottom: 1.25rem;
-}
-
 .auth-link {
     color: #ff6373 !important;
 }
@@ -55,22 +47,6 @@
     box-shadow: 0 1px 0 0 rgba(224, 17, 17, 0.62);
 }
 
-.btn-ruby-solid {
-    background: var(--color-primary-dark) !important;
-    border: 1px solid #e0115f;
-    color: #fff;
-    border-radius: 7px !important;
-    padding: 0.58rem 1.3rem;
-    transition: all 0.2s ease;
-}
-
-.btn-ruby-solid:hover,
-.btn-ruby-solid:focus {
-    background: var(--color-primary) !important;
-    border-color: white !important;
-    color: #fff;
-}
-
 
 .signup-widget {
     width: min(540px, 100%);
@@ -89,7 +65,7 @@
     margin-bottom: 0.75rem;
 }
 
-.signup-title, .login-title, .profile-title {
+.signup-title, .login-title {
     font-weight: 300;
     letter-spacing: 0.04em;
     color: #1f1f1f;
@@ -117,11 +93,6 @@
 :root[data-theme="dark"] .signup-widget {
     background: rgba(24, 31, 44, 0.55);
     box-shadow: var(--shadow-card-dark);
-}
-
-:root[data-theme="dark"] .btn-ruby-solid:hover,
-:root[data-theme="dark"] .btn-ruby-solid:focus {
-    border-color: rgba(229, 47, 47, 0.72) !important;
 }
 
 /* Скругление полей в тёмной теме */

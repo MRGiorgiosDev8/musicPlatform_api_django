@@ -1,31 +1,3 @@
-.profile-page {
-    min-height: 90vh;
-    margin: 0 auto;
-    font-family: var(--font-main);
-    padding-top: 1.4rem;
-}
-
-.profile-main-title {
-    font-weight: 300;
-    letter-spacing: 0.04em;
-    color: #1f1f1f;
-    margin-bottom: 2rem;
-}
-
-
-.profile-grid {
-    display: grid;
-    grid-template-columns: minmax(240px, 320px) 1fr;
-    gap: 2.2rem;
-    align-items: start;
-    margin-bottom: 2.2rem;
-}
-
-.profile-right-stack {
-    display: grid;
-    gap: 2.2rem;
-}
-
 .profile-widget {
     position: relative;
     border: 1px solid rgba(31, 31, 31, 0.08);
@@ -89,7 +61,6 @@
 }
 
 .profile-avatar-edit,
-.btn-ruby-profile,
 .profile-public-link {
     min-height: 52px;
     padding: 0 14px;
@@ -122,25 +93,9 @@
     border-radius: 17px;
 }
 
-.btn-ruby-profile {
-    gap: 8px;
-}
-
-.btn-ruby-profile i {
-    font-size: 1.2rem;
-    line-height: 1;
-    color: rgba(255, 13, 0, 0.85);
-}
-
 .profile-avatar-edit:hover,
-.btn-ruby-profile:hover,
 .profile-public-link:hover {
     transform: translateY(-1px);
-    background: #ffffff;
-}
-
-.profile-avatar-edit:hover,
-.profile-public-link:hover {
     background: #ffffff;
     box-shadow:
         0 0 18px rgba(255, 255, 255, 0.95),
@@ -376,16 +331,6 @@
 
 :root[data-theme="dark"] .account-profile-page .js-like-notification-item {
     color: var(--color-text-light);
-}
-
-.profile-actions-layer {
-    background: var(--color-card-bg-light);
-    border: none;
-    border-radius: var(--border-radius-small);
-    box-shadow: var(--shadow-card);
-    padding: 1rem 1.1rem;
-    width: fit-content;
-    margin-left: auto;
 }
 
 .label-profile {
@@ -934,12 +879,6 @@ body.public-comment-modal-open {
     border-color: rgba(229, 47, 47, 0.72) !important;
 }
 
-:root[data-theme="dark"] #public-comment-text {
-    background: rgba(17, 23, 35, 0.86);
-    color: var(--color-text-light);
-    border-color: rgba(255, 255, 255, 0.16);
-}
-
 :root[data-theme="dark"] #public-comment-text::placeholder {
     color: var(--color-text-muted);
 }
@@ -1245,8 +1184,19 @@ body.public-comment-modal-open {
 }
 
 #publicUserInfoModal .public-user-info-bio,
-#publicUserInfoModal .public-user-info-grid .public-user-info-line {
+#publicUserInfoModal .public-user-info-grid .public-user-info-line,
+#publicUserInfoModal .public-user-info-grid .public-user-info-bio {
     border-radius: 10px;
+}
+
+#publicUserInfoModal .public-user-info-grid .public-user-info-line {
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+#publicUserInfoModal .public-user-info-grid .public-user-info-bio {
+    background: rgba(229, 47, 47, 0.06);
+    border: 1px solid rgba(229, 47, 47, 0.16);
 }
 
 @media (min-width: 768px) {
@@ -1260,8 +1210,6 @@ body.public-comment-modal-open {
 
     #publicUserInfoModal .public-user-info-bio {
         padding: 0.9rem 1rem;
-        background: rgba(229, 47, 47, 0.06);
-        border: 1px solid rgba(229, 47, 47, 0.16);
         border-left: 3px solid rgba(229, 47, 47, 0.72);
         border-right: 3px solid rgba(229, 47, 47, 0.72);
     }
@@ -1273,13 +1221,6 @@ body.public-comment-modal-open {
 
     #publicUserInfoModal .public-user-info-grid .public-user-info-line {
         padding: 0.75rem 0.85rem;
-        background: rgba(0, 0, 0, 0.03);
-        border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    #publicUserInfoModal .public-user-info-grid .public-user-info-bio {
-        background: rgba(229, 47, 47, 0.06);
-        border: 1px solid rgba(229, 47, 47, 0.16);
     }
 }
 
@@ -1296,13 +1237,6 @@ body.public-comment-modal-open {
     #publicUserInfoModal .public-user-info-grid .public-user-info-line {
         padding: 0.62rem 0.72rem;
         border-radius: 9px;
-        background: rgba(0, 0, 0, 0.03);
-        border: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    #publicUserInfoModal .public-user-info-grid .public-user-info-bio {
-        background: rgba(229, 47, 47, 0.06);
-        border: 1px solid rgba(229, 47, 47, 0.16);
     }
 
     #publicUserInfoModal .public-user-info-grid .public-user-info-line .small,
@@ -1349,21 +1283,6 @@ body.public-comment-modal-open {
     }
 }
 
-.public-track-audio {
-    filter: sepia(1) saturate(2) hue-rotate(320deg);
-}
-
-@media (max-width: 991.98px) {
-    .profile-grid {
-        grid-template-columns: 1fr;
-        gap: 1.4rem;
-    }
-
-    .profile-right-stack {
-        gap: 1.4rem;
-    }
-}
-
 @media (max-width: 575.98px) {
     .public-profile-container {
         max-width: 100% !important;
@@ -1374,11 +1293,6 @@ body.public-comment-modal-open {
     .public-profile-container > :not(#public-card) {
         padding-left: 0.11rem;
         padding-right: 0.11rem;
-    }
-
-    .public-profile-container .public-layout {
-        margin-left: 0;
-        margin-right: 0;
     }
 
     .public-profile-container #blcok-avatar {
@@ -1396,31 +1310,8 @@ body.public-comment-modal-open {
         border-right: 0;
     }
 
-    .profile-grid {
-        grid-template-columns: 1fr;
-        gap: 1.4rem;
-    }
-
-    .profile-right-stack {
-        gap: 1.4rem;
-    }
-
     .public-profile-stats-mobile .badge {
         font-size: 0.88rem;
-    }
-
-    .public-header-layout {
-        flex-direction: column;
-        align-items: stretch !important;
-    }
-
-    .public-header-layout > :first-child {
-        width: 100%;
-    }
-
-    .public-like-wrap {
-        width: 100%;
-        justify-content: flex-end;
     }
 
     #public-comments-root {
@@ -1442,8 +1333,6 @@ body.public-comment-modal-open {
 
     .public-comment-item {
         padding: 0.58rem 0.62rem;
-        width: 100%;
-        max-width: 100%;
         min-width: 0;
         align-self: stretch;
         display: block;
@@ -1461,7 +1350,6 @@ body.public-comment-modal-open {
     }
 
     .public-comment-author-row {
-        min-width: 0;
         flex: 1 1 auto;
     }
 
@@ -1477,9 +1365,7 @@ body.public-comment-modal-open {
         display: flex;
         flex-basis: 100%;
         margin-top: 0.5rem;
-        margin-bottom: 0.25rem;
         width: 100%;
-        justify-content: flex-end;
     }
 
     .public-comment-time {
@@ -1509,10 +1395,6 @@ body.public-comment-modal-open {
         border-radius: 16px;
         z-index: 1200;
         transform-origin: bottom center;
-    }
-
-    .public-comment-emoji-picker.is-open {
-        transform: translateY(0) scale(1);
     }
 }
 
@@ -1707,11 +1589,6 @@ body.public-comment-modal-open {
         padding: 1.65rem 1.8rem;
     }
 
-    .account-profile-page .profile-widget > .bi,
-    .account-profile-page .profile-widget > .d-flex > .bi {
-        color: var(--color-primary) !important;
-    }
-
     .account-profile-page .profile-widget > .bi {
         margin-right: 0.55rem;
         vertical-align: middle;
@@ -1777,21 +1654,6 @@ body.public-comment-modal-open {
         margin: 0;
     }
 
-    .account-profile-page .btn-ruby-profile {
-        min-height: 48px;
-        padding-inline: 1.5rem;
-        border-color: var(--color-primary);
-        background: var(--color-primary);
-        color: #fff !important;
-        box-shadow: 0 8px 18px rgba(229, 47, 47, 0.18);
-    }
-
-    .account-profile-page .btn-ruby-profile:hover {
-        background: var(--color-link-hover);
-        color: #fff !important;
-        box-shadow: 0 10px 22px rgba(229, 47, 47, 0.24);
-    }
-
     .account-profile-page .profile-avatar-edit-text {
         color: var(--color-text-dark) !important;
     }
@@ -1819,14 +1681,6 @@ body.public-comment-modal-open {
     :root[data-theme="dark"] .account-profile-page .profile-widget {
         border-color: rgba(255, 255, 255, 0.12);
         box-shadow: var(--shadow-card-dark);
-    }
-
-    :root[data-theme="dark"] .account-profile-page .profile-widget .form-control,
-    :root[data-theme="dark"] .account-profile-page .profile-widget .form-select,
-    :root[data-theme="dark"] .account-profile-page .profile-widget .form-check {
-        border-color: rgba(255, 255, 255, 0.16);
-        background: rgba(17, 23, 35, 0.34);
-        color: var(--color-text-light);
     }
 }
 

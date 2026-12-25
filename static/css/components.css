@@ -2,6 +2,7 @@
     background-color: #c43636ed;
     color: #fff;
     padding: 3px 8px;
+    transition: all 0.2s ease;
 }
 
 .custom-button:hover {
@@ -151,10 +152,6 @@
     cursor: pointer;
 }
 
-.track-item-wrapper {
-    margin: 40px 0 4px 0;
-}
-
 .search-results-summary {
     padding: 0.45rem 0.75rem;
     border-radius: 10px;
@@ -300,16 +297,6 @@
     border-radius: 2px;
 }
 
-.box-info {
-    padding: 18px 18px 18px 18px;
-}
-
-.box-info p {
-    font-size: 1.2em;
-    font-weight: 300;
-    color: rgb(0, 0, 0);
-}
-
 .django_span,
 .rest_span {
     font-weight: 400;
@@ -422,12 +409,6 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     vertical-align: bottom;
-}
-
-.liquid-spinner-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .liquid-spinner {
@@ -635,40 +616,9 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 12h3v9h5v-6h4v6h5v-9h3z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.ruby-breadcrumb.home-anchor-nav .breadcrumb {
-    --bs-breadcrumb-divider: "|";
-}
-
-.ruby-breadcrumb.home-anchor-nav .breadcrumb-item:first-child a::before {
-    display: none;
-}
-
-.ruby-breadcrumb.home-anchor-nav .breadcrumb-item + .breadcrumb-item::before {
-    content: "|";
-    float: none;
-    display: inline-block;
-    width: auto;
-    height: auto;
-    margin: 0 0.6rem;
-    padding: 0;
-    border: 0;
-    transform: none;
-    line-height: 1;
-}
-
 @media (hover: hover) and (pointer: fine) {
     .ruby-breadcrumb .breadcrumb-item a:hover {
         color: var(--color-primary);
-    }
-}
-
-.ruby-breadcrumb.search-breadcrumb-center {
-    text-align: left;
-}
-
-@media (max-width: 767.98px) {
-    .ruby-breadcrumb.search-breadcrumb-center {
-        text-align: center;
     }
 }
 
@@ -742,10 +692,6 @@
 
 :root[data-theme="dark"] .ruby-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
     border-color: rgba(255, 255, 255, 0.3);
-}
-
-:root[data-theme="dark"] .ruby-breadcrumb.home-anchor-nav .breadcrumb-item + .breadcrumb-item::before {
-    border-color: transparent;
 }
 
 .search-autocomplete {

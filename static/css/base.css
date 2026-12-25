@@ -98,18 +98,8 @@ body {
     display: none;
 }
 
-.btn-close {
-    outline: none !important;
-    box-shadow: none !important;
-    border: none !important;
-}
-
-.btn-close:focus {
-    outline: none !important;
-    box-shadow: none !important;
-    border: none !important;
-}
-
+.btn-close,
+.btn-close:focus,
 .btn-close:hover {
     outline: none !important;
     box-shadow: none !important;
@@ -272,7 +262,6 @@ body {
 :root[data-theme="dark"] .track-item,
 :root[data-theme="dark"] .track-playlist,
 :root[data-theme="dark"] .profile-widget,
-:root[data-theme="dark"] .profile-actions-layer,
 :root[data-theme="dark"] .playlist-filter-card,
 :root[data-theme="dark"] .public-filter-card,
 :root[data-theme="dark"] .search-results-summary,
@@ -377,8 +366,7 @@ body {
     color: var(--color-text-light);
 }
 
-:root[data-theme="dark"] #year2025-container .year-track-meta .year-track-artist>span,
-:root[data-theme="dark"] #year2025-container .year-track-meta .year-track-popularity {
+:root[data-theme="dark"] #year2025-container .year-track-meta .year-track-artist>span {
     color: var(--color-text-muted) !important;
 }
 
@@ -395,8 +383,6 @@ body {
 :root[data-theme="dark"] .profile-avatar-edit i,
 :root[data-theme="dark"] .profile-avatar-edit-text,
 :root[data-theme="dark"] .profile-public-link,
-:root[data-theme="dark"] .btn-ruby-profile,
-:root[data-theme="dark"] .btn-ruby-profile i,
 :root[data-theme="dark"] .profile-public-link i,
 :root[data-theme="dark"] .profile-public-link .profile-avatar-edit-text {
     color: var(--color-text-light) !important;
@@ -409,15 +395,13 @@ body {
 
 :root[data-theme="dark"] .avatar-actions-item:hover,
 :root[data-theme="dark"] .profile-avatar-edit:hover,
-:root[data-theme="dark"] .profile-public-link:hover,
-:root[data-theme="dark"] .btn-ruby-profile:hover {
+:root[data-theme="dark"] .profile-public-link:hover {
     color: #ffffff !important;
     filter: brightness(1.18);
 }
 
 :root[data-theme="dark"] .profile-avatar-edit:hover,
-:root[data-theme="dark"] .profile-public-link:hover,
-:root[data-theme="dark"] .btn-ruby-profile:hover {
+:root[data-theme="dark"] .profile-public-link:hover {
     background: rgba(255, 255, 255, 0.12);
 }
 
@@ -617,7 +601,6 @@ body {
     :root[data-theme="dark"] body {
         background-color: #33394a;
         background-image: none;
-        color: var(--color-text-dark);
     }
 
     :root[data-theme="dark"] #publicUserInfoModal .public-user-info-grid .public-user-info-bio {

@@ -218,11 +218,6 @@
         display: none;
     }
 
-    /* Hero-блок «О проекте» на мобильных — белый фон (только светлая тема) */
-    :root:not([data-theme="dark"]) .home-page .info-project.trending-showcase {
-        background: #fff;
-    }
-
     .home-page .home-section .trending-showcase-head {
         display: block;
         margin-bottom: 0.8rem;
