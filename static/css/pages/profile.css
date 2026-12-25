@@ -45,6 +45,7 @@
     font-weight: 400;
     display: inline-block;
     font-size: 1.03rem;
+    line-height: 1.2;
     letter-spacing: 0.02em;
     margin-bottom: 1.3rem;
     border-radius: 7px;
@@ -54,6 +55,11 @@
 .account-profile-page .profile-widget > .bi,
 .account-profile-page .profile-widget > .d-flex > .bi {
     color: var(--color-primary) !important;
+    flex: 0 0 auto;
+}
+
+.account-profile-page .profile-widget > .d-flex > .bi {
+    line-height: 1;
 }
 
 .profile-avatar-wrap {
@@ -455,24 +461,33 @@
 }
 
 .public-comment-author-avatar {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 2px solid #fff;
+    background: var(--color-primary-dark);
+    box-shadow:
+        0 4px 10px rgba(23, 23, 23, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 .public-comment-author-fallback {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-primary);
-    background: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #fff;
+    background: var(--color-primary-dark);
+    border: 2px solid #fff;
+    box-shadow:
+        0 4px 10px rgba(23, 23, 23, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.85);
     font-size: 0.88rem;
+    flex: 0 0 28px;
+    overflow: hidden;
 }
 
 .public-comment-time {
@@ -663,17 +678,20 @@
 }
 
 .public-comment-liker-avatar-wrap {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: var(--shadow-card);
-    color: var(--color-primary);
-    flex: 0 0 22px;
+    background: var(--color-primary-dark);
+    border: 2px solid #fff;
+    box-shadow:
+        0 4px 10px rgba(23, 23, 23, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.85);
+    color: #fff;
+    overflow: hidden;
+    flex: 0 0 24px;
 }
 
 .public-comment-liker-avatar {
@@ -681,7 +699,7 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: var(--shadow-card);
+    display: block;
 }
 
 .public-comment-liker-name {
@@ -971,13 +989,20 @@ body.public-comment-modal-open {
 }
 
 :root[data-theme="dark"] .public-comment-author-avatar {
-    border-color: rgba(255, 255, 255, 0.14);
+    border-color: #fff;
+    background: var(--color-primary-dark);
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 :root[data-theme="dark"] .public-comment-author-fallback {
-    background: #fff;
-    border-color: rgba(255, 255, 255, 0.12);
-    color: var(--color-primary);
+    background: var(--color-primary-dark);
+    border-color: #fff;
+    color: #fff;
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 :root[data-theme="dark"] .public-comment-replies {
@@ -987,7 +1012,20 @@ body.public-comment-modal-open {
 :root[data-theme="dark"] .public-comment-reply-meta {
     background: rgba(229, 47, 47, 0.11);
     border-color: rgba(229, 47, 47, 0.42);
-    color: var(--color-text-muted);
+    color: #fff;
+}
+
+:root[data-theme="dark"] #public-comments-root .public-comment-reply-meta .btn,
+:root[data-theme="dark"] #public-comments-root .public-comment-item .btn:not([data-comment-like]) {
+    color: #fff !important;
+    font-weight: 500;
+    background-color: rgba(211, 63, 63, 0.12) !important;
+    border-color: rgba(200, 12, 12, 0.23);
+}
+
+:root[data-theme="dark"] #public-comments-root .public-comment-reply-meta .btn:hover,
+:root[data-theme="dark"] #public-comments-root .public-comment-item .btn:not([data-comment-like]):hover {
+    background-color: rgba(211, 63, 63, 0.22) !important;
 }
 
 :root[data-theme="dark"] .public-comment-likers-popover {
@@ -1021,8 +1059,12 @@ body.public-comment-modal-open {
 }
 
 :root[data-theme="dark"] .public-comment-liker-avatar-wrap {
-    background: #fff;
-    border-color: rgba(0, 0, 0, 0.1);
+    background: var(--color-primary-dark);
+    border-color: #fff;
+    color: #fff;
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 :root[data-theme="dark"] .public-comment-likers-modal-dialog {
