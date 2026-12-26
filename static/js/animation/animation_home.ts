@@ -1,3 +1,18 @@
+const getHeroLineTargetWidth = (line: HTMLElement): number => {
+  let node = line.previousElementSibling as HTMLElement | null;
+  while (node) {
+    if (node.matches('h1, h2, h3, h4, .popular-h2-text, [class*="title"]')) {
+      const textEl = node.querySelector<HTMLElement>('.popular-h2-text') ?? node;
+      const range = document.createRange();
+      range.selectNodeContents(textEl);
+      const width = Math.ceil(range.getBoundingClientRect().width);
+      if (width > 0) return width;
+    }
+    node = node.previousElementSibling as HTMLElement | null;
+  }
+  return 0;
+};
+
 const Animations = {
   fadeUp(selector: string): void {
     const elements = document.querySelectorAll(selector);
@@ -18,15 +33,14 @@ const Animations = {
   },
 
   animateHeroLine(): void {
-    if (!document.querySelector('.info-project .hero-line')) return;
+    document.querySelectorAll<HTMLElement>('.hero-line').forEach((line) => {
+      const width = getHeroLineTargetWidth(line);
+      if (!width) return;
 
-    const tl = gsap.timeline();
-    document.querySelectorAll<HTMLElement>('.info-project').forEach((section) => {
-      const line = section.querySelector<HTMLElement>('.hero-line');
-      const text = section.querySelector<HTMLElement>('.popular-h2-text');
-      if (!line || !text) return;
+      gsap.set(line, { width: 0 });
+      const tl = gsap.timeline();
 
-      tl.to(line, { width: `${text.offsetWidth}px`, duration: 0.8, ease: 'power3.out' }, '-=0.3');
+      tl.to(line, { width, duration: 0.8, ease: 'power3.out' });
       tl.to(line, {
         opacity: 0.6,
         duration: 1,

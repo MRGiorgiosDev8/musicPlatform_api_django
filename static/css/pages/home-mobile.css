@@ -201,13 +201,14 @@
         -webkit-backdrop-filter: none;
     }
 
-    /* Белый фон блоков на мобильных без рамок и теней (только светлая тема) */
-    :root:not([data-theme="dark"]) .home-page#popular-block,
+    /* Белый фон блоков на мобильных (только светлая тема).
+       Фон задаём только самим секциям, а не #popular-block, иначе белые
+       блоки сливаются с белым контейнером и разделения не видно. */
     :root:not([data-theme="dark"]) .home-page .trending-showcase.home-section,
     :root:not([data-theme="dark"]) .home-page .info-project.trending-showcase {
-        border: 0;
+        border: 1px solid rgba(21, 21, 21, 0.08);
         background: #fff;
-        box-shadow: none;
+        box-shadow: 0 10px 26px -18px rgba(20, 20, 24, 0.32);
     }
 
     :root[data-theme="dark"] .home-page .trending-showcase.home-section {
