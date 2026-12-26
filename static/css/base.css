@@ -26,6 +26,12 @@
         0 0 14px rgb(255, 255, 255),
         0 0 24px rgba(229, 47, 47, 0.268),
         0 10px 26px rgba(0, 0, 0, 0.18);
+    --modal-grain-bg: linear-gradient(135deg, #ffffff 0%, #f7f7f9 48%, #e9ecf1 100%);
+    --modal-grain-opacity: 0.5;
+    --modal-grain-contrast: 170%;
+    --modal-border: rgba(255, 255, 255, 0.75);
+    --modal-divider: rgba(21, 21, 21, 0.08);
+    --modal-grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @media (max-width: 767.98px) {
@@ -71,6 +77,10 @@
         0 0 18px rgba(229, 47, 47, 0.32),
         0 0 32px rgba(115, 149, 255, 0.18),
         0 12px 32px rgba(0, 0, 0, 0.52);
+    --modal-grain-bg: linear-gradient(135deg, #2f3850 0%, #232b3e 52%, #171d2b 100%);
+    --modal-grain-opacity: 0.38;
+    --modal-border: rgba(255, 255, 255, 0.14);
+    --modal-divider: rgba(255, 255, 255, 0.12);
     --filter-select-arrow-soft-white: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23d7dde8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
 }
 
@@ -523,15 +533,11 @@ body {
 }
 
 :root[data-theme="dark"] #artistBioModal .modal-content {
-    background: #2d3548;
     color: var(--color-text-light);
-    box-shadow: var(--shadow-ruby-glow);
-    border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 :root[data-theme="dark"] #artistBioModal .modal-header,
 :root[data-theme="dark"] #artistBioModal .modal-body {
-    background: #2d3548;
     color: var(--color-text-light);
 }
 
@@ -546,14 +552,11 @@ body {
 }
 
 :root[data-theme="dark"] #publicUserInfoModal .modal-content {
-    background: #1d2230;
     color: var(--color-text-light);
-    border: none;
 }
 
 :root[data-theme="dark"] #publicUserInfoModal .modal-header,
 :root[data-theme="dark"] #publicUserInfoModal .modal-body {
-    background: #1d2230;
     color: var(--color-text-light);
 }
 

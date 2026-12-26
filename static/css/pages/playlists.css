@@ -531,7 +531,6 @@
 }
 
 #artistBioModal .modal-body {
-    background-color: #fff;
     font-size: 1rem;
     line-height: 1.62;
     padding: 1.05rem 1.15rem 1.2rem;
@@ -541,10 +540,6 @@
 
 #artistBioModal .modal-body::-webkit-scrollbar {
     display: none;
-}
-
-#artistBioModal .modal-header {
-    background-color: whitesmoke;
 }
 
 #artistBioModal .modal-content {

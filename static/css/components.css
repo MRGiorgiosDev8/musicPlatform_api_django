@@ -116,8 +116,7 @@
 .track-item,
 .card-custom,
 .card-year,
-.dashboard-card,
-#artistBioModal .modal-content {
+.dashboard-card {
     background: transparent;
     border-radius: var(--border-radius-card);
     box-shadow: var(--shadow-card);
@@ -128,9 +127,49 @@
     color: var(--color-text-dark) !important;
 }
 
-#artistBioModal .modal-content {
-    background-color: rgba(245, 245, 245, 0.946);
+/* Grainy gradient фон модальных окон: плавный градиент + монохромное зерно (SVG feTurbulence) */
+#artistBioModal .modal-content,
+#editorialArticleModal .modal-content,
+#publicUserInfoModal .modal-content {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--color-text-dark);
+    background: var(--modal-grain-bg);
+    border: 1px solid var(--modal-border);
+    border-radius: var(--border-radius-card);
     box-shadow: var(--shadow-ruby-glow);
+}
+
+#artistBioModal .modal-content::before,
+#editorialArticleModal .modal-content::before,
+#publicUserInfoModal .modal-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: var(--modal-grain-url);
+    background-size: 160px 160px;
+    mix-blend-mode: overlay;
+    opacity: var(--modal-grain-opacity);
+    filter: contrast(var(--modal-grain-contrast));
+}
+
+#artistBioModal .modal-header,
+#artistBioModal .modal-body,
+#editorialArticleModal .modal-header,
+#editorialArticleModal .modal-body,
+#publicUserInfoModal .modal-header,
+#publicUserInfoModal .modal-body {
+    background: transparent;
+}
+
+#artistBioModal .modal-header,
+#editorialArticleModal .modal-header,
+#publicUserInfoModal .modal-header {
+    border-bottom-color: var(--modal-divider);
 }
 
 .dashboard-avatar {

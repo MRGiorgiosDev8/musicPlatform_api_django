@@ -11,6 +11,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const headingIcons = profileHeading
     ? Array.from(profileHeading.querySelectorAll<HTMLElement>('.profile-default-icon'))
     : [];
+  const editorialHeading = document.querySelector<HTMLElement>('.editorial-hero');
+  const editorialTexts = editorialHeading
+    ? [
+        editorialHeading.querySelector<HTMLElement>('.editorial-hero__kicker'),
+        editorialHeading.querySelector<HTMLElement>('#editorial-music-title'),
+        editorialHeading.querySelector<HTMLElement>('.editorial-hero__subtitle'),
+      ]
+    : [];
+  const editorialIcons = editorialHeading
+    ? Array.from(editorialHeading.querySelectorAll<HTMLElement>('.note-icon'))
+    : [];
+  const infoHeading = document.querySelector<HTMLElement>('.info-project');
+  const infoTexts = infoHeading
+    ? [infoHeading.querySelector<HTMLElement>('.info-project-heading')]
+    : [];
+  const infoIcons = infoHeading
+    ? Array.from(infoHeading.querySelectorAll<HTMLElement>('.note-icon'))
+    : [];
+
+  type HeadingTextKind = 'kicker' | 'title' | 'subtitle';
 
   const showHeadingWithoutAnimation = (): void => {
     [...headingTexts, ...headingIcons].forEach((element) => {
@@ -21,28 +41,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  const animateProfileHeading = (): void => {
-    if (!profileHeading || headingTexts.some((element) => !element)) return;
+  const animateHeading = (
+    heading: HTMLElement | null,
+    headingTexts: Array<HTMLElement | null>,
+    icons: HTMLElement[],
+    textKinds: HeadingTextKind[] = ['kicker', 'title', 'subtitle']
+  ): void => {
+    if (!heading || headingTexts.some((element) => !element)) return;
 
     const texts = headingTexts as HTMLElement[];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reducedMotion || typeof gsap === 'undefined' || typeof SplitText === 'undefined') {
-      showHeadingWithoutAnimation();
+      [...texts, ...icons].forEach((element) => {
+        element.classList.remove('pre-animation');
+        element.style.opacity = '1';
+        element.style.transform = 'none';
+      });
       return;
     }
 
     const playHeadingAnimation = (): void => {
       texts.forEach((element) => element.classList.remove('pre-animation'));
-      headingIcons.forEach((element) => element.classList.remove('pre-animation'));
+      icons.forEach((element) => element.classList.remove('pre-animation'));
 
       const splitTexts = texts.map((element) => SplitText.create(element, { type: 'chars' }));
       const timeline = gsap.timeline({ defaults: { ease: 'back.out(1.4)' } });
 
       splitTexts.forEach((splitText, index) => {
+        const kind = textKinds[index] ?? 'kicker';
         timeline.from(
           splitText.chars,
-          index === 1
+          kind === 'title'
             ? {
                 scaleX: 0,
                 opacity: 0,
@@ -50,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 duration: 0.4,
                 ease: 'power2.out',
               }
-            : index === 2
+            : kind === 'subtitle'
               ? {
                   opacity: 0.1,
                   scale: 0.8,
@@ -72,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       timeline.from(
-        headingIcons,
+        icons,
         {
           scale: 0,
           opacity: 0,
@@ -90,13 +120,25 @@ document.addEventListener('DOMContentLoaded', () => {
       playHeadingAnimation();
     });
 
-    observer.observe(profileHeading, { childList: true, subtree: true, characterData: true });
+    observer.observe(heading, { childList: true, subtree: true, characterData: true });
     observer.takeRecords();
 
     if (texts.every((element) => element.textContent?.trim())) {
       observer.disconnect();
       playHeadingAnimation();
     }
+  };
+
+  const animateProfileHeading = (): void => {
+    animateHeading(profileHeading, headingTexts, headingIcons);
+  };
+
+  const animateEditorialHeading = (): void => {
+    animateHeading(editorialHeading, editorialTexts, editorialIcons);
+  };
+
+  const animateInfoHeading = (): void => {
+    animateHeading(infoHeading, infoTexts, infoIcons, ['title']);
   };
 
   const saveButton = document.querySelector<HTMLButtonElement>('[data-profile-save]');
@@ -148,7 +190,11 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const requiredBlocks = [infoBlock, infoTwoBlock, passwordBlock];
-  if (requiredBlocks.some((block) => !block)) return;
+  if (requiredBlocks.some((block) => !block)) {
+    animateEditorialHeading();
+    animateInfoHeading();
+    return;
+  }
   if (sessionStorage.getItem(SKIP_PROFILE_ANIMATION_KEY) === '1') {
     sessionStorage.removeItem(SKIP_PROFILE_ANIMATION_KEY);
     showHeadingWithoutAnimation();
@@ -162,6 +208,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   animateProfileHeading();
+  animateEditorialHeading();
+  animateInfoHeading();
 
   const showWidgetWithoutAnimation = (widget: HTMLElement): void => {
     widget.classList.remove('pre-animation');

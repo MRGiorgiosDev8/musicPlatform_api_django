@@ -17,12 +17,22 @@
     <div class="editorial-hero__text">
       <span class="editorial-hero__kicker">
         <span class="editorial-hero__pulse" aria-hidden="true"></span>
-        Рецензии · Pitchfork
+        <span class="editorial-hero__kicker-text">Рецензии · Pitchfork</span>
       </span>
       <h1 id="editorial-music-title" class="trending-title">Разборы музыки</h1>
       <p class="editorial-hero__subtitle mb-0">Новинки, обзоры и оценки альбомов.</p>
       <div class="hero-line" aria-hidden="true"></div>
     </div>
+
+    <svg class="note-icon d-none d-lg-block left" aria-hidden="true" viewBox="0 0 120 120"
+      preserveAspectRatio="meet">
+      <image href="{% static 'images/microphonerubin.svg' %}" width="120" height="120" />
+    </svg>
+
+    <svg class="note-icon d-none d-lg-block right" aria-hidden="true" viewBox="0 0 120 120"
+      preserveAspectRatio="meet">
+      <image href="{% static 'images/grammyrubin.svg' %}" width="120" height="120" />
+    </svg>
   </header>
 
   <div id="editorialTranslationNotice" class="alert alert-warning py-2" role="status" hidden></div>

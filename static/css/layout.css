@@ -74,11 +74,21 @@ main {
     opacity: 0.98;
 }
 
-.note-icon.left {
+.note-icon.left,
+.profile-default-icon-left {
+    left: 18%;
+}
+
+.note-icon.right,
+.profile-default-icon-right {
+    right: 18%;
+}
+
+.info-project .note-icon.left {
     left: 11vh;
 }
 
-.note-icon.right {
+.info-project .note-icon.right {
     right: 11vh;
 }
 
