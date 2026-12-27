@@ -105,7 +105,12 @@
 .auth-widget .mag-btn,
 .signup-widget .mag-btn {
     background: var(--color-primary-dark);
-    border-color: var(--color-primary-dark);
+    border-color: whitesmoke;
+}
+
+:root[data-theme="dark"] .auth-widget .mag-btn,
+:root[data-theme="dark"] .signup-widget .mag-btn {
+    border-color: transparent;
 }
 
 .auth-widget .mag-btn .btn-bg,

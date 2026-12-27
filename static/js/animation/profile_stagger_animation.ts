@@ -22,14 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const editorialIcons = editorialHeading
     ? Array.from(editorialHeading.querySelectorAll<HTMLElement>('.note-icon'))
     : [];
-  const infoHeading = document.querySelector<HTMLElement>('.info-project');
-  const infoTexts = infoHeading
-    ? [infoHeading.querySelector<HTMLElement>('.info-project-heading')]
-    : [];
-  const infoIcons = infoHeading
-    ? Array.from(infoHeading.querySelectorAll<HTMLElement>('.note-icon'))
-    : [];
-
   type HeadingTextKind = 'kicker' | 'title' | 'subtitle';
 
   const showHeadingWithoutAnimation = (): void => {
@@ -137,10 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
     animateHeading(editorialHeading, editorialTexts, editorialIcons);
   };
 
-  const animateInfoHeading = (): void => {
-    animateHeading(infoHeading, infoTexts, infoIcons, ['title']);
-  };
-
   const saveButton = document.querySelector<HTMLButtonElement>('[data-profile-save]');
   const profileForm = saveButton ? saveButton.closest('form') : null;
 
@@ -192,7 +180,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const requiredBlocks = [infoBlock, infoTwoBlock, passwordBlock];
   if (requiredBlocks.some((block) => !block)) {
     animateEditorialHeading();
-    animateInfoHeading();
     return;
   }
   if (sessionStorage.getItem(SKIP_PROFILE_ANIMATION_KEY) === '1') {
@@ -209,7 +196,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   animateProfileHeading();
   animateEditorialHeading();
-  animateInfoHeading();
 
   const showWidgetWithoutAnimation = (widget: HTMLElement): void => {
     widget.classList.remove('pre-animation');

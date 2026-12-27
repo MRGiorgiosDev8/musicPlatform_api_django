@@ -1679,9 +1679,10 @@ body.public-comment-modal-open {
 .mag-btn {
     position: relative;
     padding: 14px 38px;
-    background: rgb(255 213 213 / 0.25);
-    border: 2px solid rgb(229 47 47 / 0.29);
+    background: rgb(229 47 47 / 0.18);
+    border: 2px solid whitesmoke;
     border-radius: 54px;
+    opacity: 0.9;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -1692,6 +1693,10 @@ body.public-comment-modal-open {
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+}
+
+:root[data-theme="dark"] .mag-btn {
+    border-color: transparent;
 }
 
 .mag-btn:focus-visible {
